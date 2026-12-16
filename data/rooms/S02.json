@@ -1,0 +1,40 @@
+{
+  "id": "S02",
+  "title": "S02 · Altı kişi, bir küçük oda",
+  "_not": "Yurt odası. S04 bu yerleşimi yeniden kullanır.",
+  "bg": "#3b2a22",
+  "bounds": [130, 60, 380, 250],
+  "floor": [
+    [120, 40, 400, 280, "#6b4a33"],
+    [130, 60, 380, 250, "#c49a6c"],
+    [300, 306, 40, 10, "#2b1d15"]
+  ],
+  "props": [
+    {"rect": [150, 62, 64, 38], "color": "#8a5a3c", "label": "ranza", "style": "bed", "solid": true},
+    {"rect": [290, 62, 64, 38], "color": "#8a5a3c", "label": "ranza", "style": "bed", "solid": true},
+    {"rect": [430, 62, 64, 38], "color": "#8a5a3c", "label": "ranza", "style": "bed", "solid": true},
+    {"rect": [132, 112, 24, 22], "color": "#7fa8a3", "solid": true},
+    {"rect": [132, 136, 24, 22], "color": "#7fa8a3", "solid": true},
+    {"rect": [132, 160, 24, 22], "color": "#7fa8a3", "label": "dolap", "solid": true},
+    {"rect": [132, 184, 24, 22], "color": "#7fa8a3", "solid": true},
+    {"rect": [132, 208, 24, 22], "color": "#7fa8a3", "solid": true},
+    {"rect": [132, 232, 24, 22], "color": "#7fa8a3", "solid": true},
+    {"rect": [474, 120, 34, 90], "color": "#9c6b45", "label": "masa", "solid": true},
+    {"rect": [300, 190, 26, 18], "color": "#b5523b", "label": "valiz", "solid": true}
+  ],
+  "npcs": [
+    {"id": "deniz", "name": "Deniz", "pos": [222, 132], "hair": "#2a1d14", "shirt": "#e3b23c", "node": "deniz_talk"},
+    {"id": "ekin", "name": "Ekin", "pos": [400, 132], "hair": "#6b4a2b", "shirt": "#8cc3e0", "node": "ekin_talk"},
+    {"id": "bora", "name": "Bora", "pos": [240, 250], "hair": "#1a1a1a", "shirt": "#b5523b", "node": "bora_talk"},
+    {"id": "ipek", "name": "İpek", "pos": [450, 240], "hair": "#3b2a1a", "shirt": "#f2ebdd", "node": "ipek_talk"},
+    {"id": "kaan", "name": "Kaan", "pos": [400, 280], "hair": "#2a1d14", "shirt": "#1f5e5b", "node": "kaan_talk"}
+  ],
+  "interactables": [
+    {"id": "dolap", "pos": [168, 182], "size": [40, 150], "node": "wardrobe_1", "again": "wardrobe_again"},
+    {"id": "masa", "pos": [458, 165], "size": [36, 100], "node": "desk_1", "again": "desk_again"},
+    {"id": "valiz", "pos": [313, 199], "size": [54, 44], "node": "room_space", "again": "suitcase_again", "again_when": {"flag": "packed_first"}}
+  ],
+  "player_start": [320, 285],
+  "on_enter": "intro",
+  "exit": {"rect": [300, 296, 40, 14], "requires": ["s02_settled", "first_friend"], "locked_node": "exit_locked", "node": "exit_go", "label": "Yemekhane v"}
+}

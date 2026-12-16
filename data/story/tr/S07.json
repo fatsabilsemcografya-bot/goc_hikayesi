@@ -1,0 +1,48 @@
+{
+  "scene": "S07",
+  "title": "Hacettepe Üniversitesi",
+  "_kaynak": "ogrenci_olayi: 'B okul günü'. Öykü, karakter arkadaşlarıyla kendi bölümüne ulaştığı anda biter. Kampüs çizimi temsilidir; gerçek kampüs planı değildir.",
+  "nodes": {
+    "intro": {"origin": "ogrenci_olayi", "speaker": "", "text": "Hacettepe Üniversitesi'ne geldiniz. Kampüs çok büyük ve geniş.", "next": "intro_2"},
+    "intro_2": {"origin": "ogrenci_olayi", "speaker": "{other_friend}", "text": "Burası ne kadar büyük! Hepimiz kaybolabiliriz.", "next": "obs"},
+    "obs": {"type": "branch", "flag": "first_observation", "cases": {"trafik": "obs_trafik", "kopek": "obs_kopek"}, "default": "phone"},
+    "obs_trafik": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "Burada da yol çok ama bu kez çoğu yaya yolu.", "next": "phone"},
+    "obs_kopek": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "Bu kez gözüm tabelalarda, köpeklere sonra bakarım.", "next": "phone"},
+    "phone": {"type": "branch", "flag": "phone_thought", "cases": {"tuslar": "phone_tuslar", "ogrenirim": "phone_ogrenirim"}, "default": "metro"},
+    "phone_tuslar": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "Yol tarifini kısa bir not olarak yazayım. Tuşlarla çok hızlıyım!", "next": "metro"},
+    "phone_ogrenirim": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "Şu ekrandaki küçük konum simgesi ne? Bizi mi gösteriyor?", "next": "metro"},
+    "metro": {"type": "branch", "flag": "metro_focus", "cases": {"sema": "metro_sema", "peron": "metro_peron"}, "default": "ask"},
+    "metro_sema": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "Bakın, ileride bir yön tabelası var.", "next": "ask"},
+    "metro_peron": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "{first_friend}, telefonunda harita açık mı?", "next": "ask"},
+    "ask": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "Burada kendi bölümümüzü nasıl bulacağız?", "next": "ask_2"},
+    "ask_2": {"origin": "ogrenci_olayi", "speaker": "", "text": "Deniz telefonundan konumu açıyor.", "next": "ask_3"},
+    "ask_3": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Haritada şu nokta yaklaşık olarak bizim yerimizi gösteriyor.", "next": "ask_4"},
+    "ask_4": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "Biraz yürüyünce o da mı ilerleyecek?", "next": "ask_5"},
+    "ask_5": {"origin": "ogrenci_olayi", "speaker": "Deniz", "text": "Evet. Telefon yerini yaklaşık hesaplıyor; biz yürüdükçe nokta da yürüyor.", "next": "ask_6"},
+    "ask_6": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Deneyelim. Bir yandan tabelaları da kontrol edelim.", "next": "route"},
+    "route": {
+      "origin": "temsili_diyalog", "speaker": "İç ses", "text": "Yolu nasıl bulalım?",
+      "choices": [
+        {"id": "harita", "label": "Haritadan ilk dönüşü seç.", "set": {"campus_route": "harita"}, "next": "route_map"},
+        {"id": "tabela", "label": "Tabelayı bulup haritayla karşılaştır.", "set": {"campus_route": "tabela"}, "next": "route_sign"}
+      ]
+    },
+    "route_map": {"origin": "temsili_diyalog", "speaker": "", "text": "Deniz'in ekranında ilk dönüşü işaretliyorsun. Yol ayrımındaki tabelayla doğrulayacaksınız.", "next": "explore"},
+    "route_sign": {"origin": "temsili_diyalog", "speaker": "", "text": "Yol ayrımındaki tabelayı bulacaksın. Deniz ekrandaki yönle karşılaştıracak.", "next": "explore"},
+    "explore": {"origin": "ogretim_etkinligi", "speaker": "", "text": "Yürü ve yol ayrımına git. Yanlış yola sapsan da geri dönebilirsin.", "next": "end"},
+
+    "gate_look": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Kapının üstünde üniversitenin adı yazıyor. Kocaman harfler.", "next": "end"},
+    "gate_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Buradan girenlerin çoğu benim gibi etrafa bakıyor. Demek yeni olan tek ben değilim.", "next": "end"},
+    "sign": {"type": "branch", "flag": "campus_route", "cases": {"harita": "sign_map", "tabela": "sign_sign"}, "default": "sign_plain"},
+    "sign_plain": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Tabelada iki ok var: yukarısı bölüm binaları, aşağısı spor alanı.", "next": "end"},
+    "sign_map": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Haritada işaretlediğin dönüş yukarıyı gösteriyor. Tabela da öyle diyor: bölüm binaları yukarıda.", "next": "end"},
+    "sign_sign": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Tabelada bölüm binaları yukarıyı gösteriyor. Ekrandaki ok da aynı yönde. Eşleşti!", "next": "end"},
+    "wrong_turn": {"origin": "temsili_diyalog", "speaker": "{other_friend}", "text": "Burası spor alanı. Konumdaki nokta bölümden uzaklaşıyor; geri dönüp yukarı çıkalım.", "set": {"s07_wrong_turn": "evet"}, "next": "end"},
+    "wrong_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Spor alanı güzelmiş. Başka gün gelirim.", "next": "end"},
+    "friends_look": {"origin": "temsili_diyalog", "speaker": "{first_friend}", "text": "Konumdaki nokta bizimle birlikte ilerliyor. Bir de tabelaya bakalım.", "next": "end"},
+
+    "exit_locked": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Önce arkadaşlarla nasıl yol bulacağımıza karar verelim.", "next": "end"},
+    "arrive": {"origin": "ogrenci_olayi", "speaker": "", "text": "Konumu takip ederek bölüm binasının önüne geldiniz.", "next": "arrive_2"},
+    "arrive_2": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "İşte burada. Bölümün adı kapıda yazıyor!", "event": "chapter_end", "next": "end"}
+  }
+}

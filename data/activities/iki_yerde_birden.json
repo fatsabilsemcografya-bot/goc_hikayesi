@@ -1,0 +1,114 @@
+{
+  "title": "İki Yerde Birden",
+  "origin": "ogretim_etkinligi",
+  "badge": "Örnek veri: Bu tablolar tamamen kurgusaldır.",
+  "intro": "Bir köyden üç genç eğitim için ayrıldı. Kentteki bir yurda ise farklı yerlerden başvurular geldi. İki tablo farklı ölçeklerdedir: biri bir köyü, öbürü bir yurdu gösterir. Kentteki ek başvuruların hepsini bu üç gence bağlayamayız.",
+  "village": {
+    "name": "Göç veren Çınarlı köyü",
+    "rows": [
+      [
+        "Hasat haftasında çalışabilecek kişi",
+        12,
+        9
+      ],
+      [
+        "Toplanacak ürün miktarı, kasa",
+        180,
+        180
+      ]
+    ],
+    "workers_before": 12,
+    "workers_after": 9,
+    "crates": 180,
+    "crates_per_card": 10
+  },
+  "city": {
+    "name": "Göç alan kentte örnek yurt",
+    "rows": [
+      [
+        "Yurt başvurusu",
+        90,
+        120
+      ],
+      [
+        "Kullanılabilir yatak",
+        100,
+        100
+      ]
+    ],
+    "applications_after": 120,
+    "beds": 100
+  },
+  "q1": {
+    "text": "Aynı ürün daha az kişiyle toplanacaksa günlük düzen nasıl değişebilir?",
+    "options": [
+      "Herkes daha uzun saat çalışabilir.",
+      "Hasat daha çok gün sürebilir.",
+      "Komşular ya da akrabalar yardıma gelebilir.",
+      "Henüz bilmiyorum."
+    ]
+  },
+  "q2": {
+    "text": "Bu 20 kişinin hepsi barınaksız mı kaldı?",
+    "options": [
+      {
+        "label": "Evet, hepsi açıkta kaldı.",
+        "feedback": "Tablo yalnızca bu yurdu gösteriyor. Başka yurtlar, akraba evleri ya da kiralık evler hakkında bilgimiz yok."
+      },
+      {
+        "label": "Bilemeyiz; başka yurt ve konutlar hakkında bilgi yok.",
+        "feedback": "Evet. Bu tablo tek bir yurdu gösteriyor. Kentin tamamı için başka verilere bakmak gerekir."
+      },
+      {
+        "label": "Henüz bilmiyorum.",
+        "feedback": "Neyi bilmediğimizi yazalım: Başka yurtlar ve konutlar ne durumda?"
+      }
+    ]
+  },
+  "cards": {
+    "firsat": [
+      "Eğitim fırsatı",
+      "Yeni sosyal bağlar",
+      "Uzaktan aile desteği"
+    ],
+    "gucluk": [
+      "Köyde iş paylaşımı",
+      "Kentte hizmet talebi"
+    ]
+  },
+  "evidence_levels": [
+    "Tabloda görüyorum",
+    "Olabilir",
+    "Ek bilgi gerekli"
+  ],
+  "card_feedback": {
+    "Köyde iş paylaşımı": "Köy tablosunda çalışan kişi azalırken ürün aynı kalıyor. Bunu tabloda görebiliriz.",
+    "Kentte hizmet talebi": "Yurt tablosunda başvuru yatak sayısını aşıyor. Bu, bir yurt için talebin arttığını gösterir; bütün kent için ek bilgi gerekir.",
+    "Eğitim fırsatı": "Gençler eğitim için ayrıldı ama tablolarda eğitimle ilgili sayı yok. 'Olabilir' ya da 'ek bilgi gerekli' daha temkinli.",
+    "Yeni sosyal bağlar": "Tablolarda arkadaşlık ya da sosyal bağ verisi yok. Bu bir olasılık; görmek için başka kanıt gerekir.",
+    "Uzaktan aile desteği": "Tablolarda aileyle iletişime dair veri yok. Bu bir olasılık."
+  },
+  "q4": {
+    "text": "Köyde iş yükünün değişmemesi için ne farklı olabilirdi?",
+    "options": [
+      {
+        "label": "Komşular ortak çalışıp birbirine yardım edebilirdi.",
+        "ok": true
+      },
+      {
+        "label": "Hasat için araç ya da makine desteği olabilirdi.",
+        "ok": true
+      },
+      {
+        "label": "Gençler hasat haftasında köye gelip yardım edebilirdi.",
+        "ok": true
+      },
+      {
+        "label": "Hiçbir şey değişmez; iş yükü hep artar.",
+        "ok": false
+      }
+    ],
+    "feedback_ok": "Gerekçeli bir öneri. Sonuç yerel koşullara bağlıdır: köyün büyüklüğü, ürünün türü, yardımlaşma ve araç olup olmaması.",
+    "feedback_no": "Sonuç yerel koşullara bağlıdır. Ortak çalışma ya da araç desteği gibi durumlarda iş yükü değişmeyebilir."
+  }
+}

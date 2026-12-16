@@ -1,0 +1,61 @@
+{
+  "scene": "S05",
+  "title": "Çamaşır odası",
+  "_kaynak": "ogrenci_olayi: görevliye sorma, çok sayıda makine, arkadaşlardan yardım, 'İlk yurt günü böyle sona erer'. Bu etkileşim puanlanmaz; yardım istemek coğrafya puanını etkilemez.",
+  "nodes": {
+    "intro": {"origin": "ogrenci_olayi", "speaker": "", "text": "Koridordasın. Yurt görevlisi ilerideki masada oturuyor.", "next": "end"},
+
+    "staff_1": {"origin": "ogrenci_olayi", "speaker": "Oyuncu", "text": "Kıyafetleri nerede yıkayabilirim?", "next": "staff_2"},
+    "staff_2": {"origin": "temsili_diyalog", "speaker": "Görevli", "text": "Koridorun sonundaki çamaşır odasında. Makineler orada.", "set": {"s05_asked": "evet"}, "next": "end"},
+    "staff_again": {"origin": "temsili_diyalog", "speaker": "Görevli", "text": "Deterjan rafın üstünde. Kolay gelsin.", "next": "end"},
+
+    "machines": {"type": "branch", "flag": "s05_asked", "cases": {"evet": "room_1"}, "default": "machines_locked"},
+    "machines_locked": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Bu oda ne? Önce görevliye sorayım.", "next": "end"},
+    "room_1": {"origin": "ogrenci_olayi", "speaker": "", "text": "Odada çok sayıda çamaşır makinesi var. Hiçbirini daha önce kullanmadın.", "next": "room_2"},
+    "room_2": {"origin": "ogrenci_olayi", "speaker": "", "text": "{first_friend} yanına geliyor.", "next": "friend_enter"},
+    "friend_enter": {"type": "branch", "flag": "first_friend", "cases": {"Deniz": "enter_deniz", "Ekin": "enter_ekin"}, "default": "enter_ekin"},
+    "enter_deniz": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Ben de ilkinde makinenin bitmesini beklerken yanındakini izliyordum.", "next": "help"},
+    "enter_ekin": {"origin": "temsili_diyalog", "speaker": "Ekin", "text": "Şu küçük çizimlere birlikte bakalım mı?", "next": "help"},
+    "help": {
+      "origin": "temsili_diyalog", "speaker": "İç ses", "text": "Nasıl başlayalım?",
+      "choices": [
+        {"id": "sen_goster", "label": "Önce sen göster.", "set": {"laundry_style": "sen_goster"}, "log": true, "next": "show_1"},
+        {"id": "ben_deneyeyim", "label": "Ben deneyeyim, sen kontrol et.", "set": {"laundry_style": "ben_deneyeyim"}, "log": true, "next": "try_1"}
+      ]
+    },
+    "show_1": {"origin": "temsili_diyalog", "speaker": "{first_friend}", "text": "Damla su seçimi. Termometre sıcaklık. Üçgen de başlat.", "next": "show_2"},
+    "show_2": {
+      "origin": "temsili_diyalog", "speaker": "{first_friend}", "text": "Şimdi sen bul: başlat hangisi?",
+      "choices": [
+        {"id": "ucgen", "label": "Üçgen.", "log": true, "next": "show_ok"},
+        {"id": "damla", "label": "Damla.", "log": true, "next": "show_hint"}
+      ]
+    },
+    "show_hint": {"origin": "temsili_diyalog", "speaker": "{first_friend}", "text": "O su seçimiydi. Başlat, sağdaki üçgen.", "next": "show_ok"},
+    "show_ok": {"origin": "temsili_diyalog", "speaker": "", "text": "Makine homurdanarak çalışmaya başlıyor.", "next": "finish"},
+    "try_1": {
+      "origin": "temsili_diyalog", "speaker": "İç ses", "text": "Hangi simgeye basayım?",
+      "choices": [
+        {"id": "termometre", "label": "Termometre.", "log": true, "next": "try_temp"},
+        {"id": "ucgen", "label": "Üçgen.", "log": true, "next": "try_start"}
+      ]
+    },
+    "try_temp": {"origin": "temsili_diyalog", "speaker": "{first_friend}", "text": "O sıcaklık. İyi seçim, önce onu ayarlamak gerekiyordu! Şimdi bir daha dene.", "next": "try_2"},
+    "try_2": {
+      "origin": "temsili_diyalog", "speaker": "İç ses", "text": "Şimdi hangisi?",
+      "choices": [
+        {"id": "ucgen", "label": "Üçgen.", "log": true, "next": "try_start"},
+        {"id": "damla", "label": "Damla.", "log": true, "next": "try_drop"}
+      ]
+    },
+    "try_drop": {"origin": "temsili_diyalog", "speaker": "{first_friend}", "text": "Damla su ayarı. Başlat şu üçgen.", "next": "try_start"},
+    "try_start": {"origin": "temsili_diyalog", "speaker": "{first_friend}", "text": "Tamam, başladı! Bir saat sonra bakarız.", "next": "finish"},
+    "finish": {"origin": "ogrenci_olayi", "speaker": "", "text": "Arkadaşının yardımıyla makineyi çalıştırdın.",
+      "note": {"id": "s05_gordum", "tab": "gordum", "text": "Çamaşır makinesini arkadaşımın yardımıyla çalıştırdım."}, "set": {"s05_done": "evet"}, "next": "night"},
+    "night": {"origin": "ogrenci_olayi", "speaker": "", "text": "Oda ışığı kısılıyor. Defterini kapatıyorsun. İlk yurt günü böyle sona eriyor.", "event": "dim_lights", "next": "night_2"},
+    "night_2": {"origin": "ogretim_etkinligi", "speaker": "", "text": "Oyun kaydedildi.", "event": "end_day", "next": "end"},
+
+    "machine_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Makinenin camında kıyafetlerim dönüp duruyor.", "next": "end"},
+    "basket_look": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Sepette başkasının unuttuğu tek bir çorap var.", "next": "end"}
+  }
+}

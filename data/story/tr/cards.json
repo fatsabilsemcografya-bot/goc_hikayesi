@@ -1,0 +1,72 @@
+{
+  "S03_queue": {
+    "origin": "ogretim_etkinligi",
+    "title": "Yol Defteri · Harita kartları",
+    "observation": "Gördüm: Yemekhanede uzun bir sıra vardı.",
+    "question": "Bu sıra tek başına kente çok göç olduğunu kanıtlar mı? Gözlemi bir açıklama kartıyla eşleştir.",
+    "done_flag": "S03_queue_done",
+    "options": [
+      {
+        "id": "kanitlar",
+        "label": "Evet, kanıtlar. Kent çok kalabalık.",
+        "accept": true,
+        "feedback": "Bu sıra bir yemekhanenin bir saatini gösteriyor. Bütün kent hakkında konuşmak için farklı saatlerden, günlerden ve dönemlerden veri gerekebilir.",
+        "notes": [
+          {"id": "s03_dusundum", "tab": "dusundum", "text": "Sıra, kente çok göç olduğunu gösteriyor."},
+          {"id": "s03_merak", "tab": "merak", "text": "Başka saatlerde ve başka yerlerde de böyle mi?"}
+        ]
+      },
+      {
+        "id": "kanitlamaz",
+        "label": "Tek başına kanıtlamaz. Belki herkes aynı saatte geldi.",
+        "accept": true,
+        "feedback": "Güzel bir dikkat. Sıra; aynı saatte gelen gruplardan ya da o an açık olan servis sayısından da kaynaklanabilir. Kesin söz için farklı saat ve dönemlere bakmak gerekir.",
+        "notes": [
+          {"id": "s03_dusundum", "tab": "dusundum", "text": "Belki herkes aynı saatte geldi."},
+          {"id": "s03_merak", "tab": "merak", "text": "Başka saatlerde de böyle mi?"}
+        ]
+      }
+    ],
+    "unknown_feedback": "Bu da bir yanıt. Neyi bilmemiz gerektiğini yazalım: Başka saatlerde ve başka dönemlerde de sıra var mı?",
+    "unknown_notes": [
+      {"id": "s03_dusundum", "tab": "dusundum", "text": "Henüz karar vermedim."},
+      {"id": "s03_merak", "tab": "merak", "text": "Başka saatlerde de böyle mi?"}
+    ]
+  },
+  "S06_moves": {
+    "origin": "ogretim_etkinligi",
+    "title": "Yol Defteri · İki hareket kartı",
+    "observation": "Kart 1: Üniversite için başka şehre yerleşmek.\nKart 2: Her sabah yurttan okula gitmek.",
+    "question": "Bu iki hareketi birbirinden ayıran en belirleyici fark hangisi?",
+    "done_flag": "S06_moves_done",
+    "options": [
+      {
+        "id": "mesafe",
+        "label": "Mesafe: biri uzak, öbürü yakın.",
+        "accept": false,
+        "feedback": "Mesafe bir ipucu ama tek başına yetmez. Uzun bir günlük yolculuk da olabilir.",
+        "hint": "İpucu: Akşam hangi eve ya da yurda dönüyor?"
+      },
+      {
+        "id": "tasit",
+        "label": "Kullanılan taşıt farklı.",
+        "accept": false,
+        "feedback": "Taşıt değişse de hareketin türü aynı kalabilir.",
+        "hint": "İpucu: Akşam hangi eve ya da yurda dönüyor?"
+      },
+      {
+        "id": "yasam_yeri",
+        "label": "Birinde yaşanan yer değişiyor; öbüründe her akşam aynı yurda dönülüyor.",
+        "accept": true,
+        "feedback": "Evet. Göçte olağan yaşam yeri değişir. Her sabah okula gidip akşam yurda dönmek ise günlük harekettir.",
+        "notes": [
+          {"id": "s06_dusundum", "tab": "dusundum", "text": "Yurda taşınmak yaşadığım yeri değiştirdi; metroyla okula gitmek değiştirmiyor."}
+        ]
+      }
+    ],
+    "unknown_feedback": "Sorun değil. Bir soru not edelim: Bu kişi akşam hangi eve ya da yurda dönüyor?",
+    "unknown_notes": [
+      {"id": "s06_merak", "tab": "merak", "text": "Göç ile her gün gidip gelmek arasındaki fark ne?"}
+    ]
+  }
+}

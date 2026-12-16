@@ -1,0 +1,37 @@
+{
+  "scene": "S04",
+  "title": "Paketteki ekmek",
+  "_kaynak": "ogrenci_olayi: oda arkadaşının telefonla sipariş vermesi, paketten köfte ekmeğe benzeyen hamburger çıkması, kartla ödeme. Not: Telefon türü zekâ, gelir veya köken göstergesi olarak kullanılmaz. Gerçek ödeme, hesap veya konum izni istenmez.",
+  "nodes": {
+    "intro": {"origin": "ogrenci_olayi", "speaker": "", "text": "Yemekten sonra odaya döndünüz.", "next": "intro_2"},
+    "intro_2": {"origin": "ogrenci_olayi", "speaker": "Deniz", "text": "Ben o yemeği hiç beğenmedim. Telefondan bir şey sipariş edeceğim.", "next": "intro_3"},
+    "intro_3": {"origin": "ogrenci_olayi", "speaker": "", "text": "Deniz'in telefonunun dokunmatik bir ekranı var. Sen kendi tuşlu telefonuna bakıyorsun.", "next": "intro_4"},
+    "intro_4": {"origin": "ogrenci_olayi", "speaker": "", "text": "Biraz sonra Deniz sessizce dışarı çıkıyor ve elinde bir paketle dönüyor. Paketten bir ekmek çıkıyor.", "next": "talk_1"},
+    "talk_1": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "Köfte ekmek mi söyledin?", "next": "talk_2"},
+    "talk_2": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Hamburger. Ama sen öyle deyince içindekileri daha iyi anladım.", "next": "talk_3"},
+    "talk_3": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "Peki parasını ne zaman verdin?", "next": "talk_4"},
+    "talk_4": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Sipariş verirken. Kartla, telefondan.", "next": "talk_5"},
+    "talk_5": {"origin": "ogrenci_olayi", "speaker": "", "text": "Ne demek istediğini tam anlamadın ama daha fazla sormamaya karar veriyorsun.", "next": "thought"},
+    "thought": {
+      "origin": "temsili_diyalog", "speaker": "İç ses", "text": "Ne düşünüyorum?",
+      "choices": [
+        {"id": "tuslar", "label": "Benim telefonumda en sevdiğim şey tuşların sesi.", "set": {"phone_thought": "tuslar"}, "next": "keys_1"},
+        {"id": "ogrenirim", "label": "Bir gün nasıl yapıldığını öğrenirim.", "set": {"phone_thought": "ogrenirim"}, "next": "learn_1"}
+      ]
+    },
+    "keys_1": {"origin": "temsili_diyalog", "speaker": "", "text": "Tık tık. Tuşların sesi odada hafifçe duyuluyor.", "event": "sound:tus", "next": "end"},
+    "learn_1": {"origin": "temsili_diyalog", "speaker": "", "text": "Yol Defteri'ne bir merak notu düştü.",
+      "note": {"id": "s04_merak", "tab": "merak", "text": "Telefondan sipariş ve kartla ödeme nasıl oluyor?"}, "next": "end"},
+
+    "deniz_again": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Yarısını ister misin? Köfte ekmek… yani hamburger.", "next": "end"},
+    "phone_look": {"origin": "ogrenci_olayi", "speaker": "İç ses", "text": "Benim telefonumda dokunmatik ekran yok, yalnızca tuşlar var.", "next": "end"},
+    "phone_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Tuşlarla mesaj yazmakta hâlâ çok hızlıyım.", "next": "end"},
+    "ekin_talk": {"origin": "temsili_diyalog", "speaker": "Ekin", "text": "Ben de acıktım ama yarın kahvaltıya kadar dayanırım.", "next": "end"},
+    "bora_talk": {"origin": "temsili_diyalog", "speaker": "Bora", "text": "Paket kokusu bütün odaya yayıldı.", "next": "end"},
+    "ipek_talk": {"origin": "temsili_diyalog", "speaker": "İpek", "text": "Yarın ilk dersimiz kaçta, bilen var mı?", "next": "end"},
+    "kaan_talk": {"origin": "temsili_diyalog", "speaker": "Kaan", "text": "Ben uyumaya çalışıyorum. Çalışıyorum diyorum.", "next": "end"},
+
+    "exit_locked": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Biraz oturup düşüneyim.", "next": "end"},
+    "exit_go": {"origin": "ogrenci_olayi", "speaker": "", "text": "Kıyafetlerin kirlenmiş. Çamaşırları nerede yıkayacağını sormak için koridora çıkıyorsun.", "event": "goto:S05", "next": "end"}
+  }
+}

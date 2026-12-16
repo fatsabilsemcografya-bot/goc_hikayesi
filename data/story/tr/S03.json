@@ -1,0 +1,39 @@
+{
+  "scene": "S03",
+  "title": "Uzun sıra",
+  "_kaynak": "ogrenci_olayi: 'beraber yemeğe inmişler… uzun bir süre yemek sırası bekledikten sonra… yemekleri beğenmemiştir'.",
+  "nodes": {
+    "intro": {"origin": "ogrenci_olayi", "speaker": "", "text": "Altınız yemekhaneye indiniz. Sıra kapıya kadar uzanıyor.", "next": "intro_2"},
+    "intro_2": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "Sıranın başını görebiliyor musun?", "next": "intro_3"},
+    "intro_3": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Hayır ama tepsilerin sesine bakılırsa doğru yoldayız.", "next": "focus"},
+    "focus": {
+      "origin": "temsili_diyalog", "speaker": "İç ses", "text": "Beklerken neye bakayım?",
+      "choices": [
+        {"id": "saat", "label": "Saate bak.", "set": {"queue_focus": "saat"}, "next": "clock_1"},
+        {"id": "servis", "label": "Servis bölümüne bak.", "set": {"queue_focus": "servis"}, "next": "service_1"}
+      ]
+    },
+    "clock_1": {"origin": "ogretim_etkinligi", "speaker": "", "text": "Saat tam yemek saati. Kapıdan peş peşe yeni gruplar giriyor.",
+      "note": {"id": "s03_gordum", "tab": "gordum", "text": "Yemekhanede sıra vardı. Aynı anda birçok grup geldi."}, "next": "clock_2"},
+    "clock_2": {"origin": "temsili_diyalog", "speaker": "Ekin", "text": "Belki biraz sonra daha sakin olur.", "next": "wait"},
+    "service_1": {"origin": "ogretim_etkinligi", "speaker": "", "text": "Servis bölümünde dört nokta var. Şu an yalnızca ikisi açık.",
+      "note": {"id": "s03_gordum", "tab": "gordum", "text": "Yemekhanede sıra vardı. O an servis noktalarının ikisi açıktı."}, "next": "service_2"},
+    "service_2": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Yarın kaç sıra açık, bir daha bakalım.", "next": "wait"},
+    "wait": {"origin": "ogrenci_olayi", "speaker": "", "text": "Sıra yavaş yavaş ilerliyor…", "event": "time_skip:Sıra ilerliyor…", "next": "meal"},
+    "meal": {"origin": "ogrenci_olayi", "speaker": "", "text": "Tepsini alıp arkadaşlarınla bir masaya oturuyorsun.", "next": "meal_2"},
+    "meal_2": {"origin": "ogrenci_olayi", "speaker": "İç ses", "text": "Bu yemeği pek sevmedim. Ama yanımda başka yiyecek yok.", "next": "meal_3"},
+    "meal_3": {"origin": "ogrenci_olayi", "speaker": "", "text": "Yemeğini bitiriyorsun.", "set": {"s03_meal": "evet"}, "next": "reflect"},
+    "reflect": {"origin": "ogretim_etkinligi", "speaker": "", "text": "Yol Defteri'nde yeni bir soru açıldı.", "event": "card:S03_queue", "next": "end"},
+
+    "clock_look": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Duvardaki saat yemek saatini gösteriyor.", "next": "end"},
+    "clock_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Biraz önce kapı kalabalıktı. Şimdi daha az kişi giriyor.", "next": "end"},
+    "service_look": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Servis noktalarının bazıları kapalı.", "next": "end"},
+    "service_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Görevli kapalı noktalardan birini açıyor. Sıra hızlandı.", "next": "end"},
+    "tray_look": {"origin": "ogrenci_olayi", "speaker": "İç ses", "text": "Tabağımda hâlâ biraz yemek var. Tadı bana göre değil.", "next": "end"},
+    "tray_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Yarın belki başka bir yemek çıkar.", "next": "end"},
+    "friends_look": {"origin": "temsili_diyalog", "speaker": "{first_friend}", "text": "Masada altı kişiyiz. Masa da tam altı kişilik, şansımız varmış.", "next": "end"},
+
+    "exit_locked": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Önce yemeğimi bitireyim.", "next": "end"},
+    "exit_go": {"origin": "ogrenci_olayi", "speaker": "", "text": "Yemekten sonra odaya dönüyorsunuz.", "event": "goto:S04", "next": "end"}
+  }
+}

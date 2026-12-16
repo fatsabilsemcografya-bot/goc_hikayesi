@@ -1,0 +1,41 @@
+{
+  "id": "S01",
+  "title": "S01 · Valiz ve büyük cadde",
+  "_not": "Temsili büyük şehir caddesi. Gerçek bir yer ya da marka değildir.",
+  "bg": "#2b3a42",
+  "bounds": [0, 140, 640, 80],
+  "floor": [
+    [0, 0, 640, 140, "#5f7c8a"],
+    [0, 120, 640, 20, "#3d4f58"],
+    [0, 140, 640, 82, "#c9c1b1"],
+    [0, 222, 640, 108, "#3a3a40"],
+    [0, 330, 640, 30, "#c9c1b1"]
+  ],
+  "props": [
+    {"rect": [0, 10, 90, 110], "color": "#41545e", "style": "building"},
+    {"rect": [95, 0, 120, 120], "color": "#2f4550", "style": "building"},
+    {"rect": [110, 20, 90, 54], "color": "#e3b23c", "label": "dev ekran", "style": "screen"},
+    {"rect": [220, 25, 110, 95], "color": "#4a6470", "style": "building", "label": "AVM"},
+    {"rect": [335, 5, 80, 115], "color": "#365763", "style": "building"},
+    {"rect": [420, 30, 120, 90], "color": "#4f6a73", "style": "building", "label": "restoran"},
+    {"rect": [545, 0, 95, 120], "color": "#2f4550", "style": "building"},
+    {"rect": [230, 122, 90, 18], "color": "#8cc3e0", "style": "window", "label": "vitrin"},
+    {"rect": [470, 148, 22, 14], "color": "#b5523b", "label": "boş saksı", "solid": true},
+    {"rect": [555, 142, 60, 20], "color": "#1f5e5b", "label": "KAYIT", "solid": true}
+  ],
+  "cars": {"lanes": [240, 290], "colors": ["#b5523b", "#e3b23c", "#8cc3e0", "#f2ebdd", "#1f5e5b"]},
+  "decor_people": [[200, 170, "#1f5e5b", "#2a1d14"], [236, 192, "#b5523b", "#6b4a2b"], [262, 168, "#2b2b3a", "#2a1d14"], [520, 200, "#8cc3e0", "#3b2a1a"], [100, 205, "#e3b23c", "#1a1a1a"]],
+  "dogs": [[330, 150], [560, 205]],
+  "npcs": [],
+  "interactables": [
+    {"id": "ekran", "pos": [155, 152], "size": [70, 26], "node": "screen_1", "again": "screen_again"},
+    {"id": "kopek", "pos": [330, 160], "size": [40, 34], "node": "dog_1", "again": "dog_again", "seen_when": {"flag": "first_observation", "value": "kopek"}},
+    {"id": "insanlar", "pos": [240, 185], "size": [60, 40], "node": "people_1", "again": "people_again"},
+    {"id": "cadde", "pos": [400, 214], "size": [80, 18], "node": "street_1", "again": "street_again", "seen_when": {"flag": "first_observation", "value": "trafik"}},
+    {"id": "agac", "pos": [481, 168], "size": [44, 34], "node": "tree_1", "again": "tree_again"},
+    {"id": "kayit", "pos": [585, 176], "size": [64, 34], "node": "desk_1", "again": "desk_again", "again_when": {"flag": "s01_registered"}}
+  ],
+  "player_start": [40, 185],
+  "on_enter": "intro",
+  "exit": {"rect": [624, 140, 16, 80], "requires": ["s01_registered"], "locked_node": "exit_locked", "node": "exit_go", "label": "Yurt >"}
+}

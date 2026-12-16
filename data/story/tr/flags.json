@@ -1,0 +1,23 @@
+{
+  "_aciklama": "Öyküde kullanılabilen bayraklar ve izin verilen değerleri. Yeni bayrak eklerken buraya da yazın; oyun açılışta denetler.",
+  "flags": {
+    "first_observation": ["trafik", "kopek"],
+    "s01_registered": ["evet"],
+    "packed_first": ["books", "clothes"],
+    "first_friend": ["Deniz", "Ekin"],
+    "other_friend": ["Deniz", "Ekin"],
+    "s02_settled": ["evet"],
+    "queue_focus": ["saat", "servis"],
+    "s03_meal": ["evet"],
+    "S03_queue_done": ["evet"],
+    "phone_thought": ["tuslar", "ogrenirim"],
+    "s05_asked": ["evet"],
+    "laundry_style": ["sen_goster", "ben_deneyeyim"],
+    "s05_done": ["evet"],
+    "s06_suitcase": ["evet"],
+    "metro_focus": ["sema", "peron"],
+    "S06_moves_done": ["evet"],
+    "campus_route": ["harita", "tabela"],
+    "s07_wrong_turn": ["evet"]
+  }
+}

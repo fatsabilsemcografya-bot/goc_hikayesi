@@ -1,0 +1,33 @@
+{
+  "id": "S03",
+  "title": "S03 · Uzun sıra",
+  "bg": "#2e2a26",
+  "bounds": [60, 60, 520, 250],
+  "floor": [
+    [50, 30, 540, 290, "#8f8577"],
+    [60, 60, 520, 250, "#d8cfbf"]
+  ],
+  "props": [
+    {"rect": [120, 62, 300, 24], "color": "#1f5e5b", "label": "servis", "solid": true},
+    {"rect": [500, 36, 22, 22], "color": "#f2ebdd", "label": "saat", "style": "clock"},
+    {"rect": [200, 182, 120, 28], "color": "#9c6b45", "label": "masa", "solid": true},
+    {"rect": [380, 182, 120, 28], "color": "#9c6b45", "label": "masa", "solid": true},
+    {"rect": [430, 188, 18, 12], "color": "#f2ebdd", "label": "tepsi"}
+  ],
+  "decor_people": [[440, 105, "#b5523b", "#2a1d14"], [465, 108, "#8cc3e0", "#1a1a1a"], [490, 104, "#e3b23c", "#3b2a1a"], [515, 110, "#2b2b3a", "#6b4a2b"], [540, 106, "#1f5e5b", "#2a1d14"]],
+  "npcs": [
+    {"id": "deniz", "name": "Deniz", "pos": [230, 170], "hair": "#2a1d14", "shirt": "#e3b23c", "node": "friends_look"},
+    {"id": "ekin", "name": "Ekin", "pos": [290, 170], "hair": "#6b4a2b", "shirt": "#8cc3e0", "node": "friends_look"},
+    {"id": "bora", "name": "Bora", "pos": [220, 226], "hair": "#1a1a1a", "shirt": "#b5523b"},
+    {"id": "ipek", "name": "İpek", "pos": [260, 226], "hair": "#3b2a1a", "shirt": "#f2ebdd"},
+    {"id": "kaan", "name": "Kaan", "pos": [300, 226], "hair": "#2a1d14", "shirt": "#1f5e5b"}
+  ],
+  "interactables": [
+    {"id": "servis", "pos": [270, 96], "size": [300, 22], "node": "service_look", "again": "service_again"},
+    {"id": "saat", "pos": [510, 72], "size": [50, 28], "node": "clock_look", "again": "clock_again"},
+    {"id": "tepsi", "pos": [440, 196], "size": [140, 56], "node": "tray_look", "again": "tray_again"}
+  ],
+  "player_start": [400, 260],
+  "on_enter": "intro",
+  "exit": {"rect": [60, 176, 14, 44], "requires": ["S03_queue_done"], "locked_node": "exit_locked", "node": "exit_go", "label": "< Oda"}
+}

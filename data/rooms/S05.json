@@ -1,0 +1,33 @@
+{
+  "id": "S05",
+  "title": "S05 · Çamaşır odası",
+  "bg": "#23272b",
+  "bounds": [40, 120, 560, 120],
+  "floor": [
+    [30, 100, 580, 150, "#5b6770"],
+    [40, 120, 262, 120, "#b9b0a0"],
+    [306, 120, 294, 120, "#c9d6dd"]
+  ],
+  "props": [
+    {"rect": [120, 122, 54, 18], "color": "#1f5e5b", "label": "görevli", "solid": true},
+    {"rect": [300, 120, 6, 40], "color": "#5b6770", "solid": true},
+    {"rect": [300, 200, 6, 40], "color": "#5b6770", "solid": true},
+    {"rect": [330, 122, 28, 28], "color": "#f2ebdd", "style": "machine", "solid": true},
+    {"rect": [366, 122, 28, 28], "color": "#f2ebdd", "style": "machine", "solid": true},
+    {"rect": [402, 122, 28, 28], "color": "#f2ebdd", "style": "machine", "solid": true},
+    {"rect": [438, 122, 28, 28], "color": "#f2ebdd", "style": "machine", "solid": true, "label": "makineler"},
+    {"rect": [474, 122, 28, 28], "color": "#f2ebdd", "style": "machine", "solid": true},
+    {"rect": [510, 122, 28, 28], "color": "#f2ebdd", "style": "machine", "solid": true},
+    {"rect": [546, 122, 28, 28], "color": "#f2ebdd", "style": "machine", "solid": true},
+    {"rect": [560, 212, 24, 16], "color": "#e3b23c", "label": "sepet", "solid": true}
+  ],
+  "npcs": [
+    {"id": "gorevli", "name": "Görevli", "pos": [147, 150], "hair": "#5a5a5a", "shirt": "#1f5e5b", "node": "staff_1", "again": "staff_again", "again_when": {"flag": "s05_asked"}}
+  ],
+  "interactables": [
+    {"id": "makineler", "pos": [452, 160], "size": [250, 28], "node": "machines", "again": "machine_again", "again_when": {"flag": "s05_done"}},
+    {"id": "sepet", "pos": [572, 210], "size": [40, 36], "node": "basket_look", "again": "basket_look"}
+  ],
+  "player_start": [70, 180],
+  "on_enter": "intro"
+}

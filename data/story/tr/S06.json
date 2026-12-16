@@ -1,0 +1,53 @@
+{
+  "scene": "S06",
+  "title": "İlk metro yolculuğu",
+  "_kaynak": "ogrenci_olayi: 'Sonraki gün okula gitmek için hazırlanırlar… metro ile daha hızlı… daha önce metroya binmediğini… otobüsle gidebilecekleri… metronun nasıl hareket ettiğini merak etmiştir… artık sık sık kullanacaklarını'.",
+  "nodes": {
+    "intro": {"origin": "ogrenci_olayi", "speaker": "", "text": "Sabah oldu. Okula gitmek için hazırlanıyorsunuz.", "next": "intro_pack"},
+    "intro_pack": {"type": "branch", "flag": "packed_first", "cases": {"books": "morning_books", "clothes": "morning_clothes"}, "default": "morning_books"},
+    "morning_books": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Kitaplarım masada hazır. Bugünkü kıyafetlerim ise hâlâ valizde.", "next": "end"},
+    "morning_clothes": {"origin": "temsili_diyalog", "speaker": "Ekin", "text": "Dünkü kitapları valizin hangi gözüne koymuştun?", "next": "end"},
+
+    "suitcase": {"type": "branch", "flag": "packed_first", "cases": {"books": "suitcase_books", "clothes": "suitcase_clothes"}, "default": "suitcase_books"},
+    "suitcase_books": {"origin": "temsili_diyalog", "speaker": "", "text": "Valizi açıp üst gözden bugünkü kıyafetlerini alıyorsun.", "set": {"s06_suitcase": "evet"}, "next": "end"},
+    "suitcase_clothes": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "Ön gözde! Kitapları buldum.", "set": {"s06_suitcase": "evet"}, "next": "end"},
+    "suitcase_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Valizin fermuarı biraz sıkışıyor. Akşam düzenlerim.", "next": "end"},
+
+    "friends": {"type": "branch", "flag": "s06_suitcase", "cases": {"evet": "bus_1"}, "default": "friends_wait"},
+    "friends_wait": {"origin": "temsili_diyalog", "speaker": "{first_friend}", "text": "Hazır mısın? Önce eşyalarını al, kapıda bekliyoruz.", "next": "end"},
+    "bus_1": {"origin": "ogrenci_olayi", "speaker": "", "text": "Yurdun önünde toplandınız.", "next": "bus_2"},
+    "bus_2": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "Otobüsle gitsek? Daha önce hiç metroya binmedim.", "next": "bus_3"},
+    "bus_3": {"origin": "ogrenci_olayi", "speaker": "Deniz", "text": "Bu yolculuk için metro daha hızlı ve rahat olabilir.", "next": "bus_4"},
+    "bus_4": {"origin": "temsili_diyalog", "speaker": "Ekin", "text": "Birlikte gideriz. İstersen önce nerede ineceğimize bakalım.", "next": "metro_choice"},
+    "metro_choice": {
+      "origin": "temsili_diyalog", "speaker": "İç ses", "text": "Ne yapayım?",
+      "choices": [
+        {"id": "sema", "label": "Hat şemasını incele.", "set": {"metro_focus": "sema"}, "next": "map_1"},
+        {"id": "peron", "label": "Arkadaşımla perona yürü.", "set": {"metro_focus": "peron"}, "next": "platform_1"}
+      ]
+    },
+    "map_1": {
+      "origin": "ogretim_etkinligi", "speaker": "", "text": "Temsili hat şeması: Yurt - Çarşı - Aktarma - Kampüs. Bineceğin durakla ineceğin durağı eşleştir.",
+      "choices": [
+        {"id": "kampus", "label": "Yurt ile Kampüs.", "log": true, "next": "map_ok"},
+        {"id": "aktarma", "label": "Yurt ile Aktarma.", "log": true, "next": "map_hint"}
+      ]
+    },
+    "map_hint": {"origin": "temsili_diyalog", "speaker": "Ekin", "text": "Aktarmada inmiyoruz; bizim durak bir sonraki, Kampüs.", "next": "map_ok"},
+    "map_ok": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Dört durak. Kampüs'te ineceğiz.",
+      "note": {"id": "s06_hat", "tab": "gordum", "text": "Metroda yurttan kampüse dört durak var."}, "next": "go_metro"},
+    "platform_1": {"origin": "temsili_diyalog", "speaker": "{first_friend}", "text": "Bu taraftan, beni takip et. Kampüs yönündeki trene bineceğiz.", "next": "go_metro"},
+    "go_metro": {"origin": "ogrenci_olayi", "speaker": "", "text": "Metro istasyonuna doğru yürüyorsunuz. Giriş sağ tarafta.", "next": "end"},
+    "friends_again": {"origin": "temsili_diyalog", "speaker": "{first_friend}", "text": "Metro girişi sağda. Hadi, geç kalmayalım!", "next": "end"},
+
+    "bus_stop": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Otobüs durağı kalabalık. Panoda numaralar yazıyor.", "next": "end"},
+    "bus_stop_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Otobüs de bir seçenek. Ama bugün arkadaşlarımla metroyu deneyeceğim.", "next": "end"},
+
+    "exit_locked": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Önce eşyalarımı alıp arkadaşlarımla konuşayım.", "next": "end"},
+    "ride_1": {"origin": "ogrenci_olayi", "speaker": "", "text": "İlk kez metroya biniyorsun. Kapılar kapanıyor, tren hızla ilerliyor.", "next": "ride_2"},
+    "ride_2": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Bu kadar uzun bir tren nasıl hareket ediyor?", "next": "ride_3"},
+    "ride_3": {"origin": "temsili_diyalog", "speaker": "{first_friend}", "text": "Sanırım bu yolu artık sık kullanacağız.", "next": "ride_card"},
+    "ride_card": {"origin": "ogretim_etkinligi", "speaker": "", "text": "Yol Defteri'nde iki hareket kartını karşılaştır.", "event": "card:S06_moves", "next": "ride_4"},
+    "ride_4": {"origin": "ogrenci_olayi", "speaker": "", "text": "Kısa bir metro yolculuğundan sonra okula vardınız.", "event": "goto:S07", "next": "end"}
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "form": "A",
+  "_not": "Rehberdeki Form A. A ve B formlarının benzer güçlükte olduğu henüz doğrulanmamıştır (pilot gerekir).",
+  "items": [
+    {"id": "K1", "text": "Ada öğrenim yılı boyunca başka ilde yurtta kalıyor ve her sabah okula yürüyor. Hangi hareket göç sayılır? Kısaca nedenini yaz."},
+    {"id": "K2", "text": "Bir genç okul kazandığı için taşınıyor ve ev arıyor. Hangisi neden, hangisi sonuç? Kısaca nedenini yaz."},
+    {"id": "K3", "text": "Yeni öğrenciler gelen mahallede otobüsler dolu. Nasıl bir ilişki olabilir, neyi kontrol edersin?"},
+    {"id": "K4", "text": "Köyden iki kişi ayrılıyor, bakılan hayvan sayısı aynı. Kalanların günü nasıl değişebilir, hangi koşulda değişmeyebilir?"},
+    {"id": "K5", "text": "Bir sokakta park görmedin. Kentin tamamı için ne söyleyebilirsin? Kısaca nedenini yaz."}
+  ]
+}

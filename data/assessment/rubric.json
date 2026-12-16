@@ -1,0 +1,16 @@
+{
+  "_not": "Her madde 0-2 puan, toplam 0-10. Toplam yalnızca beş madde de puanlanmışsa hesaplanır. Yanıtsız ve teknik kayıp ayrı kodlanır. Otomatik puanlama YOKTUR; puanı öğretmen verir.",
+  "scale": {
+    "2": "Doğru ilişkiyi gerekçesiyle kurar.",
+    "1": "Doğru unsurun yalnız birini söyler ya da gerekçesi eksiktir.",
+    "0": "Kavramla çelişen ya da ilgisiz yanıt."
+  },
+  "items": {
+    "K1": {"skill": "Göç ile günlük hareketi ayırır", "evidence": "Yeni yaşam yeri ile günlük gidiş geliş ayrımı",
+      "examples": {"0": "Servis daha uzak gittiği için göçtür.", "1": "Başka şehre gitmesi göçtür.", "2": "Can artık yeni şehirde yaşıyor. Servisle giderken yaşadığı yer değişmiyor."}},
+    "K2": {"skill": "Göç nedeni ile sonucu ayırır", "evidence": "Gerekçeli ve doğru neden-sonuç sırası"},
+    "K3": {"skill": "Göç alan yerdeki etkileri değerlendirir", "evidence": "Talep ilişkisi ve sefer sayısı ya da konut arzı gibi ikinci bir veri"},
+    "K4": {"skill": "Göç veren kırsal yerdeki etkileri değerlendirir", "evidence": "İş paylaşımı ve sonucu değiştirebilecek bir koşul"},
+    "K5": {"skill": "Gözlem ile genellemeyi ayırır", "evidence": "Gözlemin sınırı ve başka yerlerden kanıt toplama önerisi"}
+  }
+}

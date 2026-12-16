@@ -1,0 +1,53 @@
+{
+  "scene": "S02",
+  "title": "Altı kişi, bir küçük oda",
+  "_kaynak": "ogrenci_olayi: 'A karakter yurda yerleşirse' ilk paragraf. Deniz, Ekin, Bora, İpek, Kaan adları temsilidir (öğrenci metninde ad yok).",
+  "nodes": {
+    "intro": {"origin": "ogrenci_olayi", "speaker": "", "text": "Yurt odasındasın. Seninle birlikte altı kişi kalacaksınız. Beşi de farklı yerlerden gelmiş.", "next": "intro_2"},
+    "intro_2": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Sanırım dolap, valizin içinden çıktı.", "next": "end"},
+
+    "wardrobe_1": {"origin": "ogrenci_olayi", "speaker": "", "text": "Dolap çok küçük. Kıyafetlerinin hepsi sığmıyor.", "next": "end"},
+    "wardrobe_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Kapağı kapatmak için biraz bastırmak gerekiyor.", "next": "end"},
+    "desk_1": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "Kitapları koyunca masada defteri açacak yer kalmadı.", "next": "end"},
+    "desk_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Masada altı kişiye bir priz. İlginç bir hesap.", "next": "end"},
+
+    "room_space": {
+      "origin": "temsili_diyalog", "speaker": "Ekin", "text": "Önce yarın lazım olacakları ayırsak?",
+      "choices": [
+        {"id": "books", "label": "Kitapları öne al.", "set": {"packed_first": "books"}, "next": "books_out"},
+        {"id": "clothes", "label": "Kıyafetleri öne al.", "set": {"packed_first": "clothes"}, "next": "clothes_out"}
+      ]
+    },
+    "books_out": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Yarın giyeceklerim valizin üst gözünde.", "next": "pack"},
+    "clothes_out": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Kitapları sabah alırım.", "next": "pack"},
+    "pack": {"origin": "ogretim_etkinligi", "speaker": "", "text": "Seçtiğin eşyaları dolaba ve masaya yerleştir.", "event": "packing", "next": "pack_done"},
+    "pack_done": {"origin": "ogrenci_olayi", "speaker": "", "text": "Bir kısmı yine sığmadı. Valizde kaldı.",
+      "set": {"s02_settled": "evet"},
+      "note": {"id": "s02_dolap", "tab": "gordum", "text": "Dolaba ve masaya eşyalarımın hepsi sığmadı."}, "next": "greet"},
+    "greet": {
+      "origin": "temsili_diyalog", "speaker": "İç ses", "text": "İlk kime selam vereyim?",
+      "choices": [
+        {"id": "deniz", "label": "Deniz'e selam ver.", "set": {"first_friend": "Deniz", "other_friend": "Ekin"}, "next": "greet_deniz"},
+        {"id": "ekin", "label": "Ekin'e selam ver.", "set": {"first_friend": "Ekin", "other_friend": "Deniz"}, "next": "greet_ekin"}
+      ]
+    },
+    "greet_deniz": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Merhaba! Ranzanın üstü mü altı mı? Ben ikisinde de uyuyamam zaten.", "next": "end"},
+    "greet_ekin": {"origin": "temsili_diyalog", "speaker": "Ekin", "text": "Selam! Ben de dün geldim. Oda biraz dar ama alışırız.", "next": "end"},
+    "suitcase_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Valiz yatağın altında, yarı dolu bekliyor.", "next": "end"},
+
+    "deniz_talk": {"type": "branch", "flag": "first_friend", "cases": {"Deniz": "deniz_friend", "Ekin": "deniz_other"}, "default": "deniz_first"},
+    "deniz_first": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Eşyalarını yerleştirince tanışalım mı?", "next": "end"},
+    "deniz_friend": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Yemek saati yaklaştı. Birlikte ineriz.", "next": "end"},
+    "deniz_other": {"origin": "temsili_diyalog", "speaker": "Deniz", "text": "Ben de buradayım! Ben Deniz. Ekin'le tanıştın sanırım.", "next": "end"},
+    "ekin_talk": {"type": "branch", "flag": "first_friend", "cases": {"Ekin": "ekin_friend", "Deniz": "ekin_other"}, "default": "ekin_first"},
+    "ekin_first": {"origin": "temsili_diyalog", "speaker": "Ekin", "text": "Valizin kocaman. Yardım lazım olursa söyle.", "next": "end"},
+    "ekin_friend": {"origin": "temsili_diyalog", "speaker": "Ekin", "text": "Herkes gelince yemeğe ineriz.", "next": "end"},
+    "ekin_other": {"origin": "temsili_diyalog", "speaker": "Ekin", "text": "Ben Ekin. Deniz'in sesi koridordan bile duyuluyor, değil mi?", "next": "end"},
+    "bora_talk": {"origin": "temsili_diyalog", "speaker": "Bora", "text": "Ben de ilk kez yurtta kalıyorum. Ranzanın merdiveni bana küçük geldi.", "next": "end"},
+    "ipek_talk": {"origin": "temsili_diyalog", "speaker": "İpek", "text": "Ben pencere tarafını seçtim. Sabah ışığı uyandırsın diye.", "next": "end"},
+    "kaan_talk": {"origin": "temsili_diyalog", "speaker": "Kaan", "text": "Altı dolap, altı kişi, bir ayna. Sıra yapmamız gerekecek.", "next": "end"},
+
+    "exit_locked": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Önce valizi açıp eşyalarımı yerleştireyim, sonra arkadaşlarla tanışayım.", "next": "end"},
+    "exit_go": {"origin": "ogrenci_olayi", "speaker": "", "text": "Oda arkadaşlarınla tanıştın. Altınız birlikte yemeğe iniyorsunuz.", "event": "goto:S03", "next": "end"}
+  }
+}

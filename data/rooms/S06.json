@@ -1,0 +1,33 @@
+{
+  "id": "S06",
+  "title": "S06 · İlk metro yolculuğu",
+  "bg": "#2b3a42",
+  "bounds": [20, 150, 600, 120],
+  "floor": [
+    [0, 0, 640, 150, "#8cc3e0"],
+    [0, 150, 640, 120, "#c9c1b1"],
+    [0, 270, 640, 90, "#3a3a40"]
+  ],
+  "props": [
+    {"rect": [20, 30, 300, 120], "color": "#c49a6c", "style": "building", "label": "YURT"},
+    {"rect": [150, 120, 30, 30], "color": "#6b4a33", "label": "kapı"},
+    {"rect": [200, 158, 24, 16], "color": "#b5523b", "label": "valiz", "solid": true},
+    {"rect": [40, 150, 28, 44], "color": "#1f5e5b", "label": "durak", "style": "sign", "solid": true},
+    {"rect": [540, 110, 90, 40], "color": "#e3b23c", "style": "building", "label": "METRO"}
+  ],
+  "decor_people": [[80, 230, "#8cc3e0", "#1a1a1a"], [110, 236, "#b5523b", "#2a1d14"]],
+  "npcs": [
+    {"id": "deniz", "name": "Deniz", "pos": [320, 200], "hair": "#2a1d14", "shirt": "#e3b23c", "node": "friends", "again": "friends_again", "again_when": {"flag": "metro_focus"}},
+    {"id": "ekin", "name": "Ekin", "pos": [350, 205], "hair": "#6b4a2b", "shirt": "#8cc3e0", "node": "friends", "again": "friends_again", "again_when": {"flag": "metro_focus"}},
+    {"id": "bora", "name": "Bora", "pos": [380, 198], "hair": "#1a1a1a", "shirt": "#b5523b"},
+    {"id": "ipek", "name": "İpek", "pos": [300, 230], "hair": "#3b2a1a", "shirt": "#f2ebdd"},
+    {"id": "kaan", "name": "Kaan", "pos": [400, 232], "hair": "#2a1d14", "shirt": "#1f5e5b"}
+  ],
+  "interactables": [
+    {"id": "valiz", "pos": [212, 166], "size": [48, 36], "node": "suitcase", "again": "suitcase_again", "again_when": {"flag": "s06_suitcase"}},
+    {"id": "durak", "pos": [54, 182], "size": [50, 50], "node": "bus_stop", "again": "bus_stop_again"}
+  ],
+  "player_start": [165, 175],
+  "on_enter": "intro",
+  "exit": {"rect": [580, 150, 40, 40], "requires": ["s06_suitcase", "metro_focus"], "locked_node": "exit_locked", "node": "ride_1", "label": "Metro >"}
+}

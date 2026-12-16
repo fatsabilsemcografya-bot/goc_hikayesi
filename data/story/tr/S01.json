@@ -1,0 +1,43 @@
+{
+  "scene": "S01",
+  "title": "Valiz ve büyük cadde",
+  "_kaynak": "ogrenci_olayi: göçyolu hikaye.docx (16.12.2026), 'Karakter büyük şehre ilk gittiği zaman şaşırdığı şeyler'. temsili_diyalog: rehberdeki öneri replikler.",
+  "nodes": {
+    "intro": {"origin": "ogrenci_olayi", "speaker": "", "text": "Küçük bir şehirden büyük şehre geldin. Valizinde üniversite kayıt belgen var.", "next": "intro_2"},
+    "intro_2": {"origin": "ogrenci_olayi", "speaker": "", "text": "Her yerde yüksek binalar, ışıklı panolar, mağazalar ve restoranlar var. Trafik hiç durmuyor.", "next": "intro_3"},
+    "intro_3": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Bir dakika… Şu kocaman ekrandaki ayakkabı, bizim dükkândan büyük!", "next": "intro_4"},
+    "intro_4": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Bir ağaç gölgesi bulsam da valizi biraz yere bıraksam.", "next": "first_look"},
+    "first_look": {
+      "origin": "temsili_diyalog", "speaker": "İç ses", "text": "Önce neye baksam?",
+      "choices": [
+        {"id": "trafik", "label": "Caddeye bak.", "set": {"first_observation": "trafik"}, "next": "street_1"},
+        {"id": "kopek", "label": "Köpeği izle.", "set": {"first_observation": "kopek"}, "next": "dog_1"}
+      ]
+    },
+    "street_1": {"origin": "ogrenci_olayi", "speaker": "", "text": "Araçlar art arda geçiyor. Yayalar ışıkta bekliyor. Herkes bir yere yetişiyor gibi.",
+      "note": {"id": "s01_trafik", "tab": "gordum", "text": "Bu saatte trafik yoğundu."}, "next": "street_2"},
+    "street_2": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Bu kadar araba aynı anda nereye gidiyor?", "next": "end"},
+    "street_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Işık yeşile döndü. Bu kez araçlar bekliyor, insanlar koşuyor.", "next": "end"},
+    "dog_1": {"origin": "ogrenci_olayi", "speaker": "", "text": "Tasmalı bir köpek vitrindeki kendi yansımasına bakıp duruyor.",
+      "note": {"id": "s01_kopek", "tab": "gordum", "text": "Burada gördüğüm köpekler tasmalıydı."}, "next": "dog_2"},
+    "dog_2": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Sahibi çekiştirince yansımaya son bir kez bakıp yürüdü.", "next": "end"},
+    "dog_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Bu caddede çok az hayvan var. Gördüklerimin hepsi tasmalı.", "next": "end"},
+    "screen_1": {"origin": "ogrenci_olayi", "speaker": "", "text": "Dev ve ışıklı bir reklam panosu. Ekranda bir ayakkabı dönüyor.", "next": "end"},
+    "screen_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Reklam değişti. Ayakkabı gitti, yerine başka bir ürün geldi.", "next": "end"},
+    "people_1": {"origin": "ogrenci_olayi", "speaker": "", "text": "İnsanlar hızlı ve telaşlı yürüyor. Çoğu çok şık ve özenli giyinmiş.",
+      "note": {"id": "s01_giyim", "tab": "gordum", "text": "Caddedeki insanlar özenli giyinmişti."}, "next": "end"},
+    "people_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Kimse durup etrafa bakmıyor. Bir tek ben bakıyorum galiba.", "next": "end"},
+    "tree_1": {"origin": "ogrenci_olayi", "speaker": "", "text": "Ağaç aradın ama bu caddede yalnızca binalar var.",
+      "note": {"id": "s01_agac", "tab": "merak", "text": "Bu caddede ağaç yok. Kentin başka yerlerinde park var mı?"}, "next": "tree_2"},
+    "tree_2": {"origin": "ogretim_etkinligi", "speaker": "İç ses", "text": "Bir caddeye bakıp bütün kent için karar veremem. Başka yerlere de bakmalıyım.", "next": "end"},
+    "tree_again": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Valizimi bu saksının yanına bırakayım bari.", "next": "end"},
+    "desk_1": {"origin": "temsili_diyalog", "speaker": "Kayıt görevlisi", "text": "Hoş geldin. Belgeni alabilir miyim?", "next": "desk_2"},
+    "desk_2": {"origin": "ogrenci_olayi", "speaker": "", "text": "Valizden kayıt belgeni çıkarıp uzatıyorsun.", "next": "desk_3"},
+    "desk_3": {"origin": "ogrenci_olayi", "speaker": "Kayıt görevlisi", "text": "Kayıt tamamlandı. Yurda geçebilirsin.",
+      "set": {"s01_registered": "evet"},
+      "note": {"id": "s01_kayit", "tab": "gordum", "text": "Üniversite kaydımı tamamladım."}, "next": "end"},
+    "desk_again": {"origin": "temsili_diyalog", "speaker": "Kayıt görevlisi", "text": "Kaydın tamam. Yurt sağ taraftan devam eden yolda.", "next": "end"},
+    "exit_locked": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Önce kayıt noktasına uğramalıyım.", "next": "end"},
+    "exit_go": {"origin": "ogrenci_olayi", "speaker": "", "text": "Valizini alıp yurda geçiyorsun.", "event": "goto:S02", "next": "end"}
+  }
+}

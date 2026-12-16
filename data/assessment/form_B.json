@@ -1,0 +1,11 @@
+{
+  "form": "B",
+  "_not": "Rehberdeki Form B. A ve B formlarının benzer güçlükte olduğu henüz doğrulanmamıştır (pilot gerekir).",
+  "items": [
+    {"id": "K1", "text": "Can başka bir şehre yerleşip her gün fabrikaya servisle gidiyor. Hangi hareket göç sayılır? Kısaca nedenini yaz."},
+    {"id": "K2", "text": "Bir aile yeni iş nedeniyle taşınıyor ve çocuklar yeni okula alışıyor. Hangisi neden, hangisi sonuç? Kısaca nedenini yaz."},
+    {"id": "K3", "text": "Yeni çalışanlar gelen ilçede kiralık ev azalmış. Nasıl bir ilişki olabilir, neyi kontrol edersin?"},
+    {"id": "K4", "text": "Köyden iki kişi ayrılıyor, aynı büyüklükte bahçe sulanacak. İş nasıl değişebilir, hangi koşulda değişmeyebilir?"},
+    {"id": "K5", "text": "Bir köyde bir evde internet yok. Köyün geri kalanı için ne söyleyebilirsin? Kısaca nedenini yaz."}
+  ]
+}
