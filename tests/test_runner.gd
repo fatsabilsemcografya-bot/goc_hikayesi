@@ -10,6 +10,7 @@ var passed := 0
 var failed := 0
 var lines: Array[String] = []
 var covered := {}  # "S03/focus/saat" -> true
+var visited_areas := {}  # oynanışlarda girilen mekânlar
 
 
 func _ready() -> void:
@@ -30,6 +31,8 @@ func _ready() -> void:
 	test_research_on()
 	test_csv_escaping()
 	test_play_metrics()
+	test_areas()
+	test_pixel_art()
 	await test_ui_smoke()
 
 	Settings.research_mode = old_research
@@ -105,7 +108,7 @@ func run_dialogue(scene: String, node: String, rng: RandomNumberGenerator) -> St
 		var ev := r.event()
 		if ev != "":
 			var kind := ev.get_slice(":", 0)
-			if kind in ["goto", "end_day", "chapter_end"]:
+			if kind in ["goto", "end_day", "chapter_end", "area"]:
 				return ev
 			if kind == "card":
 				_sim_card(ev.get_slice(":", 1), rng)
@@ -127,27 +130,77 @@ func _sim_card(id: String, rng: RandomNumberGenerator) -> void:
 		GameState.set_flag(str(card.done_flag), "evet")
 
 
-func play_scene(id: String, rng: RandomNumberGenerator) -> String:
-	var rd := StoryDB.room(id)
+## Bir mekânın etkileşim hedefleri. Kapıyla girilen isteğe bağlı mekânların hedefleri de eklenir
+## (oyuncu o mekâna yürüyüp oradaki nesnelere bakabilir).
+func _targets_of(room_id: String, rd: Dictionary) -> Array:
 	var targets: Array = []
 	for it in rd.get("interactables", []):
-		targets.append({"data": it, "id": str(it.id)})
+		targets.append({"data": it, "id": str(it.id), "room": room_id})
 	for n in rd.get("npcs", []):
 		if n.has("node"):
-			targets.append({"data": n, "id": "npc_" + str(n.id)})
+			targets.append({"data": n, "id": "npc_" + str(n.id), "room": room_id})
+	for door in rd.get("doors", []):
+		var other := str(door.to)
+		if other == room_id:
+			continue
+		var od := StoryDB.room(other)
+		if od.has("on_enter"):
+			targets.append({"data": {"node": od.on_enter}, "id": "_giris_" + other, "room": other, "once": true})
+		for it in od.get("interactables", []):
+			targets.append({"data": it, "id": str(it.id), "room": other})
+		for n in od.get("npcs", []):
+			if n.has("node"):
+				targets.append({"data": n, "id": "npc_" + str(n.id), "room": other})
+	return targets
+
+
+func play_scene(id: String, rng: RandomNumberGenerator) -> String:
+	var room_id := str(StoryDB.room(id).get("start_area", id))
+	var rd := StoryDB.room(room_id)
+	var targets := _targets_of(room_id, rd)
 	if rd.has("on_enter"):
 		var res := run_dialogue(id, str(rd.on_enter), rng)
+		if res.begins_with("area:"):
+			return play_area(id, res.get_slice(":", 1), rng, 0)
 		if res != "":
 			return res
+	return _play_room(id, room_id, rd, targets, rng, 0)
+
+
+func play_area(id: String, room_id: String, rng: RandomNumberGenerator, depth: int) -> String:
+	if depth > 6:
+		return "mekân döngüsü"
+	var rd := StoryDB.room(room_id)
+	if rd.is_empty():
+		return "mekân yok: " + room_id
+	visited_areas[room_id] = true
+	if rd.has("on_enter") and GameState.seen_count("_giris_" + room_id) == 0:
+		GameState.mark_seen("_giris_" + room_id)
+		var res := run_dialogue(id, str(rd.on_enter), rng)
+		if res.begins_with("area:"):
+			return play_area(id, res.get_slice(":", 1), rng, depth + 1)
+		if res != "":
+			return res
+	return _play_room(id, room_id, rd, _targets_of(room_id, rd), rng, depth)
+
+
+func _play_room(id: String, room_id: String, rd: Dictionary, targets: Array, rng: RandomNumberGenerator, depth: int) -> String:
+	visited_areas[room_id] = true
 	for round in 30:
 		var order := targets.duplicate()
 		order.shuffle()
 		for t in order:
 			if rng.randf() < 0.3 and round > 0:
 				continue
+			if t.get("once", false):
+				if GameState.seen_count(t.id) > 0:
+					continue
+				visited_areas[t.room] = true
 			var node := MainScript.pick_node(t.data, t.id, GameState)
 			GameState.mark_seen(t.id)
 			var res := run_dialogue(id, node, rng)
+			if res.begins_with("area:"):
+				return play_area(id, res.get_slice(":", 1), rng, depth + 1)
 			if res != "":
 				return res
 		var ex = rd.get("exit", null)
@@ -157,9 +210,11 @@ func play_scene(id: String, rng: RandomNumberGenerator) -> String:
 				if not GameState.has_flag(f):
 					open = false
 			var res2 := run_dialogue(id, str(ex.node) if open else str(ex.get("locked_node", "exit_locked")), rng)
+			if res2.begins_with("area:"):
+				return play_area(id, res2.get_slice(":", 1), rng, depth + 1)
 			if res2 != "":
 				return res2
-	return "takıldı"
+	return "takıldı (%s)" % room_id
 
 
 ## Tüm bölümü baştan sona oynar. Başarılıysa "" döner, değilse hata açıklaması.
@@ -329,7 +384,79 @@ func test_play_metrics() -> void:
 	Settings.research_mode = false
 
 
+func test_areas() -> void:
+	var all: Array[String] = []
+	for sid in GameState.SCENES:
+		all.append_array(StoryDB.areas_of(sid))
+	check(all.size() >= 4, "Yeni mekânlar bulundu (%d)" % all.size(), ", ".join(all))
+	var missing: Array[String] = []
+	for a in all:
+		if not visited_areas.has(a):
+			missing.append(a)
+	check(missing.is_empty(), "Her mekâna oynanışta girildi", ", ".join(missing))
+	GameState.new_game("kiz")
+	GameState.scene_id = "S06"
+	GameState.area = "S06_peron"
+	GameState.save_game()
+	GameState.new_game("erkek")
+	check(GameState.load_game() == OK and GameState.area == "S06_peron", "Mekân kayda yazılıp geri yükleniyor")
+	var d := GameState.to_dict()
+	d["area"] = "S02_koridor"
+	GameState.from_dict(d)
+	check(GameState.area == "", "Sahneyle uyuşmayan mekân kayıttan atılıyor")
+
+
+func test_pixel_art() -> void:
+	var look: Dictionary = CharacterArt.PLAYERS.kiz
+	var ok := true
+	for dir in ["down", "up", "side"]:
+		for f in 3:
+			var t := PixelArt.char_texture(look, dir, f)
+			ok = ok and t != null and t.get_width() == 16 and t.get_height() == 24
+	check(ok, "Karakter kareleri 16x24 (3 yön x 3 kare)")
+	var por := PixelArt.portrait(CharacterArt.PLAYERS.erkek)
+	check(por != null and por.get_width() == 24 and por.get_height() == 24, "Portre 24x24")
+	var img := PixelArt.char_texture({"shirt": "#ff0000", "hair": "#00ff00"}, "down", 0).get_image()
+	var has_shirt := false
+	for y in 24:
+		for x in 16:
+			if img.get_pixel(x, y).is_equal_approx(Color("#ff0000")):
+				has_shirt = true
+	check(has_shirt, "Karakter rengi görünüş sözlüğünden geliyor")
+	var bad_styles: Array[String] = []
+	var no_name: Array[String] = []
+	var labels: Array[String] = []
+	for sid in GameState.SCENES:
+		var ids: Array = [sid]
+		ids.append_array(StoryDB.areas_of(sid))
+		for rid in ids:
+			var rd := StoryDB.room(rid)
+			for p in rd.get("props", []):
+				var st := str(p.get("style", "box"))
+				if not (st in PixelPainter.STYLES):
+					bad_styles.append("%s:%s" % [rid, st])
+				if p.get("show_label", false):
+					labels.append("%s:%s" % [rid, p.get("label", "")])
+			for it in rd.get("interactables", []):
+				if str(it.get("name", "")) == "":
+					no_name.append("%s:%s" % [rid, it.id])
+	check(bad_styles.is_empty(), "Bütün eşya stilleri çizilebiliyor", ", ".join(bad_styles))
+	check(no_name.is_empty(), "Her etkileşim nesnesinin seçilince görünen adı var", ", ".join(no_name))
+	check(labels.is_empty(), "Eşyaların üzerine yazı yazılmıyor (yalnız tabela/pano)", ", ".join(labels))
+
+
 # --- Arayüz duman testi -----------------------------------------------------
+
+func _advance_dialogue(main: Node, steps: int) -> void:
+	for i in steps:
+		if main.runner.finished:
+			break
+		if main.runner.has_choices():
+			main._on_choice(0)
+		else:
+			main._on_advance()
+		await get_tree().process_frame
+
 
 func test_ui_smoke() -> void:
 	var main: Node = load("res://scenes/main.tscn").instantiate()
@@ -341,16 +468,24 @@ func test_ui_smoke() -> void:
 	main._start_new("kiz")
 	await get_tree().process_frame
 	await get_tree().physics_frame
-	check(main.room != null and GameState.mode == GameState.Mode.DIALOGUE, "S01 yükleniyor ve giriş konuşması başlıyor")
-	for i in 10:
-		if main.runner.finished:
-			break
-		if main.runner.has_choices():
-			main._on_choice(0)
-		else:
-			main._on_advance()
-		await get_tree().process_frame
-	check(GameState.has_flag("first_observation"), "Giriş konuşması ilk gözlem seçimine ulaşıyor")
+	check(main.room != null and GameState.mode == GameState.Mode.DIALOGUE and main.room.data.id == "S01_otogar", "S01 otogarda başlıyor ve giriş konuşması açılıyor")
+	await _advance_dialogue(main, 10)
+	main._on_exit(main.room.data.exit)
+	await get_tree().process_frame
+	await _advance_dialogue(main, 20)
+	check(main.room.data.id == "S01" and GameState.has_flag("first_observation"), "Otogardan caddeye geçiliyor; konuşma ilk gözlem seçimine ulaşıyor")
+	main.enter_scene("S02")
+	await get_tree().process_frame
+	await _advance_dialogue(main, 10)
+	main._end_dialogue()
+	main._on_door(main.room.data.doors[0])
+	await get_tree().process_frame
+	check(main.room.data.id == "S02_koridor" and GameState.area == "S02_koridor", "Kapıdan yurt koridoruna geçiliyor")
+	main._end_dialogue()
+	main._on_door(main.room.data.doors[0])
+	await get_tree().process_frame
+	check(main.room.data.id == "S02", "Koridordan odaya dönülüyor")
+	check(not main.speaker_look("Deniz").is_empty() and main.speaker_look("").is_empty(), "Konuşanın portresi bulunuyor; anlatıcı portresiz")
 	main._open_notebook()
 	await get_tree().process_frame
 	check(main.notebook.visible, "Yol Defteri açılıyor")

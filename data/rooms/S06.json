@@ -1,33 +1,186 @@
 {
   "id": "S06",
   "title": "S06 · İlk metro yolculuğu",
-  "bg": "#2b3a42",
+  "bg": "#000000",
   "bounds": [20, 150, 600, 120],
   "floor": [
-    [0, 0, 640, 150, "#8cc3e0"],
-    [0, 150, 640, 120, "#c9c1b1"],
-    [0, 270, 640, 90, "#3a3a40"]
+    [0, 0, 640, 150, "#8fb4c9"],
+    [0, 110, 640, 40, "#7c9aa8"],
+    [0, 150, 640, 120, "#b9b1a1", "sidewalk"],
+    [0, 268, 640, 4, "#6a655c"],
+    [0, 272, 640, 88, "#34343a", "asphalt"]
   ],
   "props": [
-    {"rect": [20, 30, 300, 120], "color": "#c49a6c", "style": "building", "label": "YURT"},
-    {"rect": [150, 120, 30, 30], "color": "#6b4a33", "label": "kapı"},
-    {"rect": [200, 158, 24, 16], "color": "#b5523b", "label": "valiz", "solid": true},
-    {"rect": [40, 150, 28, 44], "color": "#1f5e5b", "label": "durak", "style": "sign", "solid": true},
-    {"rect": [540, 110, 90, 40], "color": "#e3b23c", "style": "building", "label": "METRO"}
+    {
+      "rect": [20, 30, 300, 120],
+      "color": "#b98a62",
+      "style": "building",
+      "lit": "#f6e3a1"
+    },
+    {
+      "rect": [140, 106, 50, 12],
+      "color": "#1f5e5b",
+      "label": "YURT",
+      "style": "sign"
+    },
+    {
+      "rect": [150, 120, 30, 30],
+      "color": "#6b4a33",
+      "style": "door"
+    },
+    {
+      "rect": [340, 60, 180, 90],
+      "color": "#6f7f8a",
+      "style": "building"
+    },
+    {
+      "rect": [200, 158, 24, 16],
+      "color": "#b5523b",
+      "style": "suitcase",
+      "solid": true
+    },
+    {
+      "rect": [28, 150, 56, 6],
+      "color": "#3f6f8f",
+      "style": "box"
+    },
+    {
+      "rect": [40, 150, 28, 44],
+      "color": "#1f5e5b",
+      "label": "DURAK",
+      "style": "sign",
+      "solid": true
+    },
+    {
+      "rect": [74, 176, 40, 10],
+      "color": "#3f6f8f",
+      "style": "bench"
+    },
+    {
+      "rect": [540, 106, 90, 44],
+      "color": "#3a4652",
+      "style": "building"
+    },
+    {
+      "rect": [560, 96, 50, 12],
+      "color": "#b5523b",
+      "label": "METRO",
+      "style": "sign"
+    },
+    {
+      "rect": [566, 118, 40, 32],
+      "color": "#8a8f93",
+      "style": "stairs"
+    },
+    {
+      "rect": [270, 160, 10, 60],
+      "style": "lamp"
+    },
+    {
+      "rect": [480, 160, 10, 60],
+      "style": "lamp"
+    },
+    {
+      "rect": [420, 128, 16, 24],
+      "color": "#4f7f4a",
+      "style": "tree"
+    }
   ],
-  "decor_people": [[80, 230, "#8cc3e0", "#1a1a1a"], [110, 236, "#b5523b", "#2a1d14"]],
+  "decor_people": [
+    [80, 230, "#8cc3e0", "#1a1a1a", "#a8714c"],
+    [110, 236, "#b5523b", "#2a1d14", "#e8c09a", "long"]
+  ],
   "npcs": [
-    {"id": "deniz", "name": "Deniz", "pos": [320, 200], "hair": "#2a1d14", "shirt": "#e3b23c", "node": "friends", "again": "friends_again", "again_when": {"flag": "metro_focus"}},
-    {"id": "ekin", "name": "Ekin", "pos": [350, 205], "hair": "#6b4a2b", "shirt": "#8cc3e0", "node": "friends", "again": "friends_again", "again_when": {"flag": "metro_focus"}},
-    {"id": "bora", "name": "Bora", "pos": [380, 198], "hair": "#1a1a1a", "shirt": "#b5523b"},
-    {"id": "ipek", "name": "İpek", "pos": [300, 230], "hair": "#3b2a1a", "shirt": "#f2ebdd"},
-    {"id": "kaan", "name": "Kaan", "pos": [400, 232], "hair": "#2a1d14", "shirt": "#1f5e5b"}
+    {
+      "id": "deniz",
+      "name": "Deniz",
+      "pos": [320, 200],
+      "hair": "#2a1d14",
+      "shirt": "#e3b23c",
+      "node": "friends",
+      "again": "friends_again",
+      "again_when": {
+        "flag": "metro_focus"
+      },
+      "skin": "#d9a67e",
+      "pants": "#3a4a6a"
+    },
+    {
+      "id": "ekin",
+      "name": "Ekin",
+      "pos": [350, 205],
+      "hair": "#6b4a2b",
+      "shirt": "#8cc3e0",
+      "node": "friends",
+      "again": "friends_again",
+      "again_when": {
+        "flag": "metro_focus"
+      },
+      "skin": "#e8c09a",
+      "long_hair": true,
+      "pants": "#4a4a58"
+    },
+    {
+      "id": "bora",
+      "name": "Bora",
+      "pos": [380, 198],
+      "hair": "#1a1a1a",
+      "shirt": "#b5523b",
+      "skin": "#a8714c",
+      "pants": "#2e3440"
+    },
+    {
+      "id": "ipek",
+      "name": "İpek",
+      "pos": [300, 230],
+      "hair": "#3b2a1a",
+      "shirt": "#f2ebdd",
+      "skin": "#c98f66",
+      "long_hair": true,
+      "pants": "#5b6770"
+    },
+    {
+      "id": "kaan",
+      "name": "Kaan",
+      "pos": [400, 232],
+      "hair": "#2a1d14",
+      "shirt": "#1f5e5b",
+      "skin": "#e2b791",
+      "pants": "#3a3a40"
+    }
   ],
   "interactables": [
-    {"id": "valiz", "pos": [212, 166], "size": [48, 36], "node": "suitcase", "again": "suitcase_again", "again_when": {"flag": "s06_suitcase"}},
-    {"id": "durak", "pos": [54, 182], "size": [50, 50], "node": "bus_stop", "again": "bus_stop_again"}
+    {
+      "id": "valiz",
+      "pos": [212, 166],
+      "size": [48, 36],
+      "node": "suitcase",
+      "again": "suitcase_again",
+      "again_when": {
+        "flag": "s06_suitcase"
+      },
+      "name": "Valiz"
+    },
+    {
+      "id": "durak",
+      "pos": [54, 182],
+      "size": [50, 50],
+      "node": "bus_stop",
+      "again": "bus_stop_again",
+      "name": "Otobüs durağı"
+    }
   ],
   "player_start": [165, 175],
   "on_enter": "intro",
-  "exit": {"rect": [580, 150, 40, 40], "requires": ["s06_suitcase", "metro_focus"], "locked_node": "exit_locked", "node": "ride_1", "label": "Metro >"}
+  "exit": {
+    "rect": [580, 150, 40, 40],
+    "requires": ["s06_suitcase", "metro_focus"],
+    "locked_node": "exit_locked",
+    "node": "station_go",
+    "label": "Metro"
+  },
+  "cars": {
+    "lanes": [298, 336],
+    "colors": ["#b5523b", "#e3b23c", "#8cc3e0", "#f2ebdd", "#1f5e5b"]
+  }
 }

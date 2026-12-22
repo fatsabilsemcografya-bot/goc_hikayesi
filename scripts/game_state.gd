@@ -8,7 +8,7 @@ signal flags_changed
 enum Mode { EXPLORE, DIALOGUE, CHOICE, ACTIVITY, PAUSE }
 
 const SAVE_VERSION := 1
-const BUILD_VERSION := "0.1.0"
+const BUILD_VERSION := "0.2.0"
 const SAVE_DIR := "user://kayit"
 const SAVE_PATH := "user://kayit/goc_yolu_kayit.json"
 const BACKUP_PATH := "user://kayit/goc_yolu_kayit_yedek.json"
@@ -26,6 +26,7 @@ var seen := {}               # nesne kimliği -> bakılma sayısı
 var notebook: Array = []     # {id, tab, text, origin, edited}
 var helped_log: Array = []   # yardımla yapılan görevler; PUANA EKLENMEZ
 var chapter_finished := false
+var area := ""  # sahne içindeki mekân (boşsa sahnenin ana odası)
 var research_code := ""     # araştırma modunda ön ölçüm kodu; boşsa oyun ölçüsü yazılmaz
 
 
@@ -39,6 +40,7 @@ func new_game(chosen_character: String) -> void:
 	helped_log = []
 	chapter_finished = false
 	research_code = ""
+	area = ""
 	notebook_changed.emit()
 	flags_changed.emit()
 
@@ -139,6 +141,7 @@ func to_dict() -> Dictionary:
 		"helped_log": helped_log,
 		"chapter_finished": chapter_finished,
 		"research_code": research_code,
+		"area": area,
 	}
 
 
@@ -159,6 +162,9 @@ func from_dict(d: Dictionary) -> bool:
 	helped_log = d.get("helped_log", [])
 	chapter_finished = bool(d.get("chapter_finished", false))
 	research_code = str(d.get("research_code", ""))
+	area = str(d.get("area", ""))
+	if not area.begins_with(scene_id):
+		area = ""
 	notebook_changed.emit()
 	flags_changed.emit()
 	return true

@@ -29,6 +29,28 @@ func _ready() -> void:
 		main._end_dialogue()
 		await _wait(3)
 		await _shot("sahne_%s" % id)
+		for area in StoryDB.areas_of(id):
+			main.enter_area(area)
+			await _wait(6)
+			await _shot("mekan_%s_giris" % area)
+			main.runner.finished = true
+			main._end_dialogue()
+			await _wait(3)
+			await _shot("mekan_%s" % area)
+	# Seçili nesne adı ve konuşma kutusu portresi
+	GameState.new_game("kiz")
+	main.enter_scene("S02")
+	await _wait(3)
+	main.runner.finished = true
+	main._end_dialogue()
+	main.room.player.position = Vector2(175, 185)
+	main.room.player.facing = Vector2.LEFT
+	await _wait(8)
+	await _shot("sahne_S02_secili_nesne")
+	main.start_dialogue("deniz_first")
+	await _wait(4)
+	await _shot("konusma_portre")
+	main._end_dialogue()
 	GameState.new_game("erkek")
 	main.enter_scene("S02")
 	await _wait(4)

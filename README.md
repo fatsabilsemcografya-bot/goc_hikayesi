@@ -1,11 +1,11 @@
-# Göç Yolu (prototip 0.1.0)
+# Göç Yolu (prototip 0.2.0)
 
 Ortaokul öğrencileri için göç kavramını (göç / günlük hareket, neden / sonuç, göç alan ve göç veren yerdeki etkiler, gözlem / genelleme) öğrencilerin yazdığı bir öykü üzerinden işleyen, çevrim dışı çalışan 2B anlatı oyunu. TÜBİTAK 2204-B hazırlığı için yapılmıştır.
 
 - **Motor:** Godot **4.7.2** (stable, resmî sürüm), GDScript, Compatibility (OpenGL 3.3) oluşturucu.
 - **Ekran:** 640 × 360 mantıksal çözünürlük, pencere 1280 × 720, oran korunarak ölçeklenir.
 - **İnternet:** Gerekmez. Oyun hiçbir yere veri göndermez.
-- **Görseller:** Geçici, kodla çizilmiş. Nihai görsel planı: `docs/gorsel_kayitlari.md`.
+- **Görseller:** Bu proje için kodla üretilen özgün piksel sanat (karakterler, portreler, eşyalar, zeminler). Hiçbir oyunun görseli, karakteri, yazı tipi ya da müziği kullanılmadı. Ayrıntı: `docs/gorsel_kayitlari.md`.
 
 ## Çalıştırma
 
@@ -26,6 +26,18 @@ Windows paketi bu sürümde **hazırlanmadı**: bilgisayarda Godot dışa aktarm
 | Köken etiketlerini göster (öğretmen için) | F3 (konuşma açıkken) |
 
 Tuşlar Ayarlar'dan değiştirilebilir. Ayarlar'da ayrıca anında metin, ses kapatma ve yazı boyutu var. Fare zorunlu değil.
+
+## Mekânlar (0.2.0)
+
+Her sahnenin bir ana mekânı ve bazılarının gezilebilir alt mekânları var. Alt mekânlar aynı öykü dosyasını kullanır.
+
+| Sahne | Mekânlar | Öğretim amacı |
+|---|---|---|
+| S01 | Otobüs terminali → cadde ve kayıt noktası | Kalkış/varış panoları; ailesiyle taşınan Nur ile her hafta köyüne gidip dönen Can'ı karşılaştırma (göç / gidip gelme). |
+| S02 | Yurt odası ↔ yurt koridoru (isteğe bağlı) | Memleket panosu: raptiyelerle göç alan yer fikri; tek yurdun bilgisiyle genelleme yapılamayacağı. |
+| S06 | Yurt önü → metro peronu → metro vagonu | Hat şeması; her gün işe gidip dönen yolcular (günlük hareket) ile ailesiyle taşınan Zeynep (göç). |
+
+Alt mekân karakterleri ve konuşmaları `temsili_diyalog` ya da `ogretim_etkinligi` köken etiketi taşır; öğrenci metninde geçmezler.
 
 ## Oyunun içeriği
 
@@ -95,7 +107,7 @@ Oyun her açılışta bütün dosyaları denetler. Yazım hatası, olmayan bir d
 
 ## Bilinen sınırlılıklar
 
-- Görseller ve sesler geçici; ses dosyası yok, ses olayları yazılı altyazıyla gösteriliyor.
+- Ses dosyası yok (konuşma sesi kodla üretilen kısa bir bip); ses olayları yazılı altyazıyla gösteriliyor.
 - Portreler henüz yok.
 - Gerçek öğrencilerle oyun testi yapılmadı; A/B formlarının eşdeğerliği doğrulanmadı.
 - Windows `.exe` paketi hazırlanmadı (dışa aktarma şablonu kurulu değil).

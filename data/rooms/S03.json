@@ -1,33 +1,183 @@
 {
   "id": "S03",
   "title": "S03 · Uzun sıra",
-  "bg": "#2e2a26",
+  "bg": "#000000",
   "bounds": [60, 60, 520, 250],
   "floor": [
-    [50, 30, 540, 290, "#8f8577"],
-    [60, 60, 520, 250, "#d8cfbf"]
+    [54, 24, 532, 292, "#1f1a16"],
+    [60, 60, 520, 250, "#cfc4b0", "checker"]
   ],
   "props": [
-    {"rect": [120, 62, 300, 24], "color": "#1f5e5b", "label": "servis", "solid": true},
-    {"rect": [500, 36, 22, 22], "color": "#f2ebdd", "label": "saat", "style": "clock"},
-    {"rect": [200, 182, 120, 28], "color": "#9c6b45", "label": "masa", "solid": true},
-    {"rect": [380, 182, 120, 28], "color": "#9c6b45", "label": "masa", "solid": true},
-    {"rect": [430, 188, 18, 12], "color": "#f2ebdd", "label": "tepsi"}
+    {
+      "rect": [60, 30, 520, 32],
+      "color": "#9b8a6e",
+      "style": "wall"
+    },
+    {
+      "rect": [80, 34, 36, 22],
+      "style": "wall_window"
+    },
+    {
+      "rect": [140, 36, 20, 24],
+      "style": "poster",
+      "color": "#f2e08a"
+    },
+    {
+      "rect": [120, 62, 300, 26],
+      "color": "#9aa3a8",
+      "style": "counter",
+      "stations": 4,
+      "open": [0, 2],
+      "solid": true
+    },
+    {
+      "rect": [500, 36, 22, 22],
+      "color": "#f2ebdd",
+      "style": "clock"
+    },
+    {
+      "rect": [200, 182, 120, 28],
+      "color": "#9c6b45",
+      "style": "table",
+      "solid": true
+    },
+    {
+      "rect": [380, 182, 120, 28],
+      "color": "#9c6b45",
+      "style": "table",
+      "solid": true
+    },
+    {
+      "rect": [204, 214, 112, 8],
+      "color": "#6b4a33",
+      "style": "bench"
+    },
+    {
+      "rect": [384, 214, 112, 8],
+      "color": "#6b4a33",
+      "style": "bench"
+    },
+    {
+      "rect": [204, 172, 112, 8],
+      "color": "#6b4a33",
+      "style": "bench"
+    },
+    {
+      "rect": [384, 172, 112, 8],
+      "color": "#6b4a33",
+      "style": "bench"
+    },
+    {
+      "rect": [430, 188, 18, 12],
+      "style": "tray"
+    },
+    {
+      "rect": [230, 188, 16, 11],
+      "style": "tray"
+    },
+    {
+      "rect": [270, 190, 16, 11],
+      "style": "tray"
+    },
+    {
+      "rect": [554, 270, 22, 28],
+      "color": "#4f7f4a",
+      "style": "plant",
+      "solid": true
+    }
   ],
-  "decor_people": [[440, 105, "#b5523b", "#2a1d14"], [465, 108, "#8cc3e0", "#1a1a1a"], [490, 104, "#e3b23c", "#3b2a1a"], [515, 110, "#2b2b3a", "#6b4a2b"], [540, 106, "#1f5e5b", "#2a1d14"]],
+  "decor_people": [
+    [440, 105, "#b5523b", "#2a1d14", "#d9a67e"],
+    [465, 108, "#8cc3e0", "#1a1a1a", "#a8714c"],
+    [490, 104, "#e3b23c", "#3b2a1a", "#e8c09a", "long"],
+    [515, 110, "#2b2b3a", "#6b4a2b", "#c98f66"],
+    [540, 106, "#1f5e5b", "#2a1d14", "#e2b791", "long"],
+    [560, 112, "#7a4f8a", "#5a4632", "#d9a67e"]
+  ],
   "npcs": [
-    {"id": "deniz", "name": "Deniz", "pos": [230, 170], "hair": "#2a1d14", "shirt": "#e3b23c", "node": "friends_look"},
-    {"id": "ekin", "name": "Ekin", "pos": [290, 170], "hair": "#6b4a2b", "shirt": "#8cc3e0", "node": "friends_look"},
-    {"id": "bora", "name": "Bora", "pos": [220, 226], "hair": "#1a1a1a", "shirt": "#b5523b"},
-    {"id": "ipek", "name": "İpek", "pos": [260, 226], "hair": "#3b2a1a", "shirt": "#f2ebdd"},
-    {"id": "kaan", "name": "Kaan", "pos": [300, 226], "hair": "#2a1d14", "shirt": "#1f5e5b"}
+    {
+      "id": "deniz",
+      "name": "Deniz",
+      "pos": [230, 170],
+      "hair": "#2a1d14",
+      "shirt": "#e3b23c",
+      "node": "friends_look",
+      "skin": "#d9a67e",
+      "pants": "#3a4a6a"
+    },
+    {
+      "id": "ekin",
+      "name": "Ekin",
+      "pos": [290, 170],
+      "hair": "#6b4a2b",
+      "shirt": "#8cc3e0",
+      "node": "friends_look",
+      "skin": "#e8c09a",
+      "long_hair": true,
+      "pants": "#4a4a58"
+    },
+    {
+      "id": "bora",
+      "name": "Bora",
+      "pos": [220, 226],
+      "hair": "#1a1a1a",
+      "shirt": "#b5523b",
+      "skin": "#a8714c",
+      "pants": "#2e3440"
+    },
+    {
+      "id": "ipek",
+      "name": "İpek",
+      "pos": [260, 226],
+      "hair": "#3b2a1a",
+      "shirt": "#f2ebdd",
+      "skin": "#c98f66",
+      "long_hair": true,
+      "pants": "#5b6770"
+    },
+    {
+      "id": "kaan",
+      "name": "Kaan",
+      "pos": [300, 226],
+      "hair": "#2a1d14",
+      "shirt": "#1f5e5b",
+      "skin": "#e2b791",
+      "pants": "#3a3a40"
+    }
   ],
   "interactables": [
-    {"id": "servis", "pos": [270, 96], "size": [300, 22], "node": "service_look", "again": "service_again"},
-    {"id": "saat", "pos": [510, 72], "size": [50, 28], "node": "clock_look", "again": "clock_again"},
-    {"id": "tepsi", "pos": [440, 196], "size": [140, 56], "node": "tray_look", "again": "tray_again"}
+    {
+      "id": "servis",
+      "pos": [270, 96],
+      "size": [300, 22],
+      "node": "service_look",
+      "again": "service_again",
+      "name": "Servis bölümü"
+    },
+    {
+      "id": "saat",
+      "pos": [510, 72],
+      "size": [50, 28],
+      "node": "clock_look",
+      "again": "clock_again",
+      "name": "Duvar saati"
+    },
+    {
+      "id": "tepsi",
+      "pos": [440, 196],
+      "size": [140, 56],
+      "node": "tray_look",
+      "again": "tray_again",
+      "name": "Tepsi"
+    }
   ],
   "player_start": [400, 260],
   "on_enter": "intro",
-  "exit": {"rect": [60, 176, 14, 44], "requires": ["S03_queue_done"], "locked_node": "exit_locked", "node": "exit_go", "label": "< Oda"}
+  "exit": {
+    "rect": [60, 176, 14, 44],
+    "requires": ["S03_queue_done"],
+    "locked_node": "exit_locked",
+    "node": "exit_go",
+    "label": "Oda"
+  }
 }

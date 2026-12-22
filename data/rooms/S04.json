@@ -3,19 +3,80 @@
   "layout": "S02",
   "title": "S04 · Paketteki ekmek",
   "_not": "S02 odası yeniden kullanılır (layout). Akşam ışığı.",
-  "bg": "#22180f",
+  "bg": "#000000",
   "npcs": [
-    {"id": "deniz", "name": "Deniz", "pos": [300, 160], "hair": "#2a1d14", "shirt": "#e3b23c", "node": "deniz_again"},
-    {"id": "ekin", "name": "Ekin", "pos": [400, 132], "hair": "#6b4a2b", "shirt": "#8cc3e0", "node": "ekin_talk"},
-    {"id": "bora", "name": "Bora", "pos": [240, 250], "hair": "#1a1a1a", "shirt": "#b5523b", "node": "bora_talk"},
-    {"id": "ipek", "name": "İpek", "pos": [450, 240], "hair": "#3b2a1a", "shirt": "#f2ebdd", "node": "ipek_talk"},
-    {"id": "kaan", "name": "Kaan", "pos": [190, 90], "hair": "#2a1d14", "shirt": "#1f5e5b", "node": "kaan_talk"}
+    {
+      "id": "deniz",
+      "name": "Deniz",
+      "pos": [300, 160],
+      "hair": "#2a1d14",
+      "shirt": "#e3b23c",
+      "node": "deniz_again",
+      "skin": "#d9a67e",
+      "pants": "#3a4a6a"
+    },
+    {
+      "id": "ekin",
+      "name": "Ekin",
+      "pos": [400, 132],
+      "hair": "#6b4a2b",
+      "shirt": "#8cc3e0",
+      "node": "ekin_talk",
+      "skin": "#e8c09a",
+      "long_hair": true,
+      "pants": "#4a4a58"
+    },
+    {
+      "id": "bora",
+      "name": "Bora",
+      "pos": [240, 250],
+      "hair": "#1a1a1a",
+      "shirt": "#b5523b",
+      "node": "bora_talk",
+      "skin": "#a8714c",
+      "pants": "#2e3440"
+    },
+    {
+      "id": "ipek",
+      "name": "İpek",
+      "pos": [450, 240],
+      "hair": "#3b2a1a",
+      "shirt": "#f2ebdd",
+      "node": "ipek_talk",
+      "skin": "#c98f66",
+      "long_hair": true,
+      "pants": "#5b6770"
+    },
+    {
+      "id": "kaan",
+      "name": "Kaan",
+      "pos": [190, 90],
+      "hair": "#2a1d14",
+      "shirt": "#1f5e5b",
+      "node": "kaan_talk",
+      "skin": "#e2b791",
+      "pants": "#3a3a40"
+    }
   ],
   "interactables": [
-    {"id": "telefon", "pos": [458, 165], "size": [36, 100], "node": "phone_look", "again": "phone_again"}
+    {
+      "id": "telefon",
+      "pos": [458, 165],
+      "size": [36, 100],
+      "node": "phone_look",
+      "again": "phone_again",
+      "name": "Telefon"
+    }
   ],
   "tint": "#c8a0ff30",
   "player_start": [360, 260],
   "on_enter": "intro",
-  "exit": {"rect": [300, 296, 40, 14], "requires": ["phone_thought"], "locked_node": "exit_locked", "node": "exit_go", "label": "Koridor v"}
+  "exit": {
+    "rect": [300, 296, 40, 14],
+    "requires": ["phone_thought"],
+    "locked_node": "exit_locked",
+    "node": "exit_go",
+    "label": "Koridor"
+  },
+  "doors": []
 }

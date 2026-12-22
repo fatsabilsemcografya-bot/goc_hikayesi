@@ -38,7 +38,7 @@ Komut: `tests/screenshots.tscn` (pencereli). 1280 × 720 pencerede ana menü, ka
 
 Bulunup düzeltilen sorunlar: sahne başlığının harf harf alt alta dökülmesi; tablo hücrelerinin ve yan yana düğmelerin sıfır genişliğe düşmesi; ekran kenarında kesilen çıkış yazısı; S07'de üst üste binen iki etiket; gereğinden yüksek konuşma paneli.
 
-Kalan küçük sorun: S03'te "tepsi" ve "masa" etiketleri kısmen üst üste geliyor (geçici çizim; nihai görselle birlikte kalkacak).
+Sürüm 0.2.0 (23.12.2026): piksel sanat ve yeni mekânlar sonrası testler 64/64 geçti. Eklenen testler: her alt mekâna rastgele oynanışta girilmesi, mekânın kayda yazılıp geri yüklenmesi, sahneyle uyuşmayan mekânın kayıttan atılması, karakter karelerinin 16 × 24 ve portrenin 24 × 24 olması, bütün eşya stillerinin çizilebilmesi, her etkileşim nesnesinin görünen adı olması, eşyalar üzerinde yazı olmaması, otogar → cadde ve oda ↔ koridor geçişleri. Eşya etiketleri kaldırıldığı için eski S03 etiket çakışması da ortadan kalktı.
 
 ## 3. Kabul listesi (rehber bölüm 10)
 

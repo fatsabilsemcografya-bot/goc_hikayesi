@@ -1,6 +1,14 @@
 # Görsel kayıtları ve sanat yönü
 
-**Durum (16.12.2026):** Bu sürümde hiçbir görsel üretim aracı kullanılmadı ve hiçbir görsel üretilmedi. Oyundaki bütün çizimler Godot içinde kodla çizilen **geçici** dikdörtgen ve basit piksel figürlerdir (`scripts/character_art.gd`, `scripts/room.gd`). Ana menüde "Görseller geçicidir" yazar. Nihai görseller öğrencilerle seçildikten sonra aşağıdaki kayıt tablosuna işlenmelidir.
+**Durum (23.12.2026, sürüm 0.2.0):** Görsel üretim aracı kullanılmadı. Bütün görseller bu proje için kodla yazılmış **özgün piksel sanattır**:
+
+- `scripts/pixel_art.gd`: 16 × 24 px karakter kareleri (aşağı/yukarı/yan, 3 yürüme karesi; sol yön yan karenin aynası), 24 × 24 px konuşma portreleri. Şablonlar harf ızgarasıdır; saç, ten, giysi renkleri her karakterin `look` sözlüğünden gelir.
+- `scripts/pixel_painter.gd`: tam sayı piksellere çizilen, 1 px koyu dış çizgili eşyalar (ranza, dolap, masa, çamaşır makinesi, servis tezgâhı, otobüs, kalkış panosu, mantar pano ve Türkiye haritası, turnike, hat şeması, vagon vb.) ve zemin desenleri (parke, karo, dama, asfalt, kaldırım, çim, peron).
+- Konuşma kutusu: siyah zemin, beyaz çerçeve, portre, harf harf akan metin ve kodla üretilen kare dalga konuşma sesi (`scripts/ui/dialogue_box.gd`).
+
+Üslup, düşük çözünürlüklü piksel RPG geleneğinden (sınırlı palet, siyah konuşma kutusu) esinlenir; ancak hiçbir oyunun karakteri, sprite'ı, yazı tipi, müziği ya da haritası kopyalanmadı. Eşyalar üzerinde yazı yoktur; yalnız tabelalar, panolar ve ekranlar yazı taşır. Bir nesne seçildiğinde adı küçük bir kutuda görünür.
+
+Öğrencilerin kendi çizimleri seçilirse aşağıdaki varlık listesi ve kayıt tablosu kullanılır.
 
 ## Sanat yönü kılavuzu
 
@@ -17,8 +25,8 @@
 |---|---|---|
 | Ana karakterler | 4 yön × 3 kare, kare 32 × 48 px | `assets/characters/kiz_frames.tres` ve `erkek_frames.tres` adıyla bir SpriteFrames kaynağı; animasyon adları `asagi`, `yukari`, `sol`, `sag`. Dosya varsa `player.gd` geçici çizim yerine onu kullanır. Ayak noktası karenin alt ortası. |
 | Oda arkadaşları (5), yurt görevlisi, kayıt görevlisi, çevre figürleri | Ana karakterle aynı ölçek | Şimdilik `data/rooms/*.json` içindeki saç/giysi renkleriyle çiziliyor. |
-| Portreler | 96 × 96 px; nötr, meraklı, şaşkın, gülümseyen | `assets/portraits/` (bu sürümde konuşma panelinde portre yok; eklenecek). |
-| Mekânlar | Cadde+kayıt, oda (S02/S04 ortak), yemekhane, çamaşır odası, metro durağı, kampüs | Arka plan resmi olarak eklenebilir; çarpışma kutuları yine `data/rooms/*.json` içinde elle tanımlıdır. |
+| Portreler | 24 × 24 px (2× gösterilir); ileride nötr, meraklı, şaşkın, gülümseyen | Bu sürümde `PixelArt.portrait(look)` ile üretiliyor. |
+| Mekânlar | Otobüs terminali, cadde+kayıt, oda (S02/S04 ortak), yurt koridoru, yemekhane, çamaşır odası, yurt önü, metro peronu, metro vagonu, kampüs | Arka plan resmi olarak eklenebilir; çarpışma kutuları yine `data/rooms/*.json` içinde elle tanımlıdır. |
 | Etkileşim nesneleri | Valiz, kitap, dolap, tepsi, iki telefon, paket, makine, tabela, harita kartı | Küçük ölçekte ayırt edilebilir olmalı. |
 | Arayüz | Defter, harita imleci, konuşma paneli, seçim odağı | `scripts/ui/ui_kit.gd` temasında. |
 

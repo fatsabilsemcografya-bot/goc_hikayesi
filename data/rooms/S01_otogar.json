@@ -1,0 +1,166 @@
+{
+  "id": "S01_otogar",
+  "scene": "S01",
+  "area_title": "Otobüs terminali",
+  "_not": "Temsili şehirlerarası otobüs terminali. Öğrenci metnindeki 'küçük bir şehirden büyük şehre geldin' cümlesinin geçtiği yer. Gerçek bir terminal değildir.",
+  "bg": "#000000",
+  "bounds": [24, 112, 592, 146],
+  "floor": [
+    [16, 30, 608, 312, "#1a1c22"],
+    [24, 112, 592, 148, "#8c8f8a", "tile"],
+    [24, 260, 592, 8, "#e3b23c"],
+    [24, 268, 592, 66, "#34343a", "asphalt"]
+  ],
+  "props": [
+    {
+      "rect": [24, 38, 592, 74],
+      "color": "#4a5560",
+      "style": "wall"
+    },
+    {
+      "rect": [180, 46, 170, 58],
+      "style": "board",
+      "label": "KALKIŞ",
+      "lines": ["KALKIŞ        PERON", "Ordu    09:15   4", "Sivas   09:40   7", "Samsun  10:05   2", "Van     10:30   9"]
+    },
+    {
+      "rect": [370, 46, 170, 58],
+      "style": "board",
+      "label": "VARIŞ",
+      "lines": ["VARIŞ         PERON", "Trabzon 08:50   3", "Kars    09:05   5", "Ordu    09:10   1", "Adana   09:25   6"]
+    },
+    {
+      "rect": [60, 58, 18, 30],
+      "style": "poster",
+      "color": "#f2ebdd"
+    },
+    {
+      "rect": [96, 58, 18, 30],
+      "style": "poster",
+      "color": "#f2e08a"
+    },
+    {
+      "rect": [44, 128, 70, 16],
+      "color": "#3f6f8f",
+      "style": "bench",
+      "solid": true
+    },
+    {
+      "rect": [140, 128, 70, 16],
+      "color": "#3f6f8f",
+      "style": "bench",
+      "solid": true
+    },
+    {
+      "rect": [470, 128, 70, 16],
+      "color": "#3f6f8f",
+      "style": "bench",
+      "solid": true
+    },
+    {
+      "rect": [56, 120, 14, 10],
+      "color": "#4f7f4a",
+      "style": "suitcase"
+    },
+    {
+      "rect": [160, 118, 16, 12],
+      "color": "#7a4f8a",
+      "style": "suitcase"
+    },
+    {
+      "rect": [300, 214, 18, 14],
+      "color": "#b5523b",
+      "style": "suitcase"
+    },
+    {
+      "rect": [570, 104, 34, 8],
+      "color": "#2e3440",
+      "style": "box"
+    },
+    {
+      "rect": [44, 272, 170, 50],
+      "color": "#b5523b",
+      "style": "bus"
+    },
+    {
+      "rect": [250, 272, 170, 50],
+      "color": "#3f6f8f",
+      "style": "bus"
+    },
+    {
+      "rect": [600, 112, 16, 148],
+      "color": "#2e3440",
+      "style": "box"
+    },
+    {
+      "rect": [596, 150, 4, 72],
+      "color": "#8fe39a",
+      "style": "box"
+    }
+  ],
+  "decor_people": [
+    [80, 150, "#5b6770", "#2a1d14", "#d9a67e"],
+    [176, 146, "#e3b23c", "#3b2a1a", "#c98f66", "long"],
+    [500, 150, "#2b2b3a", "#1a1a1a", "#a8714c"],
+    [430, 240, "#7aa35a", "#6b4a2b", "#e8c09a"],
+    [130, 236, "#f2ebdd", "#2a1d14", "#e2b791", "long"]
+  ],
+  "npcs": [
+    {
+      "id": "nur",
+      "name": "Nur",
+      "pos": [360, 170],
+      "hair": "#2a1d14",
+      "shirt": "#7a4f8a",
+      "skin": "#c98f66",
+      "long_hair": true,
+      "pants": "#3a3a40",
+      "node": "nur_1",
+      "again": "nur_again"
+    },
+    {
+      "id": "can",
+      "name": "Can",
+      "pos": [470, 196],
+      "hair": "#5a4632",
+      "shirt": "#4f7f4a",
+      "skin": "#e2b791",
+      "pants": "#3a4a6a",
+      "node": "can_1",
+      "again": "can_again"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "kalkis",
+      "name": "Kalkış panosu",
+      "pos": [265, 120],
+      "size": [170, 24],
+      "node": "board_kalkis",
+      "again": "board_again"
+    },
+    {
+      "id": "varis",
+      "name": "Varış panosu",
+      "pos": [455, 120],
+      "size": [170, 24],
+      "node": "board_varis",
+      "again": "board_again"
+    },
+    {
+      "id": "otobus",
+      "name": "Otobüs",
+      "pos": [130, 250],
+      "size": [170, 26],
+      "node": "bus_look",
+      "again": "bus_again"
+    }
+  ],
+  "player_start": [130, 250],
+  "on_enter": "intro",
+  "exit": {
+    "rect": [600, 150, 16, 72],
+    "node": "otogar_exit",
+    "label": "Cadde"
+  }
+}

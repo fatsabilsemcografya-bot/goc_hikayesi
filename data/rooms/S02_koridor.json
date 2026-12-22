@@ -1,0 +1,110 @@
+{
+  "id": "S02_koridor",
+  "scene": "S02",
+  "area_title": "Yurt koridoru",
+  "_not": "Temsili yurt koridoru. İsteğe bağlı mekân. Memleket panosu, öğrenci metnindeki 'beşi de farklı yerlerden gelmiş' bilgisine dayanır.",
+  "bg": "#000000",
+  "bounds": [40, 150, 560, 80],
+  "floor": [
+    [34, 64, 572, 172, "#1f1a16"],
+    [40, 150, 560, 80, "#b8ac98", "checker"]
+  ],
+  "props": [
+    {
+      "rect": [40, 70, 560, 80],
+      "color": "#8a9a8a",
+      "style": "wall"
+    },
+    {
+      "rect": [60, 96, 26, 54],
+      "color": "#7a5232",
+      "style": "door"
+    },
+    {
+      "rect": [150, 96, 26, 54],
+      "color": "#7a5232",
+      "style": "door"
+    },
+    {
+      "rect": [214, 80, 132, 64],
+      "style": "corkboard",
+      "pins": [
+        [0.12, 0.3, "#b5523b"],
+        [0.5, 0.25, "#3f6f8f"],
+        [0.62, 0.3, "#e3b23c"],
+        [0.82, 0.5, "#4f7f4a"],
+        [0.3, 0.6, "#b5523b"],
+        [0.55, 0.7, "#7a4f8a"],
+        [0.9, 0.3, "#3f6f8f"],
+        [0.2, 0.4, "#e3b23c"],
+        [0.7, 0.55, "#b5523b"],
+        [0.42, 0.45, "#4f7f4a"]
+      ]
+    },
+    {
+      "rect": [380, 96, 26, 54],
+      "color": "#7a5232",
+      "style": "door"
+    },
+    {
+      "rect": [430, 100, 22, 30],
+      "style": "poster",
+      "color": "#f2e08a"
+    },
+    {
+      "rect": [480, 96, 26, 54],
+      "color": "#7a5232",
+      "style": "door"
+    },
+    {
+      "rect": [552, 84, 36, 30],
+      "style": "wall_window"
+    },
+    {
+      "rect": [560, 196, 22, 28],
+      "color": "#4f7f4a",
+      "style": "plant",
+      "solid": true
+    }
+  ],
+  "decor_people": [
+    [420, 190, "#7aa35a", "#3b2a1a", "#c98f66", "long"]
+  ],
+  "npcs": [],
+  "interactables": [
+    {
+      "id": "pano",
+      "name": "Memleket panosu",
+      "pos": [280, 160],
+      "size": [140, 26],
+      "node": "pano_1",
+      "again": "pano_again"
+    },
+    {
+      "id": "duyuru",
+      "name": "Duyuru",
+      "pos": [441, 158],
+      "size": [40, 22],
+      "node": "notice_1",
+      "again": "notice_1"
+    },
+    {
+      "id": "kapilar",
+      "name": "Oda kapıları",
+      "pos": [163, 158],
+      "size": [40, 22],
+      "node": "doors_1",
+      "again": "doors_again"
+    }
+  ],
+  "player_start": [110, 190],
+  "on_enter": "koridor_1",
+  "doors": [
+    {
+      "rect": [40, 150, 6, 80],
+      "to": "S02",
+      "spawn": [480, 276],
+      "label": "Oda"
+    }
+  ]
+}

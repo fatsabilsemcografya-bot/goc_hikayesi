@@ -1,9 +1,14 @@
 extends Node2D
 ## Bir sahneyi data/rooms/Sxx.json dosyasından kurar.
 ## Duvarlar StaticBody2D, etkileşim alanları Area2D, oyuncu CharacterBody2D'dir.
-## Çizimler GEÇİCİDİR (kodla çizilen dikdörtgenler); nihai piksel sanat assets/ altına eklenecek.
+## Görünüm özgün piksel sanattır: zeminler ve eşyalar PixelPainter, kişiler PixelArt ile çizilir.
+## Eşyaların üzerine yazı yazılmaz; yazı yalnızca tabela, pano ve gişelerde bulunur.
+## Seçili nesnenin adı ("name" alanı) üstünde küçük bir kutuda gösterilir.
 
 signal exit_touched(exit_data: Dictionary)
+signal door_touched(door_data: Dictionary)
+
+const LABEL_STYLES := ["sign", "booth", "kiosk_screen"]
 
 const PlayerScene := preload("res://scenes/player.tscn")
 
@@ -44,6 +49,16 @@ func build(d: Dictionary, character_id: String) -> void:
 				_exit_armed = false
 				exit_touched.emit(ex))
 		area.body_exited.connect(func(body):
+			if body == player:
+				_exit_armed = true)
+	for door in d.get("doors", []):
+		var dd: Dictionary = door
+		var da := _make_area(_rect(dd.rect))
+		da.body_entered.connect(func(body):
+			if body == player and _exit_armed:
+				_exit_armed = false
+				door_touched.emit(dd))
+		da.body_exited.connect(func(body):
 			if body == player:
 				_exit_armed = true)
 	player = PlayerScene.instantiate()
@@ -127,110 +142,148 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), CharacterArt.col(data.get("bg", "#222222")))
+	draw_rect(Rect2(0, 0, 640, 360), CharacterArt.col(data.get("bg", "#000000")))
 	for f in data.get("floor", []):
-		draw_rect(Rect2(f[0], f[1], f[2], f[3]), CharacterArt.col(f[4]))
+		PixelPainter.floor_rect(self, Rect2(f[0], f[1], f[2], f[3]), CharacterArt.col(f[4]), str(f[5]) if f.size() > 5 else "")
 	if data.has("cars"):
-		for i in 16:
-			draw_rect(Rect2(i * 44, 264, 22, 3), CharacterArt.col("#f2ebdd"))
 		for c in _cars:
-			draw_rect(Rect2(c.x, c.y - 10, 32, 14), c.c)
-			draw_rect(Rect2(c.x + 6, c.y - 8, 20, 5), Color(0.75, 0.88, 0.95))
+			PixelPainter.draw_car(self, c.x, c.y, c.c, signf(c.v))
 	for p in data.get("props", []):
-		_draw_prop(p)
+		if not p.get("front", false):
+			_draw_prop(p)
+	# Kişiler derinliğe göre (y) sıralanır.
+	var people: Array = []
 	for dp in data.get("decor_people", []):
-		CharacterArt.draw_figure(self, Vector2(dp[0], dp[1]), {"shirt": dp[2], "hair": dp[3]}, Vector2.DOWN, int(_time * 2 + dp[0]) % 3 if data.has("cars") else 0)
+		var look := {"shirt": dp[2], "hair": dp[3]}
+		if dp.size() > 4:
+			look["skin"] = dp[4]
+		if dp.size() > 5:
+			look["hair_style"] = dp[5]
+		var moving := data.has("cars") or data.has("walkers")
+		people.append([float(dp[1]), Vector2(dp[0], dp[1]), look, Vector2.DOWN, (int(_time * 4 + dp[0]) % 3) if moving else 0])
 	for dog in data.get("dogs", []):
-		CharacterArt.draw_dog(self, Vector2(dog[0], dog[1]))
+		people.append([float(dog[1]), Vector2(dog[0], dog[1]), null, Vector2.ZERO, 0])
 	for npc in data.get("npcs", []):
-		CharacterArt.draw_figure(self, _vec(npc.pos), npc, Vector2.DOWN)
-	_draw_followers()
+		var pos := _vec(npc.pos)
+		var face := Vector2.DOWN
+		if player and pos.distance_to(player.position) < 46:
+			var dv := player.position - pos
+			face = Vector2(signf(dv.x), 0) if absf(dv.x) > absf(dv.y) else Vector2(0, signf(dv.y))
+		people.append([pos.y, pos, npc, face, 0])
+	for fp in _follower_positions():
+		people.append([fp[0].y, fp[0], fp[1], Vector2.DOWN, 0])
+	people.sort_custom(func(a, b): return a[0] < b[0])
+	for e in people:
+		if e[2] == null:
+			CharacterArt.draw_dog(self, e[1], _time)
+		else:
+			CharacterArt.draw_figure(self, e[1], e[2], e[3], e[4])
+	for p in data.get("props", []):
+		if p.get("front", false):
+			_draw_prop(p)
 	_draw_exit()
-	_draw_highlight()
+	_draw_doors()
 	if data.has("tint"):
 		draw_rect(Rect2(0, 0, 640, 360), CharacterArt.col(data.tint))
+	_draw_highlight()
 
 
 func _draw_prop(p: Dictionary) -> void:
-	var r := _rect(p.rect)
-	var c := CharacterArt.col(p.get("color", "#888888"))
-	var style := str(p.get("style", "box"))
-	match style:
-		"building":
-			draw_rect(r, c)
-			for wy in range(int(r.position.y) + 8, int(r.end.y) - 8, 14):
-				for wx in range(int(r.position.x) + 6, int(r.end.x) - 8, 14):
-					draw_rect(Rect2(wx, wy, 6, 7), c.lightened(0.35))
-		"screen":
-			draw_rect(r.grow(3), CharacterArt.col("#1a1a1a"))
-			draw_rect(r, c.lerp(Color.WHITE, 0.25 + 0.15 * sin(_time * 2.0)))
-			draw_rect(Rect2(r.get_center() - Vector2(14, 6), Vector2(28, 12)), CharacterArt.col("#b5523b"))
-		"bed":
-			draw_rect(r, c)
-			draw_rect(Rect2(r.position + Vector2(3, 3), Vector2(r.size.x - 6, r.size.y / 2 - 4)), CharacterArt.col("#f2ebdd"))
-			draw_rect(Rect2(r.position + Vector2(3, r.size.y / 2 + 1), Vector2(r.size.x - 6, r.size.y / 2 - 4)), CharacterArt.col("#8cc3e0"))
-		"machine":
-			draw_rect(r, c)
-			draw_circle(r.get_center() + Vector2(0, 2), 8, CharacterArt.col("#5b6770"))
-			draw_circle(r.get_center() + Vector2(0, 2), 5, CharacterArt.col("#8cc3e0"))
-		"clock":
-			draw_circle(r.get_center(), r.size.x / 2, c)
-			draw_line(r.get_center(), r.get_center() + Vector2(0, -7), Color.BLACK, 1.0)
-			draw_line(r.get_center(), r.get_center() + Vector2(5, 0), Color.BLACK, 1.0)
-		"tree":
-			draw_rect(Rect2(r.get_center().x - 2, r.end.y - 4, 4, 8), CharacterArt.col("#6b4a2b"))
-			draw_circle(r.get_center(), r.size.x / 2 + 3, c)
-		"lawn":
-			draw_rect(r, c)
-		"window":
-			draw_rect(r, c)
-			draw_rect(r, CharacterArt.col("#f2ebdd"), false, 1.0)
-		_:
-			draw_rect(r, c)
-			draw_rect(r, c.darkened(0.4), false, 1.0)
 	var label := str(p.get("label", ""))
-	if label != "":
+	if "{campus_name}" in label:
+		p = p.duplicate()
 		label = label.replace("{campus_name}", str(data.get("campus_name", "")))
-		var fs := 8
-		var tw := _font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		var pos := Vector2(r.get_center().x - tw / 2.0, r.position.y + min(r.size.y, 14) - 3)
-		if style == "sign" and r.size.x < 30:
-			pos = Vector2(r.get_center().x - tw / 2.0, r.position.y - 3)
-		draw_string(_font, pos + Vector2(1, 1), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0, 0, 0, 0.7))
-		draw_string(_font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, CharacterArt.col("#f2ebdd"))
+		p["label"] = label
+	PixelPainter.draw_prop(self, p, _time, _font)
+	var style := str(p.get("style", "box"))
+	if label != "" and (p.get("show_label", false)) and not (style in LABEL_STYLES):
+		label = label.replace("{campus_name}", str(data.get("campus_name", "")))
+		var r := _rect(p.rect)
+		var tw := _font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+		var pos := Vector2(roundi(r.get_center().x - tw / 2.0), roundi(r.position.y + minf(r.size.y, 14) - 3))
+		draw_string(_font, pos + Vector2(1, 1), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0, 0, 0, 0.7))
+		draw_string(_font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, CharacterArt.col(p.get("label_color", "#f2ebdd")))
 
 
-func _draw_followers() -> void:
+func _follower_positions() -> Array:
+	var out: Array = []
 	var fl: Array = data.get("followers", [])
 	if fl.is_empty() or player == null:
-		return
+		return out
 	var trail: Array[Vector2] = player.trail
 	for i in fl.size():
 		var back := 10 * (i + 1)
 		var p: Vector2 = player.position + Vector2(-14 * (i + 1), 4)
 		if trail.size() > back:
 			p = trail[trail.size() - 1 - back]
-		CharacterArt.draw_figure(self, p, fl[i], Vector2.DOWN)
+		out.append([p, fl[i]])
+	return out
 
 
 func _draw_exit() -> void:
 	var ex = data.get("exit", null)
 	if not (ex is Dictionary):
 		return
-	var r := _rect(ex.rect)
 	var open := true
 	for f in ex.get("requires", []):
 		if not GameState.has_flag(f):
 			open = false
-	var c := CharacterArt.col("#e3b23c") if open else Color(1, 1, 1, 0.25)
-	draw_rect(r, Color(c, 0.35))
-	draw_rect(r, c, false, 1.0)
-	var label := str(ex.get("label", ""))
+	_draw_passage(_rect(ex.rect), str(ex.get("label", "")), open)
+
+
+func _draw_doors() -> void:
+	for door in data.get("doors", []):
+		var open := true
+		for f in door.get("requires", []):
+			if not GameState.has_flag(f):
+				open = false
+		_draw_passage(_rect(door.rect), str(door.get("label", "")), open)
+
+
+## Geçiş yeri: açıksa yanıp sönen küçük oklar, kapalıysa soluk oklar ve kısa ad.
+func _draw_passage(r: Rect2, label: String, open: bool) -> void:
+	var c := CharacterArt.col("#e3b23c") if open else Color(1, 1, 1, 0.3)
+	var cx := r.get_center()
+	# Ok, geçidin odanın hangi kenarına yakın olduğuna göre yön alır.
+	var b: Array = data.get("bounds", [0, 0, 640, 360])
+	var room_r := Rect2(b[0], b[1], b[2], b[3])
+	var d := {
+		Vector2.LEFT: absf(r.position.x - room_r.position.x),
+		Vector2.RIGHT: absf(room_r.end.x - r.end.x),
+		Vector2.UP: absf(r.position.y - room_r.position.y),
+		Vector2.DOWN: absf(room_r.end.y - r.end.y),
+	}
+	if r.size.y > r.size.x * 1.5:
+		d[Vector2.UP] += 1000.0
+		d[Vector2.DOWN] += 1000.0
+	elif r.size.x > r.size.y * 1.5:
+		d[Vector2.LEFT] += 1000.0
+		d[Vector2.RIGHT] += 1000.0
+	var dir := Vector2.DOWN
+	var best := INF
+	for k in d:
+		if d[k] < best:
+			best = d[k]
+			dir = k
+	var bob := (int(_time * 3.0) % 2) if open else 0
+	var tip := (cx + dir * (3 + bob)).round()
+	for i in 4:
+		if dir.x == 0:
+			PixelPainter.px(self, tip.x - i, tip.y - dir.y * i, i * 2 + 1, 1, c)
+		else:
+			PixelPainter.px(self, tip.x - dir.x * i, tip.y - i, 1, i * 2 + 1, c)
 	if label != "":
 		var lw := _font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
-		var lx := clampf(r.position.x - 4, 2.0, 638.0 - lw)
-		var ly := r.position.y - 3 if r.position.y > 12 else r.end.y + 9
-		draw_string(_font, Vector2(lx, ly), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, c)
+		var lx := clampf(cx.x - lw / 2.0, 2.0, 638.0 - lw)
+		var ly := r.position.y - 4 if r.position.y > 14 else r.end.y + 10
+		if dir == Vector2.LEFT:
+			lx = r.end.x + 3
+			ly = cx.y + 3
+		elif dir == Vector2.RIGHT:
+			lx = r.position.x - lw - 3
+			ly = cx.y + 3
+		draw_string(_font, Vector2(roundi(lx) + 1, roundi(ly) + 1), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0, 0, 0, 0.8))
+		draw_string(_font, Vector2(roundi(lx), roundi(ly)), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, c)
 
 
 func _draw_highlight() -> void:
@@ -240,13 +293,23 @@ func _draw_highlight() -> void:
 	for a in _targets:
 		if a.get_meta("entry") == entry:
 			var r: Rect2 = a.get_meta("rect")
-			# Seçili öğe hem çerçeve hem simgeyle gösterilir.
-			draw_rect(r, CharacterArt.col("#e3b23c"), false, 1.0)
-			CharacterArt.draw_map_icon(self, Vector2(r.get_center().x, r.position.y - 8 + sin(_time * 4.0)))
+			var top := r.position.y
+			if entry.kind == "npc":
+				top = r.position.y + 4
+			# Seçili nesne: üstünde zıplayan ok ve adı.
+			var ax := roundi(r.get_center().x)
+			var ay := roundi(top - 6 + (int(_time * 4.0) % 2))
+			for i in 4:
+				PixelPainter.px(self, ax - 3 + i, ay + i, 7 - i * 2, 1, Color.BLACK)
+				PixelPainter.px(self, ax - 2 + i, ay + i, 5 - i * 2, 1, CharacterArt.col("#e3b23c"))
 			var nm := str(entry.data.get("name", ""))
 			if nm != "":
 				var tw := _font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
-				draw_string(_font, Vector2(r.get_center().x - tw / 2.0, r.position.y - 16), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
+				var bx := clampf(ax - tw / 2.0 - 3, 1.0, 639.0 - tw - 6)
+				var by := maxf(ay - 13, 1.0)
+				draw_rect(Rect2(roundi(bx), roundi(by), roundi(tw + 6), 11), Color.BLACK)
+				draw_rect(Rect2(roundi(bx), roundi(by), roundi(tw + 6), 11), Color.WHITE, false, 1.0)
+				draw_string(_font, Vector2(roundi(bx + 3), roundi(by + 8)), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
 
 
 static func _rect(a: Array) -> Rect2:

@@ -177,7 +177,7 @@ func show_title() -> void:
 	col.add_child(UIKit.button("Ayarlar", func(): show_settings(show_title)))
 	col.add_child(UIKit.button("Öğretmen ekranı", show_teacher))
 	col.add_child(UIKit.button("Çıkış", func(): get_tree().quit()))
-	var foot := UIKit.label("Sürüm %s · Görseller geçicidir. · Araştırma kaydı: %s" % [GameState.BUILD_VERSION, "AÇIK" if Settings.research_mode else "kapalı"], -3, UIKit.PETROL)
+	var foot := UIKit.label("Sürüm %s · Özgün piksel çizimler · Araştırma kaydı: %s" % [GameState.BUILD_VERSION, "AÇIK" if Settings.research_mode else "kapalı"], -3, UIKit.PETROL)
 	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(foot)
 	UIKit.focus_first(col)
@@ -203,7 +203,7 @@ func _resume() -> void:
 	if GameState.chapter_finished:
 		show_end_panel()
 	else:
-		enter_scene(GameState.scene_id)
+		enter_scene(GameState.scene_id, GameState.area)
 
 
 func show_character_select() -> void:
@@ -226,9 +226,14 @@ func _character_card(id: String, desc: String) -> Control:
 	var pic := Control.new()
 	pic.custom_minimum_size = Vector2(200, 70)
 	pic.draw.connect(func():
-		pic.draw_rect(Rect2(Vector2.ZERO, pic.size), UIKit.SKY.lightened(0.4))
-		pic.draw_set_transform(Vector2(pic.size.x / 2.0, 64), 0.0, Vector2(2, 2))
-		CharacterArt.draw_figure(pic, Vector2.ZERO, CharacterArt.PLAYERS[id], Vector2.DOWN, 0, true)
+		pic.draw_rect(Rect2(Vector2.ZERO, pic.size), Color.BLACK)
+		pic.draw_rect(Rect2(Vector2.ZERO, pic.size), Color.WHITE, false, 2.0)
+		var look: Dictionary = CharacterArt.PLAYERS[id]
+		pic.draw_texture_rect(PixelArt.portrait(look), Rect2(10, 11, 48, 48), false)
+		var dirs := [Vector2.DOWN, Vector2.RIGHT, Vector2.UP]
+		for i in 3:
+			pic.draw_set_transform(Vector2(100 + i * 36, 62), 0.0, Vector2(2, 2))
+			CharacterArt.draw_figure(pic, Vector2.ZERO, look, dirs[i], 0, false)
 		pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE))
 	v.add_child(pic)
 	v.add_child(UIKit.label(desc, -1))
@@ -275,28 +280,58 @@ func _clear_room() -> void:
 		room = null
 
 
-func enter_scene(id: String) -> void:
+## Bir sahneye girer. area boşsa sahnenin başlangıç mekânı ("start_area", yoksa ana oda) açılır.
+func enter_scene(id: String, area: String = "") -> void:
 	_clear_screen()
-	_clear_room()
 	notebook.hide()
 	GameState.scene_id = id
-	GameState.save_game()
 	AssessmentStore.record_play(GameState.research_code, "sahne", {"sahne": id, "gun": GameState.day})
-	room = Node2D.new()
-	room.set_script(RoomScript)
-	world.add_child(room)
-	var rd := StoryDB.room(id)
-	room.build(rd, GameState.character)
-	room.exit_touched.connect(_on_exit)
+	if area == "" or not area.begins_with(id) or StoryDB.room(area).is_empty():
+		area = str(StoryDB.room(id).get("start_area", id))
 	banner.text = "Gün %d · %s" % [GameState.day, str(StoryDB.scene(id).get("title", id))]
 	banner.modulate.a = 1.0
 	_banner_time = 3.5
-	var key := "_giris_" + id
+	enter_area(area)
+
+
+## Aynı sahne içinde başka bir mekâna geçer (koridor, peron, vagon...).
+## Öykü düğümleri sahnenin öykü dosyasından okunur. spawn verilirse oyuncu oradan başlar.
+func enter_area(area_id: String, spawn = null) -> void:
+	_clear_room()
+	GameState.area = area_id
+	GameState.save_game()
+	room = Node2D.new()
+	room.set_script(RoomScript)
+	world.add_child(room)
+	var rd := StoryDB.room(area_id)
+	if spawn is Array and spawn.size() == 2:
+		rd = rd.duplicate()
+		rd["player_start"] = spawn
+	room.build(rd, GameState.character)
+	room.exit_touched.connect(_on_exit)
+	room.door_touched.connect(_on_door)
+	if area_id != GameState.scene_id and rd.has("area_title"):
+		show_toast(str(rd.area_title), 2.0)
+	else:
+		_toast_time = 0.0
+		toast.modulate.a = 0.0
+	var key := "_giris_" + area_id
 	if GameState.seen_count(key) == 0 and rd.has("on_enter"):
 		GameState.mark_seen(key)
 		start_dialogue(str(rd.on_enter))
 	else:
 		GameState.mode = GameState.Mode.EXPLORE
+
+
+func _on_door(door: Dictionary) -> void:
+	if GameState.mode != GameState.Mode.EXPLORE:
+		return
+	for f in door.get("requires", []):
+		if not GameState.has_flag(f):
+			if door.has("locked_node"):
+				start_dialogue(str(door.locked_node))
+			return
+	enter_area(str(door.to), door.get("spawn", null))
 
 
 func _on_exit(ex: Dictionary) -> void:
@@ -372,7 +407,31 @@ func _show_current() -> void:
 		_end_dialogue()
 		return
 	var n := runner.current()
-	dbox.show_node(runner.speaker(), runner.text(), str(n.get("origin", "")), runner.visible_choices())
+	dbox.show_node(runner.speaker(), runner.text(), str(n.get("origin", "")), runner.visible_choices(), speaker_look(runner.speaker()))
+
+
+## Konuşanın portresi için görünüşü bulur. Anlatıcı (boş ad) portresizdir.
+## "Oyuncu" ve "İç ses" seçilen karakterdir; diğerleri odadaki kişilerden ya da PORTRAITS'ten gelir.
+const PORTRAITS := {
+	"Kayıt görevlisi": {"hair": "#3b2a1a", "shirt": "#1f5e5b", "skin": "#c98f66", "long_hair": true},
+	"Görevli": {"hair": "#8a8a8a", "shirt": "#1f5e5b", "skin": "#d9a67e"},
+	"Deniz": {"hair": "#2a1d14", "shirt": "#e3b23c", "skin": "#d9a67e"},
+	"Ekin": {"hair": "#6b4a2b", "shirt": "#8cc3e0", "skin": "#e8c09a", "long_hair": true},
+}
+
+
+func speaker_look(name: String) -> Dictionary:
+	if name == "":
+		return {}
+	if name == "Oyuncu" or name == "İç ses":
+		return CharacterArt.PLAYERS.get(GameState.character, CharacterArt.PLAYERS.kiz)
+	if room != null:
+		for npc in room.data.get("npcs", []) + room.data.get("followers", []):
+			if str(npc.get("name", "")) == name:
+				return npc
+	if PORTRAITS.has(name):
+		return PORTRAITS[name]
+	return {"hair": "#3b2a1a", "shirt": "#5b6770"}
 
 
 func _end_dialogue() -> void:
@@ -405,6 +464,10 @@ func _run_event(ev: String) -> void:
 			dbox.hide()
 			runner.finished = true
 			enter_scene(arg)
+		"area":
+			dbox.hide()
+			runner.finished = true
+			enter_area(arg)
 		"card":
 			dbox.hide()
 			GameState.mode = GameState.Mode.ACTIVITY

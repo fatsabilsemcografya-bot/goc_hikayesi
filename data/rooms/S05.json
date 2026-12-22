@@ -1,32 +1,154 @@
 {
   "id": "S05",
   "title": "S05 · Çamaşır odası",
-  "bg": "#23272b",
+  "bg": "#000000",
   "bounds": [40, 120, 560, 120],
   "floor": [
-    [30, 100, 580, 150, "#5b6770"],
-    [40, 120, 262, 120, "#b9b0a0"],
-    [306, 120, 294, 120, "#c9d6dd"]
+    [34, 54, 572, 192, "#1f1a16"],
+    [40, 120, 262, 120, "#b8ac98", "checker"],
+    [306, 120, 294, 120, "#c4d2d8", "tile"]
   ],
   "props": [
-    {"rect": [120, 122, 54, 18], "color": "#1f5e5b", "label": "görevli", "solid": true},
-    {"rect": [300, 120, 6, 40], "color": "#5b6770", "solid": true},
-    {"rect": [300, 200, 6, 40], "color": "#5b6770", "solid": true},
-    {"rect": [330, 122, 28, 28], "color": "#f2ebdd", "style": "machine", "solid": true},
-    {"rect": [366, 122, 28, 28], "color": "#f2ebdd", "style": "machine", "solid": true},
-    {"rect": [402, 122, 28, 28], "color": "#f2ebdd", "style": "machine", "solid": true},
-    {"rect": [438, 122, 28, 28], "color": "#f2ebdd", "style": "machine", "solid": true, "label": "makineler"},
-    {"rect": [474, 122, 28, 28], "color": "#f2ebdd", "style": "machine", "solid": true},
-    {"rect": [510, 122, 28, 28], "color": "#f2ebdd", "style": "machine", "solid": true},
-    {"rect": [546, 122, 28, 28], "color": "#f2ebdd", "style": "machine", "solid": true},
-    {"rect": [560, 212, 24, 16], "color": "#e3b23c", "label": "sepet", "solid": true}
+    {
+      "rect": [40, 60, 262, 60],
+      "color": "#8a9a8a",
+      "style": "wall"
+    },
+    {
+      "rect": [306, 60, 294, 60],
+      "color": "#9fb2b8",
+      "style": "wall"
+    },
+    {
+      "rect": [60, 80, 26, 40],
+      "color": "#7a5232",
+      "style": "door"
+    },
+    {
+      "rect": [210, 80, 26, 40],
+      "color": "#7a5232",
+      "style": "door"
+    },
+    {
+      "rect": [150, 86, 22, 26],
+      "style": "poster"
+    },
+    {
+      "rect": [120, 122, 54, 18],
+      "color": "#6b4a33",
+      "style": "table",
+      "solid": true
+    },
+    {
+      "rect": [300, 120, 6, 40],
+      "color": "#5b6770",
+      "style": "box",
+      "solid": true
+    },
+    {
+      "rect": [300, 200, 6, 40],
+      "color": "#5b6770",
+      "style": "box",
+      "solid": true
+    },
+    {
+      "rect": [330, 88, 64, 26],
+      "color": "#9c6b45",
+      "style": "shelf"
+    },
+    {
+      "rect": [330, 122, 28, 28],
+      "color": "#eef0f0",
+      "style": "machine",
+      "solid": true,
+      "spin": 0.0
+    },
+    {
+      "rect": [366, 122, 28, 28],
+      "color": "#eef0f0",
+      "style": "machine",
+      "solid": true,
+      "spin": 1.0
+    },
+    {
+      "rect": [402, 122, 28, 28],
+      "color": "#eef0f0",
+      "style": "machine",
+      "solid": true,
+      "spin": 0.0
+    },
+    {
+      "rect": [438, 122, 28, 28],
+      "color": "#eef0f0",
+      "style": "machine",
+      "solid": true,
+      "spin": 0.0
+    },
+    {
+      "rect": [474, 122, 28, 28],
+      "color": "#eef0f0",
+      "style": "machine",
+      "solid": true,
+      "spin": 1.0
+    },
+    {
+      "rect": [510, 122, 28, 28],
+      "color": "#eef0f0",
+      "style": "machine",
+      "solid": true,
+      "spin": 0.0
+    },
+    {
+      "rect": [546, 122, 28, 28],
+      "color": "#eef0f0",
+      "style": "machine",
+      "solid": true,
+      "spin": 0.0
+    },
+    {
+      "rect": [560, 212, 24, 16],
+      "color": "#c9a45a",
+      "style": "basket",
+      "solid": true
+    }
   ],
   "npcs": [
-    {"id": "gorevli", "name": "Görevli", "pos": [147, 150], "hair": "#5a5a5a", "shirt": "#1f5e5b", "node": "staff_1", "again": "staff_again", "again_when": {"flag": "s05_asked"}}
+    {
+      "id": "gorevli",
+      "name": "Görevli",
+      "pos": [147, 150],
+      "hair": "#5a5a5a",
+      "shirt": "#1f5e5b",
+      "node": "staff_1",
+      "again": "staff_again",
+      "again_when": {
+        "flag": "s05_asked"
+      },
+      "skin": "#d9a67e",
+      "hair_style": "bald",
+      "pants": "#2e3440"
+    }
   ],
   "interactables": [
-    {"id": "makineler", "pos": [452, 160], "size": [250, 28], "node": "machines", "again": "machine_again", "again_when": {"flag": "s05_done"}},
-    {"id": "sepet", "pos": [572, 210], "size": [40, 36], "node": "basket_look", "again": "basket_look"}
+    {
+      "id": "makineler",
+      "pos": [452, 160],
+      "size": [250, 28],
+      "node": "machines",
+      "again": "machine_again",
+      "again_when": {
+        "flag": "s05_done"
+      },
+      "name": "Çamaşır makineleri"
+    },
+    {
+      "id": "sepet",
+      "pos": [572, 210],
+      "size": [40, 36],
+      "node": "basket_look",
+      "again": "basket_look",
+      "name": "Sepet"
+    }
   ],
   "player_start": [70, 180],
   "on_enter": "intro"

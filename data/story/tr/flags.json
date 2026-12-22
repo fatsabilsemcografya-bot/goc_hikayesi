@@ -18,6 +18,7 @@
     "metro_focus": ["sema", "peron"],
     "S06_moves_done": ["evet"],
     "campus_route": ["harita", "tabela"],
-    "s07_wrong_turn": ["evet"]
+    "s07_wrong_turn": ["evet"],
+    "s06_rode": ["evet"]
   }
 }

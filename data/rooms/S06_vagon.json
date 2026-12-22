@@ -1,0 +1,163 @@
+{
+  "id": "S06_vagon",
+  "scene": "S06",
+  "area_title": "Metro vagonu",
+  "_not": "Temsili metro vagonu. Öğrenci metnindeki 'ilk kez metroya biniyorsun' bölümünün geçtiği yer.",
+  "bg": "#000000",
+  "bounds": [30, 150, 580, 80],
+  "floor": [
+    [22, 58, 596, 230, "#101216"],
+    [30, 150, 580, 80, "#7d858a", "concrete"]
+  ],
+  "props": [
+    {
+      "rect": [30, 64, 580, 66],
+      "color": "#c7ced2",
+      "style": "train_wall",
+      "window": 54
+    },
+    {
+      "rect": [290, 78, 60, 52],
+      "style": "train_door",
+      "lit": true
+    },
+    {
+      "rect": [300, 66, 40, 10],
+      "style": "metro_map",
+      "stops": ["", "", "", ""]
+    },
+    {
+      "rect": [30, 130, 250, 20],
+      "color": "#3f6f8f",
+      "style": "seat",
+      "solid": true
+    },
+    {
+      "rect": [360, 130, 250, 20],
+      "color": "#3f6f8f",
+      "style": "seat",
+      "solid": true
+    },
+    {
+      "rect": [30, 230, 250, 18],
+      "color": "#3f6f8f",
+      "style": "seat",
+      "solid": true
+    },
+    {
+      "rect": [360, 230, 250, 18],
+      "color": "#3f6f8f",
+      "style": "seat",
+      "solid": true
+    },
+    {
+      "rect": [150, 150, 4, 80],
+      "style": "pole"
+    },
+    {
+      "rect": [480, 150, 4, 80],
+      "style": "pole"
+    },
+    {
+      "rect": [520, 210, 16, 12],
+      "color": "#7a4f8a",
+      "style": "suitcase"
+    }
+  ],
+  "decor_people": [
+    [80, 150, "#2b2b3a", "#1a1a1a", "#a8714c"],
+    [420, 150, "#e3b23c", "#5a4632", "#c98f66", "long"],
+    [560, 248, "#8cc3e0", "#2a1d14", "#e2b791"]
+  ],
+  "npcs": [
+    {
+      "id": "deniz",
+      "name": "Deniz",
+      "hair": "#2a1d14",
+      "shirt": "#e3b23c",
+      "skin": "#d9a67e",
+      "pants": "#3a4a6a",
+      "pos": [250, 190]
+    },
+    {
+      "id": "ekin",
+      "name": "Ekin",
+      "hair": "#6b4a2b",
+      "shirt": "#8cc3e0",
+      "skin": "#e8c09a",
+      "long_hair": true,
+      "pants": "#4a4a58",
+      "pos": [276, 196]
+    },
+    {
+      "id": "bora",
+      "name": "Bora",
+      "hair": "#1a1a1a",
+      "shirt": "#b5523b",
+      "skin": "#a8714c",
+      "pants": "#2e3440",
+      "pos": [200, 214]
+    },
+    {
+      "id": "ipek",
+      "name": "İpek",
+      "hair": "#3b2a1a",
+      "shirt": "#f2ebdd",
+      "skin": "#c98f66",
+      "long_hair": true,
+      "pants": "#5b6770",
+      "pos": [380, 212]
+    },
+    {
+      "id": "kaan",
+      "name": "Kaan",
+      "hair": "#2a1d14",
+      "shirt": "#1f5e5b",
+      "skin": "#e2b791",
+      "pants": "#3a3a40",
+      "pos": [410, 196]
+    },
+    {
+      "id": "valizli",
+      "name": "Zeynep",
+      "pos": [540, 200],
+      "hair": "#1a1a1a",
+      "shirt": "#b5523b",
+      "skin": "#a8714c",
+      "long_hair": true,
+      "pants": "#3a3a40",
+      "node": "zeynep_1",
+      "again": "zeynep_again"
+    },
+    {
+      "id": "isci",
+      "name": "Murat",
+      "pos": [100, 196],
+      "hair": "#5a4632",
+      "shirt": "#3f6f8f",
+      "skin": "#d9a67e",
+      "pants": "#2e3440",
+      "node": "murat_1",
+      "again": "murat_again"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "pencere",
+      "name": "Pencere",
+      "pos": [200, 160],
+      "size": [80, 20],
+      "node": "tunnel_look",
+      "again": "tunnel_again"
+    }
+  ],
+  "player_start": [320, 176],
+  "on_enter": "ride_1",
+  "exit": {
+    "rect": [292, 148, 56, 10],
+    "requires": ["s06_rode"],
+    "locked_node": "door_locked",
+    "node": "ride_card",
+    "label": "Kampüs durağı"
+  }
+}

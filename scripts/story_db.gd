@@ -6,7 +6,7 @@ extends RefCounted
 const STORY_DIR := "res://data/story/tr"
 const ROOM_DIR := "res://data/rooms"
 const ORIGINS := ["ogrenci_olayi", "temsili_diyalog", "ogretim_etkinligi"]
-const EVENTS := ["card", "packing", "goto", "end_day", "chapter_end", "time_skip", "sound", "dim_lights"]
+const EVENTS := ["card", "packing", "goto", "end_day", "chapter_end", "time_skip", "sound", "dim_lights", "area"]
 
 static var _cache := {}
 
@@ -48,6 +48,20 @@ static func room(scene_id: String) -> Dictionary:
 	return d
 
 
+## Bir sahnenin ana odası dışındaki mekânları (data/rooms/<sahne>_*.json).
+static func areas_of(scene_id: String) -> Array[String]:
+	var out: Array[String] = []
+	var dir := DirAccess.open(ROOM_DIR)
+	if dir == null:
+		return out
+	for f in dir.get_files():
+		var fn := f.trim_suffix(".remap")
+		if fn.begins_with(scene_id + "_") and fn.ends_with(".json"):
+			out.append(fn.trim_suffix(".json"))
+	out.sort()
+	return out
+
+
 static func cards() -> Dictionary:
 	var d = read_json("%s/cards.json" % STORY_DIR)
 	return d if d is Dictionary else {}
@@ -73,33 +87,49 @@ static func validate_all(scene_ids: Array) -> Array[String]:
 			continue
 		var nodes: Dictionary = s.get("nodes", {})
 		var refs: Array = []
-		var r := room(sid)
-		if r.is_empty():
-			errors.append("%s: oda dosyası yok veya bozuk." % sid)
-		else:
-			if r.has("on_enter"):
-				refs.append(r.on_enter)
-			for it in r.get("interactables", []):
-				if not it.has("id") or not it.has("node"):
-					errors.append("%s: etkileşim nesnesinde id/node eksik." % sid)
-					continue
-				refs.append(it.node)
-				if it.has("again"):
-					refs.append(it.again)
-			for npc in r.get("npcs", []):
-				if npc.has("node"):
-					refs.append(npc.node)
-				if npc.has("again"):
-					refs.append(npc.again)
-			var ex = r.get("exit", null)
-			if ex is Dictionary:
-				for f in ex.get("requires", []):
-					if not flags.has(f):
-						errors.append("%s: çıkış koşulunda tanımsız bayrak '%s'." % [sid, f])
-				if ex.has("locked_node"):
-					refs.append(ex.locked_node)
-				if ex.has("node"):
-					refs.append(ex.node)
+		var room_ids: Array = [sid]
+		room_ids.append_array(areas_of(sid))
+		var main_room := room(sid)
+		if main_room.has("start_area") and not (main_room.start_area in room_ids):
+			errors.append("%s: başlangıç mekânı yok: '%s'." % [sid, main_room.start_area])
+		for rid in room_ids:
+			var r := room(rid)
+			if r.is_empty():
+				errors.append("%s: oda dosyası yok veya bozuk." % rid)
+			else:
+				for door in r.get("doors", []):
+					if not door.has("to") or not door.has("rect"):
+						errors.append("%s: kapıda to/rect eksik." % rid)
+					elif not (str(door.to) in room_ids):
+						errors.append("%s: kapı bilinmeyen mekâna açılıyor: '%s'." % [rid, door.to])
+					for f in door.get("requires", []):
+						if not flags.has(f):
+							errors.append("%s: kapı koşulunda tanımsız bayrak '%s'." % [rid, f])
+					if door.has("locked_node"):
+						refs.append(door.locked_node)
+				if r.has("on_enter"):
+					refs.append(r.on_enter)
+				for it in r.get("interactables", []):
+					if not it.has("id") or not it.has("node"):
+						errors.append("%s: etkileşim nesnesinde id/node eksik." % sid)
+						continue
+					refs.append(it.node)
+					if it.has("again"):
+						refs.append(it.again)
+				for npc in r.get("npcs", []):
+					if npc.has("node"):
+						refs.append(npc.node)
+					if npc.has("again"):
+						refs.append(npc.again)
+				var ex = r.get("exit", null)
+				if ex is Dictionary:
+					for f in ex.get("requires", []):
+						if not flags.has(f):
+							errors.append("%s: çıkış koşulunda tanımsız bayrak '%s'." % [sid, f])
+					if ex.has("locked_node"):
+						refs.append(ex.locked_node)
+					if ex.has("node"):
+						refs.append(ex.node)
 		for ref in refs:
 			if not nodes.has(ref):
 				errors.append("%s: oda dosyası olmayan düğüme bağlanıyor: '%s'." % [sid, ref])
@@ -124,6 +154,8 @@ static func validate_all(scene_ids: Array) -> Array[String]:
 				var kind := ev.get_slice(":", 0)
 				if not (kind in EVENTS):
 					errors.append("%s: bilinmeyen olay '%s'." % [where, ev])
+				if kind == "area" and not (ev.get_slice(":", 1) in areas_of(sid) or ev.get_slice(":", 1) == sid):
+					errors.append("%s: bilinmeyen mekân '%s'." % [where, ev])
 				if kind == "card" and not card_defs.has(ev.get_slice(":", 1)):
 					errors.append("%s: tanımsız kart '%s'." % [where, ev.get_slice(":", 1)])
 			var choices: Array = n.get("choices", [])

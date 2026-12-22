@@ -1,0 +1,157 @@
+{
+  "id": "S06_peron",
+  "scene": "S06",
+  "area_title": "Metro peronu",
+  "_not": "Temsili metro peronu. Hat şeması öyküdeki temsili hatla aynıdır (Yurt - Çarşı - Aktarma - Kampüs).",
+  "bg": "#000000",
+  "bounds": [24, 140, 592, 112],
+  "floor": [
+    [16, 40, 608, 300, "#15171c"],
+    [24, 140, 592, 114, "#9a9890", "platform"]
+  ],
+  "props": [
+    {
+      "rect": [24, 46, 592, 94],
+      "color": "#5f7a8a",
+      "style": "wall",
+      "front": false
+    },
+    {
+      "rect": [60, 62, 150, 44],
+      "style": "metro_map",
+      "stops": ["Yurt", "Çarşı", "Aktarma", "Kampüs"]
+    },
+    {
+      "rect": [400, 72, 120, 12],
+      "color": "#1f5e5b",
+      "label": "KAMPÜS YÖNÜ >",
+      "style": "sign"
+    },
+    {
+      "rect": [250, 70, 24, 34],
+      "style": "poster",
+      "color": "#f2ebdd"
+    },
+    {
+      "rect": [290, 70, 24, 34],
+      "style": "poster",
+      "color": "#cfe3f0"
+    },
+    {
+      "rect": [24, 140, 64, 26],
+      "style": "turnstile",
+      "solid": true
+    },
+    {
+      "rect": [180, 150, 60, 14],
+      "color": "#3f6f8f",
+      "style": "bench",
+      "solid": true
+    },
+    {
+      "rect": [440, 150, 60, 14],
+      "color": "#3f6f8f",
+      "style": "bench",
+      "solid": true
+    },
+    {
+      "rect": [540, 140, 8, 110],
+      "style": "pole"
+    },
+    {
+      "rect": [24, 254, 592, 40],
+      "style": "platform_edge"
+    }
+  ],
+  "decor_people": [
+    [200, 176, "#2b2b3a", "#1a1a1a", "#a8714c"],
+    [470, 176, "#7aa35a", "#3b2a1a", "#e8c09a", "long"],
+    [380, 230, "#e3b23c", "#5a4632", "#c98f66"]
+  ],
+  "npcs": [
+    {
+      "id": "deniz",
+      "name": "Deniz",
+      "hair": "#2a1d14",
+      "shirt": "#e3b23c",
+      "skin": "#d9a67e",
+      "pants": "#3a4a6a",
+      "pos": [120, 200]
+    },
+    {
+      "id": "ekin",
+      "name": "Ekin",
+      "hair": "#6b4a2b",
+      "shirt": "#8cc3e0",
+      "skin": "#e8c09a",
+      "long_hair": true,
+      "pants": "#4a4a58",
+      "pos": [150, 206]
+    },
+    {
+      "id": "bora",
+      "name": "Bora",
+      "hair": "#1a1a1a",
+      "shirt": "#b5523b",
+      "skin": "#a8714c",
+      "pants": "#2e3440",
+      "pos": [96, 228]
+    },
+    {
+      "id": "ipek",
+      "name": "İpek",
+      "hair": "#3b2a1a",
+      "shirt": "#f2ebdd",
+      "skin": "#c98f66",
+      "long_hair": true,
+      "pants": "#5b6770",
+      "pos": [130, 236]
+    },
+    {
+      "id": "kaan",
+      "name": "Kaan",
+      "hair": "#2a1d14",
+      "shirt": "#1f5e5b",
+      "skin": "#e2b791",
+      "pants": "#3a3a40",
+      "pos": [170, 232]
+    },
+    {
+      "id": "selin",
+      "name": "Selin",
+      "pos": [320, 196],
+      "hair": "#3b2a1a",
+      "shirt": "#5b6770",
+      "skin": "#e2b791",
+      "long_hair": true,
+      "pants": "#2e3440",
+      "node": "selin_1",
+      "again": "selin_again"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "hat",
+      "name": "Hat şeması",
+      "pos": [135, 150],
+      "size": [110, 22],
+      "node": "line_map",
+      "again": "line_map_again"
+    },
+    {
+      "id": "yon",
+      "name": "Yön tabelası",
+      "pos": [460, 150],
+      "size": [100, 22],
+      "node": "dir_sign",
+      "again": "dir_sign"
+    }
+  ],
+  "player_start": [110, 180],
+  "on_enter": "peron_1",
+  "exit": {
+    "rect": [280, 244, 120, 10],
+    "node": "train_in",
+    "label": "Trene bin"
+  }
+}

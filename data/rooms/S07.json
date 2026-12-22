@@ -3,42 +3,171 @@
   "title": "S07 · Hacettepe Üniversitesi",
   "_not": "Temsili kampüs. Gerçek kampüs planı değildir. Üniversite adı öğrenci metninden gelir; görünen ad 'campus_name' alanından değiştirilebilir.",
   "campus_name": "HACETTEPE ÜNİVERSİTESİ",
-  "bg": "#3f6b3a",
+  "bg": "#000000",
   "bounds": [10, 40, 620, 270],
   "floor": [
-    [0, 0, 640, 360, "#7aa35a"],
-    [10, 130, 300, 90, "#d9cdb4"],
-    [300, 40, 130, 270, "#d9cdb4"],
-    [430, 40, 210, 100, "#d9cdb4"],
-    [430, 220, 210, 90, "#d9cdb4"]
+    [0, 0, 640, 360, "#6f9a52", "grass"],
+    [10, 130, 300, 90, "#cfc3a8", "sidewalk"],
+    [300, 40, 130, 270, "#cfc3a8", "sidewalk"],
+    [430, 40, 210, 100, "#cfc3a8", "sidewalk"],
+    [430, 220, 210, 90, "#cfc3a8", "sidewalk"]
   ],
   "props": [
-    {"rect": [10, 40, 290, 90], "color": "#6e9a4f", "solid": true, "style": "lawn"},
-    {"rect": [10, 220, 290, 90], "color": "#6e9a4f", "solid": true, "style": "lawn"},
-    {"rect": [430, 140, 210, 80], "color": "#6e9a4f", "solid": true, "style": "lawn"},
-    {"rect": [30, 108, 250, 18], "color": "#1f5e5b", "label": "{campus_name}", "style": "sign"},
-    {"rect": [470, 44, 150, 66], "color": "#b5523b", "style": "building", "label": "BÖLÜM", "solid": true},
-    {"rect": [522, 100, 26, 12], "color": "#6b4a33", "label": "kapı"},
-    {"rect": [470, 262, 150, 44], "color": "#8cc3e0", "label": "spor alanı"},
-    {"rect": [334, 150, 10, 22], "color": "#e3b23c", "label": "tabela", "style": "sign", "solid": true},
-    {"rect": [60, 60, 16, 16], "color": "#2f5a2a", "style": "tree"},
-    {"rect": [160, 70, 16, 16], "color": "#2f5a2a", "style": "tree"},
-    {"rect": [90, 250, 16, 16], "color": "#2f5a2a", "style": "tree"},
-    {"rect": [220, 270, 16, 16], "color": "#2f5a2a", "style": "tree"},
-    {"rect": [520, 170, 16, 16], "color": "#2f5a2a", "style": "tree"}
+    {
+      "rect": [10, 40, 290, 90],
+      "color": "#5f8a45",
+      "solid": true,
+      "style": "lawn"
+    },
+    {
+      "rect": [10, 220, 290, 90],
+      "color": "#5f8a45",
+      "solid": true,
+      "style": "lawn"
+    },
+    {
+      "rect": [430, 140, 210, 80],
+      "color": "#5f8a45",
+      "solid": true,
+      "style": "lawn"
+    },
+    {
+      "rect": [30, 112, 250, 12],
+      "color": "#1f5e5b",
+      "label": "{campus_name}",
+      "style": "sign"
+    },
+    {
+      "rect": [470, 44, 150, 66],
+      "color": "#a0624a",
+      "style": "building",
+      "solid": true,
+      "lit": "#f6e3a1"
+    },
+    {
+      "rect": [520, 40, 50, 12],
+      "color": "#1f5e5b",
+      "label": "BÖLÜM",
+      "style": "sign"
+    },
+    {
+      "rect": [522, 98, 26, 14],
+      "color": "#6b4a33",
+      "style": "door"
+    },
+    {
+      "rect": [470, 262, 150, 44],
+      "color": "#5f8fb0",
+      "style": "box"
+    },
+    {
+      "rect": [474, 266, 142, 36],
+      "color": "#6fa0c0",
+      "style": "rug"
+    },
+    {
+      "rect": [466, 256, 158, 8],
+      "color": "#5b6770",
+      "style": "fence"
+    },
+    {
+      "rect": [334, 150, 10, 22],
+      "color": "#e3b23c",
+      "label": "^ BÖLÜM  v SPOR",
+      "style": "sign",
+      "solid": true
+    },
+    {
+      "rect": [60, 60, 16, 16],
+      "color": "#3f6a35",
+      "style": "tree"
+    },
+    {
+      "rect": [160, 70, 16, 16],
+      "color": "#3f6a35",
+      "style": "tree"
+    },
+    {
+      "rect": [90, 250, 16, 16],
+      "color": "#3f6a35",
+      "style": "tree"
+    },
+    {
+      "rect": [220, 270, 16, 16],
+      "color": "#3f6a35",
+      "style": "tree"
+    },
+    {
+      "rect": [520, 170, 16, 16],
+      "color": "#3f6a35",
+      "style": "tree"
+    },
+    {
+      "rect": [380, 60, 10, 60],
+      "style": "lamp"
+    },
+    {
+      "rect": [400, 240, 50, 12],
+      "color": "#6b4a33",
+      "style": "bench"
+    }
   ],
-  "decor_people": [[380, 90, "#b5523b", "#2a1d14"], [600, 230, "#f2ebdd", "#1a1a1a"]],
+  "decor_people": [
+    [380, 90, "#b5523b", "#2a1d14", "#d9a67e"],
+    [600, 230, "#f2ebdd", "#1a1a1a", "#a8714c", "long"],
+    [360, 280, "#7a4f8a", "#3b2a1a", "#e8c09a"]
+  ],
   "followers": [
-    {"name": "Deniz", "hair": "#2a1d14", "shirt": "#e3b23c"},
-    {"name": "Ekin", "hair": "#6b4a2b", "shirt": "#8cc3e0"}
+    {
+      "name": "Deniz",
+      "hair": "#2a1d14",
+      "shirt": "#e3b23c",
+      "skin": "#d9a67e",
+      "pants": "#3a4a6a"
+    },
+    {
+      "name": "Ekin",
+      "hair": "#6b4a2b",
+      "shirt": "#8cc3e0",
+      "skin": "#e8c09a",
+      "long_hair": true,
+      "pants": "#4a4a58"
+    }
   ],
   "npcs": [],
   "interactables": [
-    {"id": "kapi", "pos": [40, 175], "size": [40, 60], "node": "gate_look", "again": "gate_again"},
-    {"id": "tabela", "pos": [339, 180], "size": [48, 50], "node": "sign", "again": "sign"},
-    {"id": "spor", "pos": [545, 280], "size": [150, 50], "node": "wrong_turn", "again": "wrong_again"}
+    {
+      "id": "kapi",
+      "pos": [40, 175],
+      "size": [40, 60],
+      "node": "gate_look",
+      "again": "gate_again",
+      "name": "Kampüs kapısı"
+    },
+    {
+      "id": "tabela",
+      "pos": [339, 180],
+      "size": [48, 50],
+      "node": "sign",
+      "again": "sign",
+      "name": "Yön tabelası"
+    },
+    {
+      "id": "spor",
+      "pos": [545, 280],
+      "size": [150, 50],
+      "node": "wrong_turn",
+      "again": "wrong_again",
+      "name": "Spor alanı"
+    }
   ],
   "player_start": [60, 175],
   "on_enter": "intro",
-  "exit": {"rect": [520, 112, 30, 16], "requires": ["campus_route"], "locked_node": "exit_locked", "node": "arrive", "label": ""}
+  "exit": {
+    "rect": [520, 112, 30, 16],
+    "requires": ["campus_route"],
+    "locked_node": "exit_locked",
+    "node": "arrive",
+    "label": ""
+  }
 }
