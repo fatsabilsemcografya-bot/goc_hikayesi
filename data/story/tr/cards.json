@@ -12,8 +12,16 @@
         "accept": true,
         "feedback": "Bu sıra bir yemekhanenin bir saatini gösteriyor. Bütün kent hakkında konuşmak için farklı saatlerden, günlerden ve dönemlerden veri gerekebilir.",
         "notes": [
-          {"id": "s03_dusundum", "tab": "dusundum", "text": "Sıra, kente çok göç olduğunu gösteriyor."},
-          {"id": "s03_merak", "tab": "merak", "text": "Başka saatlerde ve başka yerlerde de böyle mi?"}
+          {
+            "id": "s03_dusundum",
+            "tab": "dusundum",
+            "text": "Sıra, kente çok göç olduğunu gösteriyor."
+          },
+          {
+            "id": "s03_merak",
+            "tab": "merak",
+            "text": "Başka saatlerde ve başka yerlerde de böyle mi?"
+          }
         ]
       },
       {
@@ -22,15 +30,31 @@
         "accept": true,
         "feedback": "Güzel bir dikkat. Sıra; aynı saatte gelen gruplardan ya da o an açık olan servis sayısından da kaynaklanabilir. Kesin söz için farklı saat ve dönemlere bakmak gerekir.",
         "notes": [
-          {"id": "s03_dusundum", "tab": "dusundum", "text": "Belki herkes aynı saatte geldi."},
-          {"id": "s03_merak", "tab": "merak", "text": "Başka saatlerde de böyle mi?"}
+          {
+            "id": "s03_dusundum",
+            "tab": "dusundum",
+            "text": "Belki herkes aynı saatte geldi."
+          },
+          {
+            "id": "s03_merak",
+            "tab": "merak",
+            "text": "Başka saatlerde de böyle mi?"
+          }
         ]
       }
     ],
     "unknown_feedback": "Bu da bir yanıt. Neyi bilmemiz gerektiğini yazalım: Başka saatlerde ve başka dönemlerde de sıra var mı?",
     "unknown_notes": [
-      {"id": "s03_dusundum", "tab": "dusundum", "text": "Henüz karar vermedim."},
-      {"id": "s03_merak", "tab": "merak", "text": "Başka saatlerde de böyle mi?"}
+      {
+        "id": "s03_dusundum",
+        "tab": "dusundum",
+        "text": "Henüz karar vermedim."
+      },
+      {
+        "id": "s03_merak",
+        "tab": "merak",
+        "text": "Başka saatlerde de böyle mi?"
+      }
     ]
   },
   "S06_moves": {
@@ -60,13 +84,186 @@
         "accept": true,
         "feedback": "Evet. Göçte olağan yaşam yeri değişir. Her sabah okula gidip akşam yurda dönmek ise günlük harekettir.",
         "notes": [
-          {"id": "s06_dusundum", "tab": "dusundum", "text": "Yurda taşınmak yaşadığım yeri değiştirdi; metroyla okula gitmek değiştirmiyor."}
+          {
+            "id": "s06_dusundum",
+            "tab": "dusundum",
+            "text": "Yurda taşınmak yaşadığım yeri değiştirdi; metroyla okula gitmek değiştirmiyor."
+          }
         ]
       }
     ],
     "unknown_feedback": "Sorun değil. Bir soru not edelim: Bu kişi akşam hangi eve ya da yurda dönüyor?",
     "unknown_notes": [
-      {"id": "s06_merak", "tab": "merak", "text": "Göç ile her gün gidip gelmek arasındaki fark ne?"}
+      {
+        "id": "s06_merak",
+        "tab": "merak",
+        "text": "Göç ile her gün gidip gelmek arasındaki fark ne?"
+      }
+    ]
+  },
+  "S08_effects": {
+    "origin": "ogretim_etkinligi",
+    "title": "Etki Haritası · Kapalı okul kartı",
+    "observation": "Gördüm: Köyün okulu kapanmış. Kalan tek çocuk her sabah servisle ilçedeki okula gidiyor.",
+    "question": "Bu olayı Etki Haritası'nda önce hangi boyuta yazarsın? Birden fazla doğru olabilir; gerekçen önemli.",
+    "done_flag": "S08_effects_done",
+    "options": [
+      {
+        "id": "toplumsal",
+        "label": "Toplumsal: çocuk ve genç azalınca okul kapandı.",
+        "accept": true,
+        "feedback": "Evet. Göç köyün yaş yapısını değiştirdi; okul bunun görünen sonucu. Okul kapanınca kalan aileler de gitmeyi düşünebilir: etki kendini besleyebilir.",
+        "notes": [
+          {
+            "id": "s08_kart",
+            "tab": "dusundum",
+            "text": "Okul kapanınca köyde kalmak da zorlaşıyor; göç kendini besleyebilir."
+          }
+        ],
+        "effects": [
+          {
+            "id": "k_okul_kart",
+            "place": "koy",
+            "dim": "toplumsal",
+            "tone": "olumsuz",
+            "text": "Okul kapandı; köyde kalmak zorlaştı."
+          }
+        ]
+      },
+      {
+        "id": "psikolojik",
+        "label": "Psikolojik: tek başına servise binen çocuk yalnız kalıyor.",
+        "accept": true,
+        "feedback": "Bu da yerinde bir bakış. Sınıf arkadaşı olmayan çocuk kendini yalnız hissedebilir. Öte yandan ilçedeki okulda yeni arkadaşlar edinebilir: etki iki yönlü.",
+        "notes": [
+          {
+            "id": "s08_kart",
+            "tab": "dusundum",
+            "text": "Servisle giden çocuk köyde yalnız, ilçede ise yeni arkadaşlar bulabilir."
+          }
+        ],
+        "effects": [
+          {
+            "id": "k_okul_kart",
+            "place": "koy",
+            "dim": "psikolojik",
+            "tone": "iki_yonlu",
+            "text": "Servisle giden çocuk köyde yalnız, okulda kalabalık."
+          }
+        ]
+      },
+      {
+        "id": "ekonomik",
+        "label": "Ekonomik: köy okulunu açık tutmak pahalı görülmüş.",
+        "accept": true,
+        "feedback": "Doğru bir ipucu: az öğrenciyle okul açık tutmak masraflı sayılır. Ama servisin de bir maliyeti var. Hangisi daha iyi? Bunu araştırmalar tartışıyor; tek bir cevap yok.",
+        "notes": [
+          {
+            "id": "s08_kart",
+            "tab": "merak",
+            "text": "Köy okulunu açık tutmak mı, servisle taşımak mı daha iyi?"
+          }
+        ],
+        "effects": [
+          {
+            "id": "k_okul_kart",
+            "place": "koy",
+            "dim": "ekonomik",
+            "tone": "iki_yonlu",
+            "text": "Okul kapandı, servis masrafı başladı."
+          }
+        ]
+      },
+      {
+        "id": "kulturel",
+        "label": "Kültürel: okul aynı zamanda köyün toplanma yeriydi.",
+        "accept": true,
+        "feedback": "Güzel bir gözlem. Köy okulları törenlerin, toplantıların yapıldığı yerlerdi. Okul kapanınca bu buluşmalar da azalabilir.",
+        "notes": [
+          {
+            "id": "s08_kart",
+            "tab": "dusundum",
+            "text": "Okul köyün buluşma yeriydi; kapanınca bir gelenek de zayıfladı."
+          }
+        ],
+        "effects": [
+          {
+            "id": "k_okul_kart",
+            "place": "koy",
+            "dim": "kulturel",
+            "tone": "olumsuz",
+            "text": "Okulla birlikte köyün buluşma yeri de kapandı."
+          }
+        ]
+      }
+    ],
+    "unknown_feedback": "Sorun değil. Bir soru not edelim: Okulun kapanması köyde kimin hayatını, nasıl değiştirdi?",
+    "unknown_notes": [
+      {
+        "id": "s08_kart",
+        "tab": "merak",
+        "text": "Okulun kapanması köyde kimin hayatını değiştirdi?"
+      }
+    ]
+  },
+  "S09_effects": {
+    "origin": "ogretim_etkinligi",
+    "title": "Etki Haritası · Bir olay, iki yer",
+    "observation": "Gördüm: Selim şehirde çalışıyor ve her ay köydeki annesine para gönderiyor.",
+    "question": "Bu tek olayın köydeki ve şehirdeki etkisini birlikte gösteren kart hangisi?",
+    "done_flag": "S09_effects_done",
+    "options": [
+      {
+        "id": "yalniz_koy",
+        "label": "Yalnız köyü etkiler: annesinin evi onarılır.",
+        "accept": false,
+        "feedback": "Köydeki etki doğru. Peki Selim'in şehirdeki hayatında ne değişiyor?",
+        "hint": "İpucu: Gönderdiği para Selim'in kendi kirasından ve yemeğinden eksiliyor mu?"
+      },
+      {
+        "id": "yalniz_kent",
+        "label": "Yalnız şehri etkiler: Selim'in bütçesi daralır.",
+        "accept": false,
+        "feedback": "Şehirdeki etki doğru. Para köye varınca orada ne oluyor?",
+        "hint": "İpucu: Köyde annesi o parayla ne yapabilir?"
+      },
+      {
+        "id": "iki_yer",
+        "label": "Köyde ev onarılır; şehirde Selim'in bütçesi daralır ama aileyle bağı güçlenir.",
+        "accept": true,
+        "feedback": "Evet. Aynı olay iki yerde farklı sonuç doğuruyor. Göçün etkileri yalnız gidilen yerde değil, gelinen yerde de görülür.",
+        "notes": [
+          {
+            "id": "s09_kart",
+            "tab": "dusundum",
+            "text": "Selim'in gönderdiği para köyde evi onarıyor, şehirde kendi bütçesini daraltıyor."
+          }
+        ],
+        "effects": [
+          {
+            "id": "k_havale_kart",
+            "place": "koy",
+            "dim": "ekonomik",
+            "tone": "olumlu",
+            "text": "Şehirden gelen parayla köydeki ev onarıldı."
+          },
+          {
+            "id": "s_havale_kart",
+            "place": "kent",
+            "dim": "ekonomik",
+            "tone": "iki_yonlu",
+            "text": "Selim para gönderdikçe kendi bütçesi daralıyor."
+          }
+        ]
+      }
+    ],
+    "unknown_feedback": "Sorun değil. Bir soru not edelim: Gönderilen para köyde ve şehirde neyi değiştirir?",
+    "unknown_notes": [
+      {
+        "id": "s09_kart",
+        "tab": "merak",
+        "text": "Şehirden köye gönderilen para iki yerde neyi değiştirir?"
+      }
     ]
   }
 }

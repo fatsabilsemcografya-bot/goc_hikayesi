@@ -1,0 +1,127 @@
+{
+  "id": "S09_dernek",
+  "scene": "S09",
+  "area_title": "Köy derneği",
+  "_not": "Temsili hemşehri derneği.",
+  "bg": "#000000",
+  "bounds": [130, 100, 380, 180],
+  "floor": [
+    [124, 36, 392, 252, "#1f1a16"],
+    [130, 100, 380, 182, "#c9bfa8", "tile"]
+  ],
+  "props": [
+    {
+      "rect": [130, 42, 380, 58],
+      "color": "#8a9a8a",
+      "style": "wall"
+    },
+    {
+      "rect": [146, 54, 86, 20],
+      "style": "frames"
+    },
+    {
+      "rect": [250, 48, 90, 46],
+      "style": "notice"
+    },
+    {
+      "rect": [360, 52, 40, 26],
+      "style": "wall_window",
+      "night": true
+    },
+    {
+      "rect": [420, 56, 22, 24],
+      "style": "poster",
+      "color": "#f2e08a"
+    },
+    {
+      "rect": [180, 150, 64, 20],
+      "color": "#9c6b45",
+      "style": "table",
+      "solid": true
+    },
+    {
+      "rect": [330, 210, 64, 20],
+      "color": "#9c6b45",
+      "style": "table",
+      "solid": true
+    },
+    {
+      "rect": [190, 142, 12, 14],
+      "style": "samovar"
+    },
+    {
+      "rect": [214, 144, 18, 12],
+      "color": "#8a6a45",
+      "style": "sack"
+    },
+    {
+      "rect": [466, 104, 34, 70],
+      "color": "#9c6b45",
+      "style": "shelf"
+    },
+    {
+      "rect": [470, 240, 22, 28],
+      "color": "#4f7f4a",
+      "style": "plant",
+      "solid": true
+    }
+  ],
+  "decor_people": [
+    [340, 204, "#5b6770", "#d8d2c4", "#c98f66", "bald"],
+    [384, 204, "#6b4a33", "#8a8a8a", "#d9a67e"],
+    [360, 238, "#4f6f45", "#cfc8bc", "#a8714c"]
+  ],
+  "npcs": [
+    {
+      "id": "kemal",
+      "name": "Kemal amca",
+      "pos": [280, 150],
+      "hair": "#cfc8bc",
+      "shirt": "#8a5a3c",
+      "skin": "#d9a67e",
+      "pants": "#3a3a40",
+      "node": "kemal_1",
+      "again": "kemal_again"
+    },
+    {
+      "id": "derya",
+      "name": "Derya",
+      "pos": [440, 200],
+      "hair": "#1a1a1a",
+      "shirt": "#e3b23c",
+      "skin": "#a8714c",
+      "long_hair": true,
+      "pants": "#3f6f8f",
+      "node": "derya_1",
+      "again": "derya_again"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "dfoto",
+      "name": "Köy fotoğrafları",
+      "pos": [189, 104],
+      "size": [86, 14],
+      "node": "dfoto_1",
+      "again": "dfoto_again"
+    },
+    {
+      "id": "dilan",
+      "name": "Dernek ilanları",
+      "pos": [295, 104],
+      "size": [90, 14],
+      "node": "dilan_1",
+      "again": "dilan_again"
+    }
+  ],
+  "player_start": [320, 262],
+  "on_enter": "dernek_1",
+  "doors": [
+    {
+      "rect": [296, 276, 48, 6],
+      "to": "S09",
+      "spawn": [419, 172],
+      "label": "Sokak"
+    }
+  ]
+}

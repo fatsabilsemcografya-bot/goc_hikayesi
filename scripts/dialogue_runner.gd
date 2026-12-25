@@ -6,6 +6,7 @@ extends RefCounted
 ##   konuşma : {"origin", "speaker", "text", "next"}
 ##   seçim   : {"origin", "speaker", "text", "choices": [{"id","label","next","set"?,"note"?,"requires"?}]}
 ##   dallanma: {"type": "branch", "flag", "cases": {"değer": "düğüm"}, "default"}
+##   etki    : herhangi bir düğüm ya da seçenekte "effect": {"id","place":"koy|kent","dim","tone","text"} (Etki Haritası)
 ##   olay    : {"origin", "event": "card:KIMLIK" | "packing" | "goto:S02" | "end_day" | "chapter_end" | ..., "next"}
 ## "end" yalnızca konuşmayı bitirir; odadan çıkışı sahne yöneticisi (main.gd) denetler.
 
@@ -112,6 +113,14 @@ func _apply(d: Dictionary) -> void:
 	var note = d.get("note", null)
 	if note is Dictionary:
 		state.add_note(str(note.id), str(note.tab), _fill(str(note.text)), str(d.get("origin", "")))
+	var eff = d.get("effect", null)
+	if eff is Dictionary:
+		eff = [eff]
+	if eff is Array and state.has_method("add_effect"):
+		for e in eff:
+			var e2: Dictionary = e.duplicate()
+			e2["text"] = _fill(str(e.get("text", "")))
+			state.add_effect(e2, str(d.get("origin", "")))
 
 
 ## Metindeki {bayrak} kalıplarını bayrak değeriyle doldurur (ör. {first_friend}).

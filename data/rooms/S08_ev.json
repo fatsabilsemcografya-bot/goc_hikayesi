@@ -1,0 +1,133 @@
+{
+  "id": "S08_ev",
+  "scene": "S08",
+  "area_title": "Ninemin evi",
+  "_not": "Temsili köy evi.",
+  "bg": "#000000",
+  "bounds": [150, 100, 340, 180],
+  "floor": [
+    [144, 36, 352, 252, "#24170f"],
+    [150, 100, 340, 182, "#a77b55", "wood"],
+    [210, 170, 200, 80, "#8a3f3a", "carpet"]
+  ],
+  "props": [
+    {
+      "rect": [150, 42, 340, 58],
+      "color": "#d9cdb4",
+      "style": "wall"
+    },
+    {
+      "rect": [170, 52, 40, 26],
+      "style": "wall_window",
+      "village": true
+    },
+    {
+      "rect": [400, 52, 40, 26],
+      "style": "wall_window",
+      "village": true
+    },
+    {
+      "rect": [236, 56, 70, 18],
+      "style": "frames"
+    },
+    {
+      "rect": [320, 58, 20, 22],
+      "color": "#f2ebdd",
+      "style": "clock"
+    },
+    {
+      "rect": [160, 104, 130, 22],
+      "color": "#6b4a33",
+      "style": "divan",
+      "solid": true,
+      "cushion": "#b5523b"
+    },
+    {
+      "rect": [446, 92, 30, 44],
+      "style": "stove",
+      "solid": true
+    },
+    {
+      "rect": [350, 104, 40, 30],
+      "style": "tv",
+      "solid": true
+    },
+    {
+      "rect": [214, 174, 192, 72],
+      "color": "#8a3f3a",
+      "style": "rug"
+    },
+    {
+      "rect": [284, 196, 56, 22],
+      "color": "#9c6b45",
+      "style": "table",
+      "solid": true
+    },
+    {
+      "rect": [306, 190, 12, 14],
+      "style": "samovar"
+    },
+    {
+      "rect": [454, 236, 22, 28],
+      "color": "#4f7f4a",
+      "style": "plant",
+      "solid": true
+    },
+    {
+      "rect": [166, 240, 30, 22],
+      "color": "#8a6a45",
+      "style": "sack",
+      "solid": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "nine",
+      "name": "Nine",
+      "pos": [250, 150],
+      "hair": "#e8e2d6",
+      "shirt": "#7a4f8a",
+      "skin": "#d9a67e",
+      "long_hair": true,
+      "pants": "#5b4a3a",
+      "node": "nine_1",
+      "again": "nine_again"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "soba",
+      "name": "Soba",
+      "pos": [461, 146],
+      "size": [36, 16],
+      "node": "soba_1",
+      "again": "soba_again"
+    },
+    {
+      "id": "foto",
+      "name": "Aile fotoğrafları",
+      "pos": [271, 104],
+      "size": [70, 14],
+      "node": "foto_1",
+      "again": "foto_again"
+    },
+    {
+      "id": "corap",
+      "name": "Yün çoraplar",
+      "pos": [225, 136],
+      "size": [60, 14],
+      "node": "corap_1",
+      "again": "corap_again"
+    }
+  ],
+  "player_start": [320, 262],
+  "on_enter": "nine_1",
+  "doors": [
+    {
+      "rect": [296, 276, 48, 6],
+      "to": "S08",
+      "spawn": [66, 172],
+      "label": "Meydan"
+    }
+  ]
+}

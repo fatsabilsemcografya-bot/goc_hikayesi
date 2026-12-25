@@ -1,5 +1,5 @@
 extends Control
-## Yol Defteri: Gördüm / Düşündüm / Merak ettim.
+## Yol Defteri: Gördüm / Düşündüm / Merak ettim / Etki Haritası.
 ## Düşündüm notları sonradan değiştirilebilir. Defter puanlanmaz.
 
 signal closed
@@ -9,6 +9,7 @@ const TABS := [["gordum", "Gördüm"], ["dusundum", "Düşündüm"], ["merak", "
 var tabs: TabContainer
 var _lists := {}
 var _own_counter := 0
+var _effects_box: HBoxContainer
 
 
 func _ready() -> void:
@@ -40,6 +41,14 @@ func _ready() -> void:
 		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		scroll.add_child(list)
 		_lists[t[0]] = list
+	var es := ScrollContainer.new()
+	es.name = "Etki Haritası"
+	es.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	tabs.add_child(es)
+	_effects_box = HBoxContainer.new()
+	_effects_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_effects_box.add_theme_constant_override("separation", 16)
+	es.add_child(_effects_box)
 	GameState.notebook_changed.connect(refresh)
 	refresh()
 
@@ -61,6 +70,36 @@ func refresh() -> void:
 		for n in notes:
 			list.add_child(_note_row(n, key))
 		list.add_child(_add_row(key))
+	_refresh_effects()
+
+
+## Köyde ve şehirde, dört boyutta toplanan etkiler. Yön renkle değil işaretle gösterilir.
+func _refresh_effects() -> void:
+	for c in _effects_box.get_children():
+		c.queue_free()
+	for pl in GameState.PLACES:
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_effects_box.add_child(col)
+		col.add_child(UIKit.label("%s (%d)" % [pl[1], GameState.effects_in(pl[0]).size()], 2, UIKit.PETROL))
+		for d in GameState.DIMS:
+			var list := GameState.effects_in(pl[0], d[0])
+			col.add_child(UIKit.label(str(d[1]), 0, UIKit.INK))
+			if list.is_empty():
+				col.add_child(UIKit.label("   henüz yok", -2, UIKit.PETROL))
+			for e in list:
+				var l := UIKit.label("   %s %s" % [GameState.TONES.get(e.tone, ""), e.text], -1)
+				l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				col.add_child(l)
+	var key := VBoxContainer.new()
+	key.custom_minimum_size = Vector2(120, 0)
+	key.add_child(UIKit.label("İşaretler", 0, UIKit.PETROL))
+	key.add_child(UIKit.label("(+) olumlu", -2))
+	key.add_child(UIKit.label("(−) olumsuz", -2))
+	key.add_child(UIKit.label("(±) iki yönlü", -2))
+	key.add_child(UIKit.label("Etkiler, gördüğün ve yol açtığın olaylardan gelir. Puan değildir.", -2, UIKit.PETROL))
+	key.get_child(key.get_child_count() - 1).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_effects_box.add_child(key)
 
 
 func _note_row(n: Dictionary, key: String) -> Control:

@@ -1,0 +1,97 @@
+{
+  "id": "S09_ev",
+  "scene": "S09",
+  "area_title": "Selim'in evi",
+  "_not": "Temsili kiralık ev.",
+  "bg": "#000000",
+  "bounds": [190, 110, 260, 170],
+  "floor": [
+    [184, 46, 272, 242, "#1f1a16"],
+    [190, 110, 260, 172, "#b8a088", "wood"]
+  ],
+  "props": [
+    {
+      "rect": [190, 52, 260, 58],
+      "color": "#9aa6ae",
+      "style": "wall"
+    },
+    {
+      "rect": [300, 62, 44, 26],
+      "style": "wall_window",
+      "night": true
+    },
+    {
+      "rect": [210, 64, 30, 18],
+      "style": "frames"
+    },
+    {
+      "rect": [200, 114, 90, 22],
+      "color": "#4f5f6e",
+      "style": "divan",
+      "solid": true,
+      "cushion": "#3f6f8f"
+    },
+    {
+      "rect": [390, 112, 40, 30],
+      "style": "tv",
+      "solid": true
+    },
+    {
+      "rect": [230, 200, 56, 20],
+      "color": "#9c6b45",
+      "style": "table",
+      "solid": true
+    },
+    {
+      "rect": [240, 194, 14, 8],
+      "style": "phone"
+    },
+    {
+      "rect": [404, 230, 30, 24],
+      "color": "#b5523b",
+      "style": "suitcase",
+      "solid": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "selim_ev",
+      "name": "Selim",
+      "pos": [340, 180],
+      "hair": "#2a1d14",
+      "shirt": "#4f7f4a",
+      "skin": "#c98f66",
+      "pants": "#2e3440",
+      "node": "selim_ev_talk",
+      "again": "selim_ev_again"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "fatura",
+      "name": "Kira ve faturalar",
+      "pos": [258, 196],
+      "size": [56, 14],
+      "node": "fatura_1",
+      "again": "fatura_again"
+    },
+    {
+      "id": "ev_pencere",
+      "name": "Pencere",
+      "pos": [322, 114],
+      "size": [44, 14],
+      "node": "pencere_1",
+      "again": "pencere_again"
+    }
+  ],
+  "player_start": [320, 262],
+  "on_enter": "ev_1",
+  "doors": [
+    {
+      "rect": [296, 276, 48, 6],
+      "to": "S09",
+      "spawn": [564, 172],
+      "label": "Sokak"
+    }
+  ]
+}

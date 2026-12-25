@@ -1,4 +1,4 @@
-# Göç Yolu (prototip 0.2.0)
+# Göç Yolu (prototip 0.3.0)
 
 Ortaokul öğrencileri için göç kavramını (göç / günlük hareket, neden / sonuç, göç alan ve göç veren yerdeki etkiler, gözlem / genelleme) öğrencilerin yazdığı bir öykü üzerinden işleyen, çevrim dışı çalışan 2B anlatı oyunu. TÜBİTAK 2204-B hazırlığı için yapılmıştır.
 
@@ -26,6 +26,19 @@ Windows paketi bu sürümde **hazırlanmadı**: bilgisayarda Godot dışa aktarm
 | Köken etiketlerini göster (öğretmen için) | F3 (konuşma açıkken) |
 
 Tuşlar Ayarlar'dan değiştirilebilir. Ayarlar'da ayrıca anında metin, ses kapatma ve yazı boyutu var. Fare zorunlu değil.
+
+## Köy ve şehir: göçün iki yerdeki etkileri (0.3.0)
+
+Öğrencilerin yazdığı öykü kampüste (S07) biter. Ardından iki gün daha oynanır. Bu günler öğrenci öyküsü değil, öğretim etkinliğidir. Dayanakları `docs/03_koyden_kente_goc_etkileri.md` dosyasındaki literatür taramasıdır.
+
+| Gün | Sahne ve mekânlar | Ne yaşanıyor |
+|---|---|---|
+| 3 | S08 Ninemin köyü: meydan, ninenin evi, fındık bahçesi | Köyde göçün sonuçları: azalan nüfus, kapalı okul, yalnız kalan yaşlılar, hasada yetmeyen el, şehirden gelen parayla onarılan evler, köye dönüp kooperatif kuran genç, mevsimlik işçiler. |
+| 4 | S09 Şehirde mahalle: sokak, köy derneği, kuzen Selim'in evi | Şehirde göçün sonuçları: kira ve barınma, sigortalı ya da güvencesiz iş, gecekondudan apartmana dönüşüm, hemşehri derneğinde dayanışma, yalnızlık ve baş etme, "köylü" sözüyle damgalama. |
+
+**Etki Haritası.** Yol Defteri'nde yeni bir sekme. Etkiler iki yere (köyde, şehirde) ve dört boyuta (toplumsal, ekonomik, psikolojik, kültürel) yazılır. Yön renkle değil işaretle gösterilir: (+), (−), (±).
+
+**Kararlar sonraki günü değiştirir.** Nineye görüntülü aramayı öğretmek ya da numarayı kâğıda yazmak, S09'daki telefon sahnesini değiştirir. Hasat için imece, mevsimlik işçi ya da kooperatif seçimi, şehirdeki derneği üç farklı biçimde etkiler. Selim'e yapılan iş ve ev önerileri bölüm sonu yansımasında görünür. Hiçbir seçim puanlanmaz.
 
 ## Mekânlar (0.2.0)
 

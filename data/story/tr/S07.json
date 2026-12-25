@@ -43,6 +43,7 @@
 
     "exit_locked": {"origin": "temsili_diyalog", "speaker": "İç ses", "text": "Önce arkadaşlarla nasıl yol bulacağımıza karar verelim.", "next": "end"},
     "arrive": {"origin": "ogrenci_olayi", "speaker": "", "text": "Konumu takip ederek bölüm binasının önüne geldiniz.", "next": "arrive_2"},
-    "arrive_2": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "İşte burada. Bölümün adı kapıda yazıyor!", "event": "chapter_end", "next": "end"}
+    "arrive_2": {"origin": "temsili_diyalog", "speaker": "Oyuncu", "text": "İşte burada. Bölümün adı kapıda yazıyor!", "next": "arrive_3"},
+    "arrive_3": {"origin": "ogretim_etkinligi", "speaker": "", "text": "Öğrencilerin yazdığı öykü burada bitiyor. Hafta sonu ninenin köyüne gideceksin: göçün köydeki ve şehirdeki etkilerini yaşayacaksın.", "event": "end_day:S08|Hafta sonu · Köy", "next": "end"}
   }
 }

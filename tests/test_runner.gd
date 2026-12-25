@@ -33,6 +33,7 @@ func _ready() -> void:
 	test_play_metrics()
 	test_areas()
 	test_pixel_art()
+	test_effects()
 	await test_ui_smoke()
 
 	Settings.research_mode = old_research
@@ -126,6 +127,8 @@ func _sim_card(id: String, rng: RandomNumberGenerator) -> void:
 	covered["kart/%s/%s" % [id, str(opt.id)]] = true
 	for n in opt.get("notes", []):
 		GameState.add_note(str(n.id), str(n.tab), str(n.text), "ogretim_etkinligi")
+	for e in opt.get("effects", []):
+		GameState.add_effect(e, "ogretim_etkinligi")
 	if card.has("done_flag"):
 		GameState.set_flag(str(card.done_flag), "evet")
 
@@ -234,9 +237,9 @@ func play_chapter(character: String, seed_value: int, reload_at: String = "") ->
 		var res := play_scene(scene, rng)
 		if res == "chapter_end":
 			return ""
-		if res == "end_day":
-			GameState.day = 2
-			scene = "S06"
+		if res.begins_with("end_day"):
+			GameState.day += 1
+			scene = res.get_slice(":", 1).get_slice("|", 0) if res.contains(":") else "S06"
 		elif res.begins_with("goto:"):
 			scene = res.get_slice(":", 1)
 		else:
@@ -253,8 +256,10 @@ func test_playthroughs() -> void:
 				fails.append("tohum %d: %s" % [s, err])
 			elif not (GameState.has_flag("first_friend") and GameState.get_flag("first_friend") != GameState.get_flag("other_friend")):
 				fails.append("tohum %d: arkadaş bayrakları hatalı" % s)
-			elif GameState.day != 2:
-				fails.append("tohum %d: ikinci gün başlamadı" % s)
+			elif GameState.day != 4:
+				fails.append("tohum %d: dördüncü güne ulaşılmadı (gün %d)" % [s, GameState.day])
+			elif GameState.effect_summary().koy == 0 or GameState.effect_summary().kent == 0:
+				fails.append("tohum %d: Etki Haritası'nda köy ya da şehir boş" % s)
 		check(fails.is_empty(), "Karakter '%s': %d rastgele oyunun hepsi bölüm kapısına ulaşıyor" % [ch, SEEDS], "; ".join(fails.slice(0, 5)))
 
 
@@ -443,6 +448,91 @@ func test_pixel_art() -> void:
 	check(bad_styles.is_empty(), "Bütün eşya stilleri çizilebiliyor", ", ".join(bad_styles))
 	check(no_name.is_empty(), "Her etkileşim nesnesinin seçilince görünen adı var", ", ".join(no_name))
 	check(labels.is_empty(), "Eşyaların üzerine yazı yazılmıyor (yalnız tabela/pano)", ", ".join(labels))
+
+
+func _run_to_end(scene: String, node: String) -> void:
+	var r := DialogueRunner.new()
+	r.start(scene, node, GameState)
+	for i in 60:
+		if r.finished or r.has_choices():
+			return
+		r.advance()
+
+
+func test_effects() -> void:
+	# Etki Haritası: ekleme, tekrar eklememe, kayıt
+	GameState.new_game("kiz")
+	GameState.add_effect({"id": "t1", "place": "koy", "dim": "toplumsal", "tone": "olumsuz", "text": "a"})
+	GameState.add_effect({"id": "t1", "place": "koy", "dim": "toplumsal", "tone": "olumsuz", "text": "a"})
+	GameState.add_effect({"id": "t2", "place": "kent", "dim": "ekonomik", "tone": "olumlu", "text": "b"})
+	var d := GameState.to_dict()
+	GameState.new_game("erkek")
+	GameState.from_dict(d)
+	var sm := GameState.effect_summary()
+	check(GameState.effects.size() == 2 and sm.koy == 1 and sm.kent == 1 and sm.boyut == 2, "Etki Haritası etkiyi bir kez ekliyor ve kayıtta saklıyor")
+	# Köydeki karar şehirde geri dönüyor
+	var ok := true
+	for v in ["video", "kagit"]:
+		GameState.new_game("kiz")
+		GameState.set_flag("nine_bag", v)
+		var r := DialogueRunner.new()
+		r.start("S09", "ev_1", GameState)
+		r.advance()
+		r.choose(0)
+		for i in 10:
+			if r.finished:
+				break
+			r.advance()
+		var want := "s_video" if v == "video" else "s_komsu_bag"
+		ok = ok and GameState.effects.any(func(e): return e.id == want)
+	check(ok, "Ninenin telefon kararı (S08) şehirdeki aramayı (S09) değiştiriyor")
+	var seen_nodes := {}
+	for v in ["imece", "isci", "kooperatif"]:
+		GameState.new_game("kiz")
+		GameState.set_flag("hasat_yolu", v)
+		var r2 := DialogueRunner.new()
+		r2.start("S09", "dernek_1", GameState)
+		seen_nodes[r2.current_id] = true
+	check(seen_nodes.size() == 3, "Hasat kararı (S08) derneği (S09) üç farklı biçimde etkiliyor")
+	# Her sahne olumlu ve olumsuz etki içeriyor; köy ve şehir dengesi
+	var tones := {"koy": {}, "kent": {}}
+	for sid in ["S08", "S09"]:
+		for n in StoryDB.scene(sid).nodes.values():
+			var all: Array = []
+			var e = n.get("effect", null)
+			if e is Dictionary:
+				all.append(e)
+			elif e is Array:
+				all.append_array(e)
+			for c in n.get("choices", []):
+				var ce = c.get("effect", null)
+				if ce is Dictionary:
+					all.append(ce)
+			for x in all:
+				tones[x.place][x.tone] = true
+	check(tones.koy.has("olumlu") and tones.koy.has("olumsuz") and tones.kent.has("olumlu") and tones.kent.has("olumsuz"),
+		"Köyde de şehirde de hem olumlu hem olumsuz etki var (tek yönlü anlatım yok)")
+	# Bölüm sonu yansıması
+	GameState.new_game("kiz")
+	GameState.set_flag("hasat_yolu", "kooperatif")
+	GameState.add_effect({"id": "a", "place": "koy", "dim": "toplumsal", "tone": "olumsuz", "text": "a"})
+	GameState.add_effect({"id": "b", "place": "kent", "dim": "toplumsal", "tone": "olumlu", "text": "b"})
+	var main_s = load("res://scripts/main.gd").new()
+	var lines: Array[String] = main_s.end_summary_lines()
+	main_s.free()
+	check(lines.size() >= 3 and "tek yönlü değil" in lines[1] and lines.any(func(l): return "kooperatif" in l), "Bölüm sonu Etki Haritası ve kararlardan yansıma üretiyor")
+	# Etkileşim kimlikleri tek (eski 'valiz' bilerek paylaşılıyor)
+	var ids := {}
+	var dup: Array[String] = []
+	for sid in GameState.SCENES:
+		var rids: Array = [sid]
+		rids.append_array(StoryDB.areas_of(sid))
+		for rid in rids:
+			for it in StoryDB.room(rid).get("interactables", []):
+				if ids.has(it.id) and it.id != "valiz":
+					dup.append("%s (%s, %s)" % [it.id, ids[it.id], rid])
+				ids[it.id] = rid
+	check(dup.is_empty(), "Etkileşim kimlikleri sahneler arasında çakışmıyor", ", ".join(dup))
 
 
 # --- Arayüz duman testi -----------------------------------------------------

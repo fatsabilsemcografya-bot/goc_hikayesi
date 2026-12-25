@@ -40,6 +40,8 @@ Bulunup düzeltilen sorunlar: sahne başlığının harf harf alt alta dökülme
 
 Sürüm 0.2.0 (23.12.2026): piksel sanat ve yeni mekânlar sonrası testler 64/64 geçti. Eklenen testler: her alt mekâna rastgele oynanışta girilmesi, mekânın kayda yazılıp geri yüklenmesi, sahneyle uyuşmayan mekânın kayıttan atılması, karakter karelerinin 16 × 24 ve portrenin 24 × 24 olması, bütün eşya stillerinin çizilebilmesi, her etkileşim nesnesinin görünen adı olması, eşyalar üzerinde yazı olmaması, otogar → cadde ve oda ↔ koridor geçişleri. Eşya etiketleri kaldırıldığı için eski S03 etiket çakışması da ortadan kalktı.
 
+Sürüm 0.3.0 (25.12.2026): köy (S08) ve şehir mahallesi (S09) günleri ile Etki Haritası eklendikten sonra testler 70/70 geçti. Rastgele oynanış botu artık bölümü dördüncü günde bitiriyor ve her oyunda Etki Haritası'nın hem köy hem şehir tarafının dolu olduğunu denetliyor. Eklenen testler: etkinin bir kez eklenip kayıtta saklanması; ninenin telefon kararının S09'daki aramayı, hasat kararının derneği değiştirmesi; köyde ve şehirde hem olumlu hem olumsuz etki bulunması; bölüm sonu yansımasının üretilmesi; etkileşim kimliklerinin sahneler arasında çakışmaması (bu test S08 ve S09'da üç gerçek çakışmayı yakaladı ve düzeltildi). Otogarda mekân adı artık sahne başlığının altında, sol üstte gösteriliyor; seçili nesnenin adı oyuncunun başına binecekse nesnenin altına alınıyor.
+
 ## 3. Kabul listesi (rehber bölüm 10)
 
 | Madde | Durum | Kanıt / not |

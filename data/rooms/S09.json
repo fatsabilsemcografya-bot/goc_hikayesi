@@ -1,0 +1,177 @@
+{
+  "id": "S09",
+  "title": "S09 · Mahalle",
+  "_not": "Temsili şehir mahallesi: gecekondudan apartmana dönüşüm.",
+  "bg": "#000000",
+  "bounds": [0, 150, 640, 120],
+  "floor": [
+    [0, 0, 640, 150, "#e0a878"],
+    [0, 60, 640, 90, "#c99a80"],
+    [0, 150, 640, 120, "#b9b1a1", "sidewalk"],
+    [0, 268, 640, 4, "#6a655c"],
+    [0, 272, 640, 88, "#34343a", "asphalt"]
+  ],
+  "props": [
+    {
+      "rect": [10, 24, 118, 126],
+      "color": "#8f9aa4",
+      "style": "building",
+      "lit": "#f6e3a1"
+    },
+    {
+      "rect": [134, 8, 74, 142],
+      "color": "#e3b23c",
+      "style": "crane"
+    },
+    {
+      "rect": [212, 92, 66, 58],
+      "color": "#cdb894",
+      "style": "house",
+      "roof": "#a5452f",
+      "ruin": true,
+      "bg": "#c99a80"
+    },
+    {
+      "rect": [282, 96, 66, 54],
+      "color": "#e2c8a0",
+      "style": "house",
+      "roof": "#c4553a",
+      "lit": true
+    },
+    {
+      "rect": [352, 40, 134, 110],
+      "color": "#b98a62",
+      "style": "building",
+      "door": true,
+      "lit": "#f6e3a1"
+    },
+    {
+      "rect": [382, 120, 74, 12],
+      "color": "#1f5e5b",
+      "label": "KÖY DERNEĞİ",
+      "style": "sign"
+    },
+    {
+      "rect": [494, 28, 140, 122],
+      "color": "#7a8a96",
+      "style": "building",
+      "door": true,
+      "lit": "#f6e3a1"
+    },
+    {
+      "rect": [226, 156, 66, 34],
+      "style": "notice",
+      "solid": true
+    },
+    {
+      "rect": [30, 158, 70, 12],
+      "color": "#b5523b",
+      "label": "SAĞLIK OCAĞI >",
+      "style": "sign"
+    },
+    {
+      "rect": [440, 176, 36, 26],
+      "color": "#b5523b",
+      "style": "motorbike",
+      "solid": true
+    },
+    {
+      "rect": [330, 160, 10, 60],
+      "style": "lamp"
+    },
+    {
+      "rect": [610, 160, 10, 60],
+      "style": "lamp"
+    }
+  ],
+  "decor_people": [
+    [80, 230, "#8cc3e0", "#1a1a1a", "#a8714c"],
+    [520, 240, "#f2ebdd", "#3b2a1a", "#c98f66", "long"],
+    [560, 200, "#b5523b", "#2a1d14", "#e2b791"]
+  ],
+  "cars": {
+    "lanes": [298, 336],
+    "colors": ["#b5523b", "#e3b23c", "#8cc3e0", "#f2ebdd", "#1f5e5b"]
+  },
+  "npcs": [
+    {
+      "id": "selim",
+      "name": "Selim",
+      "pos": [320, 200],
+      "hair": "#2a1d14",
+      "shirt": "#4f7f4a",
+      "skin": "#c98f66",
+      "pants": "#2e3440",
+      "node": "selim_1",
+      "again": "selim_again"
+    },
+    {
+      "id": "mert",
+      "name": "Mert",
+      "pos": [140, 222],
+      "hair": "#6b4a2b",
+      "shirt": "#2b2b3a",
+      "skin": "#e8c09a",
+      "pants": "#3a4a6a",
+      "node": "mert_1",
+      "again": "mert_again"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "ilan",
+      "name": "Kiralık ev ilanları",
+      "pos": [259, 196],
+      "size": [66, 14],
+      "node": "ilan_1",
+      "again": "ilan_again"
+    },
+    {
+      "id": "vinc",
+      "name": "Vinç ve gecekondu",
+      "pos": [210, 160],
+      "size": [70, 14],
+      "node": "vinc_1",
+      "again": "vinc_again"
+    },
+    {
+      "id": "saglik_tabela",
+      "name": "Sağlık ocağı tabelası",
+      "pos": [65, 178],
+      "size": [70, 14],
+      "node": "tabela_1",
+      "again": "tabela_again"
+    },
+    {
+      "id": "motor",
+      "name": "Kurye motoru",
+      "pos": [458, 210],
+      "size": [40, 14],
+      "node": "motor_1",
+      "again": "motor_again"
+    }
+  ],
+  "player_start": [30, 220],
+  "on_enter": "intro",
+  "doors": [
+    {
+      "rect": [409, 148, 20, 6],
+      "to": "S09_dernek",
+      "spawn": [320, 262],
+      "label": "Dernek"
+    },
+    {
+      "rect": [554, 148, 20, 6],
+      "to": "S09_ev",
+      "spawn": [320, 262],
+      "label": "Selim'in evi"
+    }
+  ],
+  "exit": {
+    "rect": [634, 170, 6, 90],
+    "requires": ["selim_is", "selim_ev", "selim_destek", "s09_dernek"],
+    "locked_node": "exit_locked",
+    "node": "s09_son",
+    "label": "Metro"
+  }
+}

@@ -307,6 +307,11 @@ func _draw_highlight() -> void:
 				var tw := _font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 				var bx := clampf(ax - tw / 2.0 - 3, 1.0, 639.0 - tw - 6)
 				var by := maxf(ay - 13, 1.0)
+				# Ad kutusu oyuncunun başına binecekse kutuyu nesnenin altına al.
+				if player != null and entry.kind != "npc":
+					var head := Rect2(player.position.x - 9, player.position.y - 27, 18, 28)
+					if head.intersects(Rect2(bx, by, tw + 6, 11 + 8)):
+						by = minf(r.end.y + 3, 347.0)
 				draw_rect(Rect2(roundi(bx), roundi(by), roundi(tw + 6), 11), Color.BLACK)
 				draw_rect(Rect2(roundi(bx), roundi(by), roundi(tw + 6), 11), Color.WHITE, false, 1.0)
 				draw_string(_font, Vector2(roundi(bx + 3), roundi(by + 8)), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)

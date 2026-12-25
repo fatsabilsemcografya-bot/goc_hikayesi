@@ -8,11 +8,15 @@ signal flags_changed
 enum Mode { EXPLORE, DIALOGUE, CHOICE, ACTIVITY, PAUSE }
 
 const SAVE_VERSION := 1
-const BUILD_VERSION := "0.2.0"
+const BUILD_VERSION := "0.3.0"
 const SAVE_DIR := "user://kayit"
 const SAVE_PATH := "user://kayit/goc_yolu_kayit.json"
 const BACKUP_PATH := "user://kayit/goc_yolu_kayit_yedek.json"
-const SCENES := ["S01", "S02", "S03", "S04", "S05", "S06", "S07"]
+const SCENES := ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09"]
+## Etki Haritası: göçün etkileri iki yerde ve dört boyutta toplanır.
+const PLACES := [["koy", "Köyde"], ["kent", "Şehirde"]]
+const DIMS := [["toplumsal", "Toplumsal"], ["ekonomik", "Ekonomik"], ["psikolojik", "Psikolojik"], ["kulturel", "Kültürel"]]
+const TONES := {"olumlu": "(+)", "olumsuz": "(−)", "iki_yonlu": "(±)"}
 
 var mode: Mode = Mode.PAUSE  # çalışma anı durumu, kaydedilmez
 var save_path := SAVE_PATH   # testler başka dosya kullanabilir
@@ -24,6 +28,7 @@ var day := 1
 var flags := {}
 var seen := {}               # nesne kimliği -> bakılma sayısı
 var notebook: Array = []     # {id, tab, text, origin, edited}
+var effects: Array = []      # Etki Haritası: {id, place, dim, tone, text, origin}
 var helped_log: Array = []   # yardımla yapılan görevler; PUANA EKLENMEZ
 var chapter_finished := false
 var area := ""  # sahne içindeki mekân (boşsa sahnenin ana odası)
@@ -37,6 +42,7 @@ func new_game(chosen_character: String) -> void:
 	flags = {}
 	seen = {}
 	notebook = []
+	effects = []
 	helped_log = []
 	chapter_finished = false
 	research_code = ""
@@ -87,6 +93,32 @@ func edit_note(note_id: String, new_text: String) -> void:
 	notebook_changed.emit()
 
 
+## Etki Haritası'na bir etki ekler (aynı kimlik ikinci kez eklenmez).
+func add_effect(e: Dictionary, origin: String = "") -> void:
+	for x in effects:
+		if x.id == str(e.get("id", "")):
+			return
+	effects.append({"id": str(e.get("id", "")), "place": str(e.get("place", "")), "dim": str(e.get("dim", "")),
+		"tone": str(e.get("tone", "iki_yonlu")), "text": str(e.get("text", "")), "origin": origin})
+	notebook_changed.emit()
+
+
+func effects_in(place: String, dim: String = "") -> Array:
+	return effects.filter(func(e): return e.place == place and (dim == "" or e.dim == dim))
+
+
+## Bölüm sonu özeti için sayımlar.
+func effect_summary() -> Dictionary:
+	var out := {"toplam": effects.size(), "olumlu": 0, "olumsuz": 0, "iki_yonlu": 0, "koy": 0, "kent": 0, "boyut": 0}
+	var dims := {}
+	for e in effects:
+		out[e.tone] = int(out.get(e.tone, 0)) + 1
+		out[e.place] = int(out.get(e.place, 0)) + 1
+		dims[e.dim] = true
+	out.boyut = dims.size()
+	return out
+
+
 func notes_in(tab: String) -> Array:
 	return notebook.filter(func(n): return n.tab == tab)
 
@@ -123,6 +155,7 @@ func play_stats() -> Dictionary:
 		"bilmiyorum": unknown, "ipucu_sonrasi_deneme": wrong,
 		"not_sayisi": notebook.size(), "kendi_notu": own, "degistirilen_not": edited,
 		"yardim_kaydi": helped_log.size(), "karakter": character,
+		"etki_sayisi": effects.size(), "etki_koy": effect_summary().koy, "etki_kent": effect_summary().kent,
 	}
 
 
@@ -138,6 +171,7 @@ func to_dict() -> Dictionary:
 		"flags": flags,
 		"seen": seen,
 		"notebook": notebook,
+		"effects": effects,
 		"helped_log": helped_log,
 		"chapter_finished": chapter_finished,
 		"research_code": research_code,
@@ -159,6 +193,7 @@ func from_dict(d: Dictionary) -> bool:
 	flags = d.get("flags", {})
 	seen = d.get("seen", {})
 	notebook = d.get("notebook", [])
+	effects = d.get("effects", [])
 	helped_log = d.get("helped_log", [])
 	chapter_finished = bool(d.get("chapter_finished", false))
 	research_code = str(d.get("research_code", ""))

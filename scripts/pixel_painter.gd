@@ -16,6 +16,8 @@ const STYLES := [
 	"lawn", "door", "bus", "board", "bench", "corkboard", "turnstile", "metro_map", "platform_edge",
 	"train_wall", "seat", "pole", "train_door", "lamp", "traffic_light", "crosswalk", "phone",
 	"plant", "mirror", "shelf", "rug", "poster", "wall_window", "stairs", "fence", "kiosk_screen",
+	"house", "fountain", "field", "hazel", "tractor", "stove", "divan", "tv", "crane", "motorbike",
+	"frames", "samovar", "chart", "sack", "notice",
 ]
 
 const SHOE := [
@@ -576,6 +578,15 @@ static func draw_prop(ci: CanvasItem, p: Dictionary, t: float, font: Font) -> vo
 			box(ci, r, Color("#d9d2c2"))
 			var night := bool(p.get("night", false))
 			px(ci, x + 2, y + 2, w - 4, h - 4, Color("#1d2440") if night else Color("#9fd0ea"))
+			if bool(p.get("village", false)):
+				# Köy penceresi: tepeler ve fındık ocakları
+				for i in int(w - 4):
+					var hy := int(4 + 3 * sin((x + i) * 0.25))
+					px(ci, x + 2 + i, r.end.y - 2 - hy - 3, 1, hy + 3, Color("#6f9a52"))
+				for i in int((w - 4) / 8):
+					px(ci, x + 4 + i * 8, r.end.y - 6, 4, 3, Color("#4f7f3a"))
+				px(ci, x + w / 2, y + 1, 1, h - 2, Color("#d9d2c2"))
+				return
 			for i in int(w / 6):
 				var bh2 := 4 + int(hash01(i, int(x)) * (h - 8))
 				px(ci, x + 2 + i * 6, r.end.y - 2 - bh2, 5, bh2, Color("#2c3550") if night else Color("#7f9fb5"))
@@ -594,6 +605,160 @@ static func draw_prop(ci: CanvasItem, p: Dictionary, t: float, font: Font) -> vo
 			for i in range(int(x), int(r.end.x), 6):
 				px(ci, i, y, 2, h, OUT)
 				px(ci, i + 1, y + 1, 1, h - 2, c)
+		"house":
+			# Köy evi ya da gecekondu: gövde, kiremit çatı, kapı, pencere. ruin: yarı yıkık.
+			var roof := col(p.get("roof", "#a5452f"))
+			var rh := minf(h * 0.38, 26)
+			var body := Rect2(x + 3, y + rh - 2, w - 6, h - rh + 2)
+			box(ci, body, c)
+			if p.get("stone", false):
+				for sy in range(int(body.position.y) + 4, int(body.end.y) - 2, 6):
+					var off := 0 if (sy / 6) % 2 == 0 else 5
+					for sx in range(int(body.position.x) + 2 + off, int(body.end.x) - 3, 10):
+						px(ci, sx, sy, 7, 1, c.darkened(0.2))
+			var tri := PackedVector2Array([Vector2(x, y + rh), Vector2(x + w / 2.0, y), Vector2(x + w, y + rh)])
+			ci.draw_colored_polygon(tri, OUT)
+			var tri2 := PackedVector2Array([Vector2(x + 2, y + rh - 1), Vector2(x + w / 2.0, y + 2), Vector2(x + w - 2, y + rh - 1)])
+			ci.draw_colored_polygon(tri2, roof)
+			for ry in range(int(y) + 6, int(y + rh) - 1, 4):
+				var half := (ry - y) / rh * (w / 2.0) - 2
+				px(ci, x + w / 2.0 - half, ry, half * 2, 1, roof.darkened(0.2))
+			var dw := minf(12, w * 0.22)
+			box(ci, Rect2(x + w * 0.5 - dw / 2.0, r.end.y - 18, dw, 18), col(p.get("door_color", "#6b4a33")), false)
+			var lit := bool(p.get("lit", false))
+			for wx in [x + w * 0.2, x + w * 0.72]:
+				box(ci, Rect2(wx - 5, body.position.y + 6, 10, 9), Color("#f2d27a") if lit else Color("#3c4a56"), false)
+				px(ci, wx - 1, body.position.y + 7, 1, 7, OUT)
+			if p.get("ruin", false):
+				px(ci, x + w * 0.55, y + 2, w * 0.45, rh + 6, col(p.get("bg", "#8fb4c9")))
+				for i in 6:
+					box(ci, Rect2(x + w * 0.6 + hash01(i, 1) * w * 0.35, r.end.y - 4 - hash01(i, 2) * 8, 5, 4), c.darkened(0.15), false)
+			if p.get("closed", false):
+				px(ci, x + w * 0.5 - dw / 2.0 - 2, r.end.y - 11, dw + 4, 2, Color("#9aa4ac"))
+				px(ci, x + w * 0.5 - 2, r.end.y - 13, 4, 5, Color("#c9a45a"))
+		"fountain":
+			# Köy çeşmesi: taş ayna, musluk, yalak.
+			box(ci, Rect2(x + w * 0.2, y, w * 0.6, h * 0.65), Color("#b9b1a1"))
+			px(ci, x + w * 0.3, y + 3, w * 0.4, 2, Color("#8a8478"))
+			px(ci, x + w / 2.0 - 1, y + h * 0.35, 3, 3, Color("#7a7f85"))
+			var drop := int(t * 6.0) % 4
+			px(ci, x + w / 2.0, y + h * 0.35 + 3 + drop, 1, 2, Color("#8cc3e0"))
+			box(ci, Rect2(x, y + h * 0.62, w, h * 0.38), Color("#a09886"))
+			px(ci, x + 2, y + h * 0.62 + 2, w - 4, 2, Color("#6fa0c0"))
+		"field":
+			# Sürülmüş tarla sıraları; crop rengi ekin, boşsa yalnız toprak.
+			px(ci, x, y, w, h, c)
+			var crop := str(p.get("crop", ""))
+			for ry in range(int(y) + 3, int(r.end.y) - 1, 6):
+				px(ci, x + 1, ry, w - 2, 1, c.darkened(0.25))
+				if crop != "":
+					for rx in range(int(x) + 3, int(r.end.x) - 3, 6):
+						px(ci, rx, ry - 2, 2, 2, col(crop))
+						px(ci, rx + 1, ry - 3, 1, 1, col(crop).lightened(0.2))
+		"hazel":
+			# Fındık ocağı: dipten çok gövdeli çalı, sarımsı kahve fındıklar.
+			var hx := x + w / 2.0
+			shadow(ci, hx, r.end.y + 2, w)
+			for i in 3:
+				px(ci, hx - 4 + i * 3, r.end.y - 6, 2, 7, Color("#6b4a2b"))
+			for o in [Vector2(-5, 0), Vector2(5, 0), Vector2(0, -5), Vector2(-2, 3), Vector2(3, 3)]:
+				ci.draw_circle(Vector2(hx, y + h * 0.45) + o, w * 0.32 + 1, OUT)
+			for o in [Vector2(-5, 0), Vector2(5, 0), Vector2(0, -5), Vector2(-2, 3), Vector2(3, 3)]:
+				ci.draw_circle(Vector2(hx, y + h * 0.45) + o, w * 0.32, c)
+			if p.get("ripe", true):
+				for i in 7:
+					px(ci, hx - w * 0.4 + hash01(i, int(x)) * w * 0.8, y + 2 + hash01(i, int(y)) * h * 0.6, 2, 2, Color("#c08a3e"))
+		"tractor":
+			box(ci, Rect2(x + w * 0.35, y + h * 0.35, w * 0.6, h * 0.4), c)
+			box(ci, Rect2(x + w * 0.05, y, w * 0.38, h * 0.62), c.darkened(0.1))
+			px(ci, x + w * 0.09, y + 3, w * 0.3, h * 0.25, Color("#9fc4d8"))
+			px(ci, x + w * 0.85, y + h * 0.1, 2, h * 0.28, OUT)
+			ci.draw_circle(Vector2(x + w * 0.24, r.end.y - h * 0.22), h * 0.24 + 1, OUT)
+			ci.draw_circle(Vector2(x + w * 0.24, r.end.y - h * 0.22), h * 0.24, Color("#3a3a40"))
+			ci.draw_circle(Vector2(x + w * 0.24, r.end.y - h * 0.22), h * 0.09, Color("#9aa4ac"))
+			ci.draw_circle(Vector2(x + w * 0.8, r.end.y - h * 0.14), h * 0.15 + 1, OUT)
+			ci.draw_circle(Vector2(x + w * 0.8, r.end.y - h * 0.14), h * 0.15, Color("#3a3a40"))
+		"stove":
+			# Odun sobası ve borusu.
+			px(ci, x + w / 2.0 - 2, y, 4, h * 0.45, OUT)
+			px(ci, x + w / 2.0 - 1, y, 2, h * 0.45, Color("#5b6770"))
+			box(ci, Rect2(x, y + h * 0.42, w, h * 0.58), Color("#3a3a40"))
+			var glow := Color("#e3762c").lerp(Color("#f2c14a"), 0.5 + 0.5 * sin(t * 5.0))
+			px(ci, x + 3, y + h * 0.62, w - 6, 3, glow)
+		"divan":
+			box(ci, r, c)
+			for i in int(w / 14):
+				rbox(ci, Rect2(x + 2 + i * 14, y - 4, 12, 8), col(p.get("cushion", "#b5523b")) if i % 2 == 0 else Color("#e3b23c"))
+			for xx in range(int(x) + 3, int(r.end.x) - 3, 4):
+				px(ci, xx, r.end.y - 3, 2, 1, c.lightened(0.25))
+		"tv":
+			box(ci, Rect2(x, y, w, h - 3), Color("#20232a"))
+			px(ci, x + 2, y + 2, w - 4, h - 7, Color("#4f7f9a").lerp(Color("#7aa35a"), 0.5 + 0.5 * sin(t * 1.3)))
+			px(ci, x + w / 2.0 - 4, r.end.y - 3, 8, 3, OUT)
+		"crane":
+			# Kentsel dönüşüm vinci: kafes kule, kol, sallanan kanca.
+			var tx := x + w * 0.25
+			px(ci, tx, y, 6, h, OUT)
+			px(ci, tx + 1, y, 4, h, c)
+			for yy in range(int(y) + 2, int(r.end.y), 6):
+				px(ci, tx + 1, yy, 4, 1, c.darkened(0.3))
+			px(ci, x, y + 4, w, 4, OUT)
+			px(ci, x + 1, y + 5, w - 2, 2, c)
+			box(ci, Rect2(x, y + 8, 10, 8), Color("#5b6770"), false)
+			var hook := x + w * 0.8 + sin(t * 0.8) * 3.0
+			px(ci, hook, y + 8, 1, h * 0.35, OUT)
+			box(ci, Rect2(hook - 5, y + 8 + h * 0.35, 11, 6), Color("#9c6b45"), false)
+		"motorbike":
+			# Kurye motosikleti, arkasında teslimat kutusu.
+			ci.draw_circle(Vector2(x + 5, r.end.y - 4), 4, OUT)
+			ci.draw_circle(Vector2(r.end.x - 5, r.end.y - 4), 4, OUT)
+			ci.draw_circle(Vector2(x + 5, r.end.y - 4), 2, Color("#9aa4ac"))
+			ci.draw_circle(Vector2(r.end.x - 5, r.end.y - 4), 2, Color("#9aa4ac"))
+			box(ci, Rect2(x + 6, r.end.y - 10, w - 12, 5), c)
+			px(ci, r.end.x - 7, r.end.y - 15, 2, 6, OUT)
+			box(ci, Rect2(x + 1, y, 12, h - 10), col(p.get("box_color", "#e3b23c")))
+		"frames":
+			# Duvarda aile ve köy fotoğrafları.
+			var n := maxi(1, int(w / 14))
+			for i in n:
+				var fy := y + (2 if i % 2 == 0 else 0)
+				box(ci, Rect2(x + i * 14, fy, 12, h - 2), Color("#7a5232"), false)
+				px(ci, x + i * 14 + 2, fy + 2, 8, h - 6, [Color("#9fc4d8"), Color("#9cc28a"), Color("#e0c9a6")][i % 3])
+				px(ci, x + i * 14 + 3, fy + h - 8, 6, 2, Color("#4f7f4a"))
+		"samovar":
+			box(ci, Rect2(x + 2, y + h * 0.45, w - 4, h * 0.55), Color("#c7ced2"))
+			box(ci, Rect2(x + w * 0.25, y, w * 0.5, h * 0.48), Color("#b5523b"))
+			px(ci, x + w * 0.42, y - 2, w * 0.16, 2, OUT)
+			if int(t * 2.0) % 2 == 0:
+				px(ci, x + w * 0.5, y - 6, 1, 3, Color(1, 1, 1, 0.5))
+		"chart":
+			# Muhtarlık panosu: yıllara göre köy nüfusu sütunları (soldan sağa azalan).
+			box(ci, r, Color("#f2ebdd"))
+			var vals: Array = p.get("values", [1.0, 0.8, 0.6, 0.45, 0.35])
+			var bw2 := (w - 10) / float(vals.size())
+			px(ci, x + 4, r.end.y - 6, w - 8, 1, OUT)
+			for i in vals.size():
+				var bh := (h - 16) * float(vals[i])
+				box(ci, Rect2(x + 5 + i * bw2, r.end.y - 6 - bh, bw2 - 3, bh), c, false)
+			_label(ci, font, str(p.get("label", "")), Vector2(x + w / 2.0, y + 9), OUT)
+		"sack":
+			rbox(ci, r, c)
+			px(ci, x + 3, y + 2, w - 6, 1, c.darkened(0.3))
+			px(ci, x + w / 2.0 - 1, y - 2, 2, 3, OUT)
+		"notice":
+			# İlan panosu: kâğıtlar (harita yok).
+			box(ci, r, Color("#7a5232"))
+			px(ci, x + 3, y + 3, w - 6, h - 6, Color("#c09060"))
+			var cols := maxi(1, int((w - 6) / 22))
+			var rows := maxi(1, int((h - 6) / 18))
+			for i in cols * rows:
+				var cx2 := x + 5 + (i % cols) * 22
+				var cy2 := y + 5 + (i / cols) * 18
+				box(ci, Rect2(cx2, cy2, 19, 15), [WHITE, Color("#f2e08a"), Color("#cfe3f0"), Color("#f4c7b8")][i % 4], false)
+				px(ci, cx2 + 3, cy2 + 4, 12, 1, Color("#8a8f93"))
+				px(ci, cx2 + 3, cy2 + 7, 9, 1, Color("#8a8f93"))
+				px(ci, cx2 + 3, cy2 + 10, 11, 1, Color("#8a8f93"))
+				px(ci, cx2 + 9, cy2 - 1, 2, 2, Color("#b5523b"))
 		"kiosk_screen":
 			box(ci, r, Color("#20232a"))
 			px(ci, x + 2, y + 2, w - 4, h - 4, c.lerp(Color.WHITE, 0.1 + 0.05 * sin(t * 3.0)))

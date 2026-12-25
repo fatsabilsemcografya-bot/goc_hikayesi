@@ -1,0 +1,225 @@
+{
+  "id": "S08_bahce",
+  "scene": "S08",
+  "area_title": "Fındık bahçesi",
+  "_not": "Temsili fındık bahçesi.",
+  "bg": "#000000",
+  "bounds": [20, 96, 600, 230],
+  "floor": [
+    [0, 0, 640, 96, "#9cc3d8"],
+    [0, 50, 640, 50, "#5f8a45", "grass"],
+    [0, 96, 640, 264, "#7c9a4e", "grass"],
+    [20, 286, 600, 40, "#a58a5e", "concrete"]
+  ],
+  "props": [
+    {
+      "rect": [0, 40, 120, 56],
+      "color": "#b8a57c",
+      "style": "field",
+      "crop": "#cfc26a"
+    },
+    {
+      "rect": [480, 44, 160, 52],
+      "color": "#a58a5e",
+      "style": "field"
+    },
+    {
+      "rect": [120, 118, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [192, 118, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [264, 118, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [336, 118, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [408, 118, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [480, 118, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [144, 168, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [216, 168, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [288, 168, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [360, 168, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [432, 168, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [504, 168, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [120, 218, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [192, 218, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [264, 218, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [336, 218, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [408, 218, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [480, 218, 26, 22],
+      "color": "#4f7f3a",
+      "style": "hazel",
+      "solid": true
+    },
+    {
+      "rect": [530, 262, 56, 34],
+      "color": "#b5523b",
+      "style": "tractor",
+      "solid": true
+    },
+    {
+      "rect": [120, 296, 22, 16],
+      "color": "#8a6a45",
+      "style": "sack"
+    },
+    {
+      "rect": [146, 298, 22, 14],
+      "color": "#8a6a45",
+      "style": "sack"
+    },
+    {
+      "rect": [20, 96, 600, 4],
+      "color": "#6b5a3a",
+      "style": "fence"
+    }
+  ],
+  "decor_people": [
+    [200, 286, "#7aa35a", "#2a1d14", "#a8714c", "long"],
+    [236, 296, "#e3b23c", "#1a1a1a", "#a8714c"]
+  ],
+  "npcs": [
+    {
+      "id": "dede",
+      "name": "Dede",
+      "pos": [300, 270],
+      "hair": "#cfc8bc",
+      "shirt": "#5b6770",
+      "skin": "#c98f66",
+      "hair_style": "bald",
+      "pants": "#3a3a40",
+      "node": "bahce_1",
+      "again": "dede_again"
+    },
+    {
+      "id": "emre",
+      "name": "Emre",
+      "pos": [470, 150],
+      "hair": "#3b2a1a",
+      "shirt": "#3f6f8f",
+      "skin": "#d9a67e",
+      "pants": "#3a4a6a",
+      "node": "emre_1",
+      "again": "emre_again"
+    },
+    {
+      "id": "hatice",
+      "name": "Hatice",
+      "pos": [160, 270],
+      "hair": "#2a1d14",
+      "shirt": "#7a4f8a",
+      "skin": "#a8714c",
+      "long_hair": true,
+      "pants": "#5b4a3a",
+      "node": "hatice_1",
+      "again": "hatice_again"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "dokulen",
+      "name": "Dökülen fındıklar",
+      "pos": [380, 250],
+      "size": [40, 16],
+      "node": "dokulen_1",
+      "again": "dokulen_again"
+    },
+    {
+      "id": "traktor",
+      "name": "Traktör",
+      "pos": [558, 252],
+      "size": [56, 16],
+      "node": "traktor_1",
+      "again": "traktor_again"
+    }
+  ],
+  "player_start": [50, 250],
+  "on_enter": "bahce_1",
+  "doors": [
+    {
+      "rect": [20, 200, 6, 90],
+      "to": "S08",
+      "spawn": [610, 250],
+      "label": "Meydan"
+    }
+  ]
+}

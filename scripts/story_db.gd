@@ -149,6 +149,7 @@ static func validate_all(scene_ids: Array) -> Array[String]:
 			if not (n.get("origin", "") in ORIGINS):
 				errors.append("%s: kaynak etiketi eksik/yanlış (%s)." % [where, n.get("origin", "")])
 			_check_sets(n.get("set", {}), flags, where, errors)
+			_check_effect(n.get("effect", null), where, errors)
 			if n.has("event"):
 				var ev := str(n.event)
 				var kind := ev.get_slice(":", 0)
@@ -173,12 +174,31 @@ static func validate_all(scene_ids: Array) -> Array[String]:
 				ids[c.id] = true
 				_check_target(c.next, nodes, where, errors)
 				_check_sets(c.get("set", {}), flags, where, errors)
+				_check_effect(c.get("effect", null), where, errors)
 				var req = c.get("requires", null)
 				if req is Dictionary and not flags.has(req.get("flag", "")):
 					errors.append("%s: koşulda tanımsız bayrak '%s'." % [where, req.get("flag", "")])
 			if choices.size() == 1:
 				errors.append("%s: tek seçenekli seçim; 'next' kullanın." % where)
 	return errors
+
+
+static func _check_effect(eff, where: String, errors: Array[String]) -> void:
+	if eff == null:
+		return
+	var list: Array = eff if eff is Array else [eff]
+	var places := GameState.PLACES.map(func(p): return p[0])
+	var dims := GameState.DIMS.map(func(p): return p[0])
+	for e in list:
+		if not (e is Dictionary) or str(e.get("id", "")) == "" or str(e.get("text", "")) == "":
+			errors.append("%s: etkide id/text eksik." % where)
+			continue
+		if not (str(e.get("place", "")) in places):
+			errors.append("%s: etkide yanlış yer '%s'." % [where, e.get("place", "")])
+		if not (str(e.get("dim", "")) in dims):
+			errors.append("%s: etkide yanlış boyut '%s'." % [where, e.get("dim", "")])
+		if not GameState.TONES.has(str(e.get("tone", ""))):
+			errors.append("%s: etkide yanlış yön '%s'." % [where, e.get("tone", "")])
 
 
 static func _check_target(target, nodes: Dictionary, where: String, errors: Array[String]) -> void:

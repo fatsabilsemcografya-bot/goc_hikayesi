@@ -1,0 +1,264 @@
+{
+  "id": "S08",
+  "title": "S08 · Köy meydanı",
+  "_not": "Temsili köy. Gerçek bir köy değildir; adı verilmez.",
+  "bg": "#000000",
+  "bounds": [0, 150, 640, 180],
+  "floor": [
+    [0, 0, 640, 150, "#9cc3d8"],
+    [0, 70, 640, 40, "#6f9a52", "grass"],
+    [0, 104, 640, 46, "#7f9f5e", "grass"],
+    [0, 150, 640, 210, "#b8a57c", "concrete"],
+    [150, 176, 330, 110, "#b9b1a1", "sidewalk"]
+  ],
+  "props": [
+    {
+      "rect": [10, 66, 110, 92],
+      "color": "#d8cbb0",
+      "style": "house",
+      "stone": true,
+      "roof": "#a5452f",
+      "lit": true
+    },
+    {
+      "rect": [126, 84, 76, 74],
+      "color": "#e9e2d3",
+      "style": "house",
+      "roof": "#c4553a"
+    },
+    {
+      "rect": [208, 78, 96, 80],
+      "color": "#cdb894",
+      "style": "house",
+      "roof": "#8a5a3c",
+      "lit": true
+    },
+    {
+      "rect": [226, 70, 60, 12],
+      "color": "#6b4a33",
+      "label": "KAHVE",
+      "style": "sign"
+    },
+    {
+      "rect": [218, 116, 48, 14],
+      "style": "frames"
+    },
+    {
+      "rect": [312, 90, 72, 68],
+      "color": "#e2d8c4",
+      "style": "house",
+      "roof": "#3f6f8f"
+    },
+    {
+      "rect": [318, 70, 60, 12],
+      "color": "#1f5e5b",
+      "label": "MUHTARLIK",
+      "style": "sign"
+    },
+    {
+      "rect": [322, 120, 52, 34],
+      "color": "#b5523b",
+      "label": "NÜFUS",
+      "style": "chart",
+      "values": [1.0, 0.82, 0.63, 0.46, 0.34]
+    },
+    {
+      "rect": [392, 66, 118, 92],
+      "color": "#d9c7a0",
+      "style": "house",
+      "roof": "#8a5a3c",
+      "closed": true
+    },
+    {
+      "rect": [400, 58, 102, 12],
+      "color": "#5b6770",
+      "label": "KÖY İLKOKULU",
+      "style": "sign"
+    },
+    {
+      "rect": [520, 84, 100, 74],
+      "color": "#a89a80",
+      "style": "house",
+      "roof": "#6f5a4a",
+      "door_color": "#6f6a60"
+    },
+    {
+      "rect": [522, 150, 98, 6],
+      "color": "#7a6a52",
+      "style": "fence"
+    },
+    {
+      "rect": [210, 168, 40, 14],
+      "color": "#9c6b45",
+      "style": "table",
+      "solid": true
+    },
+    {
+      "rect": [262, 168, 40, 14],
+      "color": "#9c6b45",
+      "style": "table",
+      "solid": true
+    },
+    {
+      "rect": [214, 166, 10, 10],
+      "style": "samovar"
+    },
+    {
+      "rect": [330, 206, 40, 32],
+      "style": "fountain",
+      "solid": true
+    },
+    {
+      "rect": [596, 196, 16, 16],
+      "color": "#4f7f4a",
+      "style": "tree"
+    },
+    {
+      "rect": [100, 268, 16, 16],
+      "color": "#4f7f4a",
+      "style": "tree"
+    },
+    {
+      "rect": [500, 276, 16, 16],
+      "color": "#5f8a45",
+      "style": "tree"
+    },
+    {
+      "rect": [24, 262, 28, 40],
+      "color": "#1f5e5b",
+      "label": "DURAK",
+      "style": "sign",
+      "solid": true
+    },
+    {
+      "rect": [56, 290, 40, 10],
+      "color": "#3f6f8f",
+      "style": "bench"
+    },
+    {
+      "rect": [600, 300, 30, 16],
+      "color": "#8a6a45",
+      "style": "sack"
+    }
+  ],
+  "decor_people": [
+    [200, 190, "#5b6770", "#cfc8bc", "#c98f66", "bald"],
+    [288, 190, "#6b4a33", "#d8d2c4", "#d9a67e"]
+  ],
+  "dogs": [
+    [470, 300]
+  ],
+  "npcs": [
+    {
+      "id": "muhtar",
+      "name": "Muhtar",
+      "pos": [346, 176],
+      "hair": "#8a8a8a",
+      "shirt": "#2e3440",
+      "skin": "#d9a67e",
+      "pants": "#3a3a40",
+      "node": "muhtar_1",
+      "again": "muhtar_again"
+    },
+    {
+      "id": "elif",
+      "name": "Elif",
+      "pos": [452, 176],
+      "hair": "#3b2a1a",
+      "shirt": "#e3b23c",
+      "skin": "#e2b791",
+      "long_hair": true,
+      "pants": "#3f6f8f",
+      "node": "elif_1",
+      "again": "elif_again"
+    },
+    {
+      "id": "riza",
+      "name": "Rıza amca",
+      "pos": [244, 196],
+      "hair": "#d8d2c4",
+      "shirt": "#4f6f45",
+      "skin": "#c98f66",
+      "pants": "#3a3a40",
+      "node": "riza_1",
+      "again": "riza_again"
+    },
+    {
+      "id": "saniye",
+      "name": "Saniye teyze",
+      "pos": [164, 176],
+      "hair": "#4f4f6f",
+      "shirt": "#b5523b",
+      "skin": "#d9a67e",
+      "long_hair": true,
+      "pants": "#5b4a3a",
+      "node": "saniye_1",
+      "again": "saniye_again"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "nufus_pano",
+      "name": "Nüfus panosu",
+      "pos": [348, 160],
+      "size": [56, 18],
+      "node": "pano_1",
+      "again": "pano_again"
+    },
+    {
+      "id": "okul",
+      "name": "Kapalı okul",
+      "pos": [470, 160],
+      "size": [50, 18],
+      "node": "okul_1",
+      "again": "okul_again"
+    },
+    {
+      "id": "bayram",
+      "name": "Bayram fotoğrafı",
+      "pos": [242, 160],
+      "size": [40, 16],
+      "node": "bayram_1",
+      "again": "bayram_again"
+    },
+    {
+      "id": "bos_ev",
+      "name": "Boş ev",
+      "pos": [570, 166],
+      "size": [60, 18],
+      "node": "bos_1",
+      "again": "bos_again"
+    },
+    {
+      "id": "cesme",
+      "name": "Çeşme",
+      "pos": [350, 246],
+      "size": [40, 16],
+      "node": "cesme_1",
+      "again": "cesme_again"
+    }
+  ],
+  "player_start": [70, 240],
+  "on_enter": "intro",
+  "doors": [
+    {
+      "rect": [56, 150, 20, 6],
+      "to": "S08_ev",
+      "spawn": [320, 262],
+      "label": "Ninemin evi"
+    },
+    {
+      "rect": [634, 200, 6, 90],
+      "to": "S08_bahce",
+      "spawn": [50, 250],
+      "label": "Fındık bahçesi"
+    }
+  ],
+  "exit": {
+    "rect": [0, 250, 6, 70],
+    "requires": ["nine_bag", "hasat_yolu"],
+    "locked_node": "exit_locked",
+    "node": "s08_leave",
+    "label": "Otobüs"
+  }
+}

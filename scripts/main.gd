@@ -26,6 +26,8 @@ var toast: Label
 var runner := DialogueRunner.new()
 var data_errors: Array[String] = []
 var _banner_time := 0.0
+var area_label: Label  # alt mekân adı: sahne başlığının altında, sol üstte (eşyaların üstüne binmez)
+var _area_time := 0.0
 var _toast_time := 0.0
 
 
@@ -46,6 +48,13 @@ func _ready() -> void:
 	banner.add_theme_color_override("font_outline_color", UIKit.INK)
 	banner.add_theme_constant_override("outline_size", 4)
 	ui_root.add_child(banner)
+	area_label = UIKit.label("", -1, UIKit.YELLOW)
+	area_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	area_label.position = Vector2(8, 30)
+	area_label.add_theme_color_override("font_outline_color", UIKit.INK)
+	area_label.add_theme_constant_override("outline_size", 4)
+	area_label.modulate.a = 0.0
+	ui_root.add_child(area_label)
 	toast = UIKit.label("", 0, UIKit.PAPER)
 	toast.autowrap_mode = TextServer.AUTOWRAP_OFF
 	toast.anchor_left = 0.0
@@ -95,6 +104,9 @@ func _process(delta: float) -> void:
 	if _banner_time > 0.0:
 		_banner_time -= delta
 		banner.modulate.a = clampf(_banner_time, 0.0, 1.0)
+	if _area_time > 0.0:
+		_area_time -= delta
+		area_label.modulate.a = clampf(_area_time, 0.0, 1.0)
 	if _toast_time > 0.0:
 		_toast_time -= delta
 		toast.modulate.a = clampf(_toast_time, 0.0, 1.0)
@@ -311,10 +323,12 @@ func enter_area(area_id: String, spawn = null) -> void:
 	room.exit_touched.connect(_on_exit)
 	room.door_touched.connect(_on_door)
 	if area_id != GameState.scene_id and rd.has("area_title"):
-		show_toast(str(rd.area_title), 2.0)
+		area_label.text = "› " + str(rd.area_title)
+		area_label.modulate.a = 1.0
+		_area_time = 3.0
 	else:
-		_toast_time = 0.0
-		toast.modulate.a = 0.0
+		_area_time = 0.0
+		area_label.modulate.a = 0.0
 	var key := "_giris_" + area_id
 	if GameState.seen_count(key) == 0 and rd.has("on_enter"):
 		GameState.mark_seen(key)
@@ -494,11 +508,14 @@ func _run_event(ev: String) -> void:
 			runner.advance()
 			_show_current()
 		"end_day":
+			# end_day ya da end_day:S08|Hafta sonu  (sahne | gösterilecek yazı)
 			dbox.hide()
 			runner.finished = true
-			GameState.day = 2
-			show_toast("Ertesi sabah", 2.5)
-			enter_scene("S06")
+			GameState.day += 1
+			var target := arg.get_slice("|", 0) if arg != "" else "S06"
+			var label := arg.get_slice("|", 1) if arg.contains("|") else "Ertesi sabah"
+			show_toast(label, 2.5)
+			enter_scene(target)
 		"chapter_end":
 			dbox.hide()
 			runner.finished = true
@@ -563,14 +580,42 @@ func show_settings(back: Callable) -> void:
 func show_end_panel() -> void:
 	GameState.mode = GameState.Mode.PAUSE
 	_clear_room()
-	var v := _screen_page("Yazılan bölüm burada sona erdi")
-	v.add_child(UIKit.label("Bölüm kapısına ulaştın. Öğrencilerin yazdığı öykü şimdilik burada bitiyor. Yeni bölüm, devam metni geldiğinde eklenecek."))
-	v.add_child(UIKit.label("Yol Defteri'nde %d not var." % GameState.notebook.size(), -1, UIKit.PETROL))
+	var v := _screen_page("Bölüm sona erdi: İki yerde bir göç")
+	v.add_child(UIKit.label("Öğrencilerin yazdığı öykü kampüste bitiyordu. Köy ve mahalle günleri, göçün iki yerdeki etkilerini yaşatmak için eklendi."))
+	for line in end_summary_lines():
+		v.add_child(UIKit.label(line, -1, UIKit.PETROL))
 	v.add_child(UIKit.button("Yol Defteri'ni aç", func():
 		notebook.open()))
 	v.add_child(UIKit.button("Değerlendirmeye geç", func(): show_activity(true)))
 	v.add_child(UIKit.button("Ana menü", show_title))
 	UIKit.focus_first(v)
+
+
+## Bölüm sonu yansıması: Etki Haritası'ndan ve S08–S09 kararlarından üretilir. Puan değildir.
+func end_summary_lines() -> Array[String]:
+	var s := GameState.effect_summary()
+	var out: Array[String] = []
+	out.append("Etki Haritası: köyde %d, şehirde %d etki; %d boyuttan %d tanesi dolu." % [s.koy, s.kent, GameState.DIMS.size(), s.boyut])
+	if s.olumlu > 0 and s.olumsuz > 0:
+		out.append("Hem kazanç (%d) hem kayıp (%d) gördün. Göç tek yönlü değil: aynı göç bir yerde boşluk, başka yerde fırsat yaratabiliyor." % [s.olumlu, s.olumsuz])
+	elif s.toplam > 0:
+		out.append("Etkilerin çoğu tek yönde. Haritadaki boş kutulara bakıp öbür yüzü de arayabilirsin.")
+	var picks := {
+		"hasat_yolu": {"imece": "Hasatta imece: gelenek canlandı ama herkes köye gidince şehirdeki dernek boşaldı.",
+			"isci": "Hasatta mevsimlik işçi: ürün toplandı; işçilerin zor koşulları şehirde konuşuldu.",
+			"kooperatif": "Hasatta kooperatif: köyün fındığı şehirde satıldı; köyle şehir arasında yeni bir bağ kuruldu."},
+		"selim_is": {"kurye": "Selim'e iş: hemen kazanç, ama sigortasız ve yorucu.",
+			"sigortali": "Selim'e iş: birkaç hafta bekleme, sonra sigortalı ve düzenli iş."},
+		"selim_ev": {"yakin": "Selim'e ev: yakın ama pahalı; kira gelirin büyük kısmını alıyor.",
+			"paylasim": "Selim'e ev: arkadaşlarla paylaşımlı; daha ucuz, daha kalabalık.",
+			"uzak": "Selim'e ev: ucuz ama uzak; yolda geçen saatler arttı."},
+	}
+	for k in picks:
+		var v = GameState.get_flag(k, null)
+		if v != null and picks[k].has(str(v)):
+			out.append(picks[k][str(v)])
+	out.append("Yol Defteri'nde %d not var. Hiçbir seçim puanlanmadı." % GameState.notebook.size())
+	return out
 
 
 func show_activity(then_assessment: bool) -> void:

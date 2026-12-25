@@ -6,6 +6,8 @@
 - `scripts/pixel_painter.gd`: tam sayı piksellere çizilen, 1 px koyu dış çizgili eşyalar (ranza, dolap, masa, çamaşır makinesi, servis tezgâhı, otobüs, kalkış panosu, mantar pano ve Türkiye haritası, turnike, hat şeması, vagon vb.) ve zemin desenleri (parke, karo, dama, asfalt, kaldırım, çim, peron).
 - Konuşma kutusu: siyah zemin, beyaz çerçeve, portre, harf harf akan metin ve kodla üretilen kare dalga konuşma sesi (`scripts/ui/dialogue_box.gd`).
 
+Sürüm 0.3.0'da köy ve mahalle için yeni eşyalar eklendi: taş ve kiremit çatılı köy evi, yarı yıkık gecekondu, köy çeşmesi, tarla, fındık ocağı, traktör, odun sobası, sedir, televizyon, vinç, kurye motoru, aile fotoğrafları, semaver, köy nüfus panosu, çuval ve ilan panosu.
+
 Üslup, düşük çözünürlüklü piksel RPG geleneğinden (sınırlı palet, siyah konuşma kutusu) esinlenir; ancak hiçbir oyunun karakteri, sprite'ı, yazı tipi, müziği ya da haritası kopyalanmadı. Eşyalar üzerinde yazı yoktur; yalnız tabelalar, panolar ve ekranlar yazı taşır. Bir nesne seçildiğinde adı küçük bir kutuda görünür.
 
 Öğrencilerin kendi çizimleri seçilirse aşağıdaki varlık listesi ve kayıt tablosu kullanılır.

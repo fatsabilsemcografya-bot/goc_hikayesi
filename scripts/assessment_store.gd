@@ -180,7 +180,7 @@ func record_play(code: String, event_name: String, data: Dictionary = {}) -> boo
 	return true
 
 
-const PLAY_FIELDS := ["session_code", "grup", "bitti", "sure_dk", "sahne_sayisi", "kart_denemesi", "ilk_denemede_kabul", "bilmiyorum", "ipucu_sonrasi_deneme", "not_sayisi", "kendi_notu", "degistirilen_not", "build_version"]
+const PLAY_FIELDS := ["session_code", "grup", "bitti", "sure_dk", "sahne_sayisi", "kart_denemesi", "ilk_denemede_kabul", "bilmiyorum", "ipucu_sonrasi_deneme", "not_sayisi", "kendi_notu", "degistirilen_not", "etki_sayisi", "etki_koy", "etki_kent", "build_version"]
 
 
 ## Bir oturumun oyun olaylarını tek satırlık özete çevirir (oyun oynanmadıysa boş sözlük).
@@ -199,7 +199,7 @@ static func play_summary(rec: Dictionary) -> Dictionary:
 	var out := {"session_code": rec.get("session_code", ""), "grup": rec.get("grup", ""), "bitti": 1 if not end_event.is_empty() else 0,
 		"sure_dk": "" if end_event.is_empty() else snappedf((int(end_event.t) - start) / 60.0, 0.1),
 		"sahne_sayisi": scenes.size(), "build_version": rec.get("build_version", "")}
-	for k in ["kart_denemesi", "ilk_denemede_kabul", "bilmiyorum", "ipucu_sonrasi_deneme", "not_sayisi", "kendi_notu", "degistirilen_not"]:
+	for k in ["kart_denemesi", "ilk_denemede_kabul", "bilmiyorum", "ipucu_sonrasi_deneme", "not_sayisi", "kendi_notu", "degistirilen_not", "etki_sayisi", "etki_koy", "etki_kent"]:
 		out[k] = end_event.get(k, "")
 	return out
 

@@ -87,6 +87,8 @@ func _pick(opt: Dictionary) -> void:
 func _finish(opt: Dictionary) -> void:
 	for n in opt.get("notes", []):
 		GameState.add_note(str(n.id), str(n.tab), str(n.text), str(card.get("origin", "")))
+	for e in opt.get("effects", []):
+		GameState.add_effect(e, str(card.get("origin", "")))
 	if card.has("done_flag"):
 		GameState.set_flag(str(card.done_flag), "evet")
 	GameState.log_helped("kart/" + card_id, str(opt.id), {"denemeler": _attempts.duplicate()})

@@ -150,13 +150,13 @@
     {
       "id": "otobus",
       "name": "Otobüs",
-      "pos": [130, 250],
-      "size": [170, 26],
+      "pos": [130, 258],
+      "size": [170, 14],
       "node": "bus_look",
       "again": "bus_again"
     }
   ],
-  "player_start": [130, 250],
+  "player_start": [300, 200],
   "on_enter": "intro",
   "exit": {
     "rect": [600, 150, 16, 72],

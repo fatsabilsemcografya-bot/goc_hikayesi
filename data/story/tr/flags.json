@@ -19,6 +19,15 @@
     "S06_moves_done": ["evet"],
     "campus_route": ["harita", "tabela"],
     "s07_wrong_turn": ["evet"],
-    "s06_rode": ["evet"]
+    "s06_rode": ["evet"],
+    "nine_bag": ["video", "kagit"],
+    "hasat_yolu": ["imece", "isci", "kooperatif"],
+    "S08_effects_done": ["evet"],
+    "selim_is": ["kurye", "sigortali"],
+    "selim_ev": ["yakin", "paylasim", "uzak"],
+    "selim_destek": ["dernek", "arama", "konusma"],
+    "s09_dernek": ["evet"],
+    "damga": ["yanit", "soru", "sessiz"],
+    "S09_effects_done": ["evet"]
   }
 }
